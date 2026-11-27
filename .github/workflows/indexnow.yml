@@ -1,0 +1,109 @@
+name: WHITEWAKE - IndexNow
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  indexnow:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout published website
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Notify IndexNow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+        shell: bash
+        run: |
+          PREVIOUS_SHA=$(gh api \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_ID/runs?branch=main&status=success&per_page=100" \
+            | jq -r --argjson n "$RUN_NUMBER" \
+            '[.workflow_runs[] | select(.run_number < $n)] | first | .head_sha // empty')
+
+          export PREVIOUS_SHA
+
+          python3 <<'PY'
+          import os
+          import json
+          import subprocess
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit, unquote
+
+          host = "whitewake.github.io"
+          key = "91f9947d37d742918fbe9986193119d5"
+          previous = os.environ.get("PREVIOUS_SHA")
+
+          if not previous:
+              print("No previous deployment found. Skipping.")
+              raise SystemExit(0)
+
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          def read_urls(ref):
+              xml = subprocess.check_output(
+                  ["git", "show", f"{ref}:sitemap.xml"]
+              )
+              root = ET.fromstring(xml)
+              return {
+                  e.text for e in root.findall(".//s:loc", ns)
+                  if e.text and urlsplit(e.text).netloc == host
+              }
+
+          current = read_urls("HEAD")
+          old = read_urls(previous)
+
+          changed = set(subprocess.check_output(
+              ["git", "diff", "--name-only", "--no-renames",
+               previous, "HEAD"], text=True
+          ).splitlines())
+
+          urls = current.symmetric_difference(old)
+
+          for url in current:
+              path = unquote(urlsplit(url).path).lstrip("/")
+              if not path or path.endswith("/"):
+                  path += "index.html"
+              if path in changed:
+                  urls.add(url)
+
+          if not urls:
+              print("No relevant page changes. Nothing submitted.")
+              raise SystemExit(0)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": sorted(urls)
+          }
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(request, timeout=60) as response:
+              print("WHITEWAKE - INDEXNOW")
+              print(f"HTTP Status: {response.status}")
+              print(f"Submitted URLs: {len(urls)}")
+              for url in sorted(urls):
+                  print(url)
+
+          PY
