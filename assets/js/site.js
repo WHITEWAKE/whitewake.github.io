@@ -1,0 +1,6 @@
+'use strict';
+document.documentElement.classList.add('js');
+const menu=document.querySelector('.menu-toggle'), nav=document.querySelector('#site-nav');
+if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.focus();}});}
+const dialog=document.querySelector('#art-dialog');
+if(dialog&&typeof dialog.showModal==='function'){let previous;const picture=dialog.querySelector('img');const caption=dialog.querySelector('p');document.querySelectorAll('.gallery-open').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();previous=a;picture.src=a.href;picture.alt=a.querySelector('img').alt;caption.textContent=a.dataset.caption;dialog.showModal();}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener('close',()=>{picture.removeAttribute('src');previous?.focus();});}
