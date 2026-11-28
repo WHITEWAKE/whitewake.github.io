@@ -1,0 +1,313 @@
+/* ==========================================================================
+   WHITEWAKE V2.0 (RC02) — Cinematic Motion, Scroll-Driven Parallax & View Transitions
+   Compositor-safe (`opacity`, `transform`, `clip-path`). Strictly accessible:
+   content renders visibly by default under `html:not(.js)` & reduced-motion.
+   ========================================================================== */
+
+/* 1. Cross-Document View Transitions (MPA Progressive Enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: ww-vt-out 280ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: ww-vt-in 360ms var(--ww-ease) both;
+  }
+}
+
+@keyframes ww-vt-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ww-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Hero Staggered Entrance (LCP image remains immediately visible at opacity: 1) */
+@keyframes ww-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-hero-seq] {
+    animation: ww-hero-rise 820ms var(--ww-ease) both;
+  }
+  html.js [data-hero-seq='1'] {
+    animation-delay: 40ms;
+  }
+  html.js [data-hero-seq='2'] {
+    animation-delay: 140ms;
+  }
+  html.js [data-hero-seq='3'] {
+    animation-delay: 240ms;
+  }
+  html.js [data-hero-seq='4'] {
+    animation-delay: 350ms;
+  }
+  html.js [data-hero-seq='5'] {
+    animation-delay: 470ms;
+  }
+}
+
+/* 3. Scroll Reveal Engine (Visible by default; gated under JS + no-preference) */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    transition-property: opacity, transform;
+    transition-duration: 740ms;
+    transition-timing-function: var(--ww-ease);
+    transition-delay: calc(var(--stagger, 0) * 95ms);
+  }
+
+  html.js [data-reveal][data-reveal-state='pending'] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  html.js [data-reveal='left'][data-reveal-state='pending'] {
+    transform: translateX(-28px);
+  }
+
+  html.js [data-reveal='right'][data-reveal-state='pending'] {
+    transform: translateX(28px);
+  }
+
+  @media (max-width: 800px) {
+    html.js [data-reveal='left'][data-reveal-state='pending'],
+    html.js [data-reveal='right'][data-reveal-state='pending'] {
+      transform: translateY(24px);
+    }
+  }
+
+  html.js [data-reveal='scale'][data-reveal-state='pending'] {
+    transform: scale(0.96);
+  }
+
+  html.js [data-reveal='fade'][data-reveal-state='pending'] {
+    transform: none;
+  }
+
+  html.js [data-reveal][data-reveal-state='visible'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 4. CSS Scroll-Driven Parallax (Native view() timeline with progressive enhancement) */
+@keyframes ww-parallax-shift {
+  from {
+    transform: translateY(-4.5%) scale(1.07);
+  }
+  to {
+    transform: translateY(4.5%) scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .ww-parallax-media > img {
+      animation: ww-parallax-shift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+
+    .ww-parallax-hero > img {
+      animation: ww-hero-parallax linear both;
+      animation-timeline: scroll();
+      animation-range: 0px 900px;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes ww-hero-parallax {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(9%) scale(1.045);
+  }
+}
+
+/* 5. Top-Layer Dialog Entry & Exit Animations (#mobile-drawer & #art-dialog) */
+.ww-drawer {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.32s;
+  transition-timing-function: var(--ww-ease);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ww-drawer {
+    transform: translateX(24px);
+  }
+}
+
+.ww-drawer::backdrop {
+  background-color: rgba(8, 8, 9, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.32s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(.ww-drawer[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(24px);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(8, 8, 9, 0.8);
+
+    @starting-style {
+      background-color: rgba(8, 8, 9, 0);
+    }
+  }
+}
+
+.ww-lightbox {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ww-ease);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ww-lightbox {
+    transform: scale(0.95);
+  }
+}
+
+.ww-lightbox::backdrop {
+  background-color: rgba(8, 8, 9, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(.ww-lightbox[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.95);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(8, 8, 9, 0.92);
+
+    @starting-style {
+      background-color: rgba(8, 8, 9, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-drawer,
+  .ww-drawer::backdrop,
+  .ww-lightbox,
+  .ww-lightbox::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* 6. Filter / Reader / Mist / Error Subtle Motion */
+@keyframes ww-filter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-filter-entering {
+    animation: ww-filter-enter 340ms var(--ww-ease) both;
+  }
+
+  .ww-mist-drift {
+    animation: ww-mist-float 16s ease-in-out infinite alternate;
+  }
+
+  .ww-absence-ring {
+    animation: ww-ring-breathe 18s linear infinite;
+  }
+
+  .ww-absence-ring-inner {
+    animation: ww-ring-breathe 26s linear infinite reverse;
+  }
+}
+
+@keyframes ww-mist-float {
+  from {
+    opacity: 0.28;
+    transform: translate3d(-1.5%, 1%, 0) scale(1);
+  }
+  to {
+    opacity: 0.48;
+    transform: translate3d(1.5%, -1%, 0) scale(1.04);
+  }
+}
+
+@keyframes ww-ring-breathe {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+

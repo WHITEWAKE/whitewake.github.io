@@ -1,6 +1,6 @@
 /**
- * WHITEWAKE Official Portal v2.0 — Client Interactions
- * Progressive enhancement only; zero synchronous layout reads/writes.
+ * WHITEWAKE Official Portal v2.0 (RC02) — Client Interactions & Motion Engine
+ * Progressive enhancement only; batched DOM reads/writes; accessible fallbacks.
  */
 
 // 1. Header solid backdrop via IntersectionObserver sentinel (zero scroll listeners)
@@ -18,45 +18,88 @@ if (header && sentinel && 'IntersectionObserver' in window) {
   headerObserver.observe(sentinel);
 }
 
-// 2. Accessible Native <dialog> Mobile Navigation Drawer
+// 2. Top-Layer Transition Helpers (progressive fallback when browser lacks display transition)
+let supportsDisplayTransition: boolean | undefined;
+function canTransitionDisplay(): boolean {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    supportsDisplayTransition = false;
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit(): boolean {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialog: HTMLDialogElement): Promise<void> {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute('data-closing', '');
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 600)),
+      ]);
+    }
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+  if (dialog.open) {
+    dialog.close();
+  }
+}
+
+// 3. Accessible Native <dialog> Mobile Navigation Drawer
 const menuBtn = document.querySelector<HTMLButtonElement>('#menu-open');
 const drawer = document.querySelector<HTMLDialogElement>('#mobile-drawer');
 const drawerCloseBtn = document.querySelector<HTMLButtonElement>('#drawer-close');
 
 if (menuBtn && drawer && typeof drawer.showModal === 'function') {
-  const openDrawer = () => {
+  menuBtn.addEventListener('click', () => {
+    drawer.removeAttribute('data-closing');
     drawer.showModal();
     menuBtn.setAttribute('aria-expanded', 'true');
-  };
+  });
 
-  const closeDrawer = () => {
-    if (drawer.open) {
-      drawer.close();
-    }
-  };
+  drawerCloseBtn?.addEventListener('click', () => {
+    void closeTopLayer(drawer);
+  });
 
-  menuBtn.addEventListener('click', openDrawer);
-  drawerCloseBtn?.addEventListener('click', closeDrawer);
+  drawer.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    void closeTopLayer(drawer);
+  });
 
   drawer.addEventListener('click', (event) => {
     if (event.target === drawer) {
-      closeDrawer();
+      void closeTopLayer(drawer);
     }
   });
 
   drawer.querySelectorAll<HTMLAnchorElement>('.ww-drawer-nav a').forEach((link) => {
     link.addEventListener('click', () => {
-      closeDrawer();
+      void closeTopLayer(drawer);
     });
   });
 
   drawer.addEventListener('close', () => {
+    drawer.removeAttribute('data-closing');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.focus();
   });
 }
 
-// 3. Non-intrusive Out-of-Flow Language Suggestion Overlay
+// 4. Non-intrusive Out-of-Flow Language Suggestion Overlay
 const localeBanner = document.querySelector<HTMLElement>('[data-locale-banner]');
 if (localeBanner) {
   const STORAGE_KEY = 'ww_locale_choice';
@@ -132,7 +175,72 @@ if (localeBanner) {
   });
 }
 
-// 4. Release Category Filter (Releases Center Page)
+// 5. Batched-Read / Batched-Write Cinematic Scroll-Reveal Engine
+function initScrollReveal(): void {
+  const revealNodes = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+  if (revealNodes.length === 0) return;
+
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealNodes.forEach((el) => {
+      el.setAttribute('data-reveal-state', 'visible');
+    });
+    return;
+  }
+
+  // Batch read geometry BEFORE any DOM attribute writes to avoid forced synchronous reflow
+  const vh = window.innerHeight || 800;
+  const measurements = revealNodes.map((el) => ({
+    el,
+    rect: el.getBoundingClientRect(),
+  }));
+
+  const pendingNodes: HTMLElement[] = [];
+  for (const { el, rect } of measurements) {
+    // Elements already in or above the initial viewport reveal cleanly right away
+    if (rect.top < vh * 0.96) {
+      el.setAttribute('data-reveal-state', 'visible');
+    } else {
+      el.setAttribute('data-reveal-state', 'pending');
+      pendingNodes.push(el);
+    }
+  }
+
+  if (pendingNodes.length === 0) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          const target = entry.target as HTMLElement;
+          target.setAttribute('data-reveal-state', 'visible');
+          observer.unobserve(target);
+        }
+      }
+    },
+    {
+      threshold: 0.06,
+      rootMargin: '0px 0px -5% 0px',
+    }
+  );
+
+  for (const el of pendingNodes) {
+    observer.observe(el);
+  }
+}
+
+initScrollReveal();
+
+// Helper for smooth filter re-entrance animation without layout shifts
+function triggerFilterEnter(el: HTMLElement): void {
+  el.classList.remove('is-filter-entering');
+  el.setAttribute('data-reveal-state', 'visible');
+  requestAnimationFrame(() => {
+    el.classList.add('is-filter-entering');
+  });
+}
+
+// 6. Release Category Filter (Releases Center Page)
 const filterRoot = document.querySelector<HTMLElement>('[data-release-filter-root]');
 if (filterRoot) {
   const buttons = filterRoot.querySelectorAll<HTMLButtonElement>('[data-filter-cat]');
@@ -142,15 +250,17 @@ if (filterRoot) {
 
   const applyCategoryFilter = (category: string) => {
     buttons.forEach((btn) => {
-      const active = btn.dataset.filterCat === category;
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', btn.dataset.filterCat === category ? 'true' : 'false');
     });
 
     let visibleCount = 0;
     cards.forEach((card) => {
       const match = category === 'all' || card.dataset.releaseCat === category;
       card.hidden = !match;
-      if (match) visibleCount += 1;
+      if (match) {
+        visibleCount += 1;
+        triggerFilterEnter(card);
+      }
     });
 
     if (emptyState) {
@@ -164,12 +274,10 @@ if (filterRoot) {
     });
   });
 
-  resetBtn?.addEventListener('click', () => {
-    applyCategoryFilter('all');
-  });
+  resetBtn?.addEventListener('click', () => applyCategoryFilter('all'));
 }
 
-// 5. Progressive Character Roster Selector
+// 7. Progressive Character Roster Selector
 const rosterRoot = document.querySelector<HTMLElement>('[data-character-roster]');
 if (rosterRoot) {
   const buttons = rosterRoot.querySelectorAll<HTMLButtonElement>('[data-char-select]');
@@ -185,18 +293,17 @@ if (rosterRoot) {
       });
 
       panels.forEach((panel) => {
-        panel.hidden = panel.dataset.charPanel !== targetId;
+        const show = panel.dataset.charPanel === targetId;
+        panel.hidden = !show;
+        if (show) {
+          triggerFilterEnter(panel);
+        }
       });
     });
   });
 }
 
-// 6. Keep progressive sections visible without post-FCP style invalidation
-document.querySelectorAll<HTMLElement>('.ww-reveal').forEach((el) => {
-  el.dataset.reveal = 'visible';
-});
-
-// 7. Gallery Category Filter + Accessible Native <dialog> Lightbox
+// 8. Gallery Category Filter + Filtered Native <dialog> Lightbox
 const galleryRoot = document.querySelector<HTMLElement>('[data-gallery-filter-root]');
 if (galleryRoot) {
   const catButtons = galleryRoot.querySelectorAll<HTMLButtonElement>('[data-gallery-cat]');
@@ -213,7 +320,10 @@ if (galleryRoot) {
     cards.forEach((card) => {
       const matches = category === 'all' || card.dataset.galleryCat === category;
       card.hidden = !matches;
-      if (matches) count += 1;
+      if (matches) {
+        count += 1;
+        triggerFilterEnter(card);
+      }
     });
 
     if (emptyState) {
@@ -222,14 +332,10 @@ if (galleryRoot) {
   };
 
   catButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyGalleryFilter(btn.dataset.galleryCat || 'all');
-    });
+    btn.addEventListener('click', () => applyGalleryFilter(btn.dataset.galleryCat || 'all'));
   });
 
-  resetBtn?.addEventListener('click', () => {
-    applyGalleryFilter('all');
-  });
+  resetBtn?.addEventListener('click', () => applyGalleryFilter('all'));
 }
 
 const lightboxDialog = document.querySelector<HTMLDialogElement>('#art-dialog');
@@ -266,11 +372,15 @@ if (lightboxDialog && typeof lightboxDialog.showModal === 'function') {
 
   triggers.forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeVisibleTriggers = triggers.filter((t) => !t.closest<HTMLElement>('[data-gallery-item]')?.hidden);
+      activeVisibleTriggers = triggers.filter((t) => {
+        const card = t.closest<HTMLElement>('[data-gallery-item]');
+        return !card || !card.hidden;
+      });
       if (activeVisibleTriggers.length === 0) activeVisibleTriggers = triggers;
       const startIndex = Math.max(0, activeVisibleTriggers.indexOf(btn));
       lastFocusedTrigger = btn;
       syncSlide(startIndex);
+      lightboxDialog.removeAttribute('data-closing');
       lightboxDialog.showModal();
     });
   });
@@ -278,12 +388,17 @@ if (lightboxDialog && typeof lightboxDialog.showModal === 'function') {
   prevBtn?.addEventListener('click', () => syncSlide(currentIdx - 1));
   nextBtn?.addEventListener('click', () => syncSlide(currentIdx + 1));
   closeBtn?.addEventListener('click', () => {
-    if (lightboxDialog.open) lightboxDialog.close();
+    void closeTopLayer(lightboxDialog);
+  });
+
+  lightboxDialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    void closeTopLayer(lightboxDialog);
   });
 
   lightboxDialog.addEventListener('click', (event) => {
     if (event.target === lightboxDialog) {
-      lightboxDialog.close();
+      void closeTopLayer(lightboxDialog);
     }
   });
 
@@ -298,31 +413,45 @@ if (lightboxDialog && typeof lightboxDialog.showModal === 'function') {
   });
 
   lightboxDialog.addEventListener('close', () => {
+    lightboxDialog.removeAttribute('data-closing');
     lastFocusedTrigger?.focus();
   });
 }
 
-// 8. Narrative Archive 2D Editorial Chapter Selector
-const archiveReader = document.querySelector<HTMLElement>('[data-archive-reader]');
-if (archiveReader) {
-  const chapterBtns = [...archiveReader.querySelectorAll<HTMLButtonElement>('[data-archive-tab]')];
-  const panels = [...archiveReader.querySelectorAll<HTMLElement>('[data-archive-chapter]')];
-  const prevChapterBtn = archiveReader.querySelector<HTMLButtonElement>('#archive-prev');
-  const nextChapterBtn = archiveReader.querySelector<HTMLButtonElement>('#archive-next');
-  const chapterCounter = archiveReader.querySelector<HTMLElement>('#archive-counter');
-  let activeChapter = 0;
+// 9. Narrative Archive Two-Stage Experience (Library <-> Reader + Stable Hash Deep-Links)
+const archiveRoot = document.querySelector<HTMLElement>('[data-archive-shell]');
+if (archiveRoot) {
+  const libraryView = archiveRoot.querySelector<HTMLElement>('[data-archive-view="library"]');
+  const readerView = archiveRoot.querySelector<HTMLElement>('[data-archive-view="reader"]');
+  const enterReaderBtns = [...archiveRoot.querySelectorAll<HTMLElement>('[data-archive-enter]')];
+  const backLibraryBtns = [...archiveRoot.querySelectorAll<HTMLElement>('[data-archive-back]')];
+  const readerHeading = archiveRoot.querySelector<HTMLElement>('#archive-reader-heading');
 
-  const setArchiveChapter = (index: number) => {
+  const chapterBtns = [...archiveRoot.querySelectorAll<HTMLButtonElement>('[data-archive-tab]')];
+  const panels = [...archiveRoot.querySelectorAll<HTMLElement>('[data-archive-chapter]')];
+  const prevChapterBtn = archiveRoot.querySelector<HTMLButtonElement>('#archive-prev');
+  const nextChapterBtn = archiveRoot.querySelector<HTMLButtonElement>('#archive-next');
+  const chapterCounter = archiveRoot.querySelector<HTMLElement>('#archive-counter');
+  const progressBar = archiveRoot.querySelector<HTMLElement>('#archive-progress-fill');
+  const progressWrap = archiveRoot.querySelector<HTMLElement>('[role="progressbar"]');
+
+  let activeChapter = 0;
+  let lastLibraryTrigger: HTMLElement | null = enterReaderBtns[0] || null;
+
+  const setArchiveChapter = (index: number, updateHash = true) => {
     if (panels.length === 0) return;
     activeChapter = Math.max(0, Math.min(panels.length - 1, index));
 
     chapterBtns.forEach((btn, idx) => {
-      const selected = idx === activeChapter;
-      btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', idx === activeChapter ? 'true' : 'false');
     });
 
     panels.forEach((panel, idx) => {
-      panel.hidden = idx !== activeChapter;
+      const show = idx === activeChapter;
+      panel.hidden = !show;
+      if (show) {
+        triggerFilterEnter(panel);
+      }
     });
 
     if (prevChapterBtn) prevChapterBtn.disabled = activeChapter === 0;
@@ -330,12 +459,80 @@ if (archiveReader) {
     if (chapterCounter) {
       chapterCounter.textContent = `${activeChapter + 1} / ${panels.length}`;
     }
+    if (progressWrap) {
+      progressWrap.setAttribute('aria-valuenow', String(activeChapter + 1));
+    }
+    if (progressBar) {
+      const ratio = (activeChapter + 1) / panels.length;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    if (updateHash && panels[activeChapter]?.id) {
+      try {
+        window.history.replaceState(null, '', `#${panels[activeChapter].id}`);
+      } catch {
+        // ignore history error
+      }
+    }
   };
 
-  chapterBtns.forEach((btn, idx) => {
-    btn.addEventListener('click', () => setArchiveChapter(idx));
+  const showLibraryView = (restoreFocus = false) => {
+    if (libraryView) libraryView.hidden = false;
+    if (readerView) readerView.hidden = true;
+    try {
+      window.history.replaceState(null, '', '#library');
+    } catch {
+      // ignore
+    }
+    if (restoreFocus) {
+      lastLibraryTrigger?.focus();
+    }
+  };
+
+  const showReaderView = (chapterIdx = activeChapter, focusHeading = true) => {
+    if (libraryView) libraryView.hidden = true;
+    if (readerView) {
+      readerView.hidden = false;
+      triggerFilterEnter(readerView);
+    }
+    setArchiveChapter(chapterIdx, true);
+    if (focusHeading) {
+      readerHeading?.focus();
+    }
+  };
+
+  enterReaderBtns.forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      lastLibraryTrigger = btn;
+      showReaderView(activeChapter, true);
+    });
   });
 
-  prevChapterBtn?.addEventListener('click', () => setArchiveChapter(activeChapter - 1));
-  nextChapterBtn?.addEventListener('click', () => setArchiveChapter(activeChapter + 1));
+  backLibraryBtns.forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      showLibraryView(true);
+    });
+  });
+
+  chapterBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => setArchiveChapter(idx, true));
+  });
+
+  prevChapterBtn?.addEventListener('click', () => setArchiveChapter(activeChapter - 1, true));
+  nextChapterBtn?.addEventListener('click', () => setArchiveChapter(activeChapter + 1, true));
+
+  // Initial route state: default to Library view unless URL hash targets Reader or specific chapter
+  const initialHash = window.location.hash.replace('#', '');
+  const hashChapterIdx = panels.findIndex(
+    (p) => p.id === initialHash || p.dataset.archiveChapter === initialHash
+  );
+  if (hashChapterIdx >= 0) {
+    showReaderView(hashChapterIdx, false);
+  } else if (initialHash === 'sydney-smoke' || initialHash === 'reader') {
+    showReaderView(0, false);
+  } else {
+    showLibraryView(false);
+    setArchiveChapter(0, false);
+  }
 }

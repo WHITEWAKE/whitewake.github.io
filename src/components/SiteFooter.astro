@@ -18,13 +18,13 @@ const dict = getDictionary(locale);
 <footer class="ww-footer">
   <div class="ww-wrap">
     <div class="ww-footer-grid">
-      <div>
+      <div class="ww-footer-identity">
         <a class="ww-footer-brand" href={getLocalizedPath('home', locale)}>WHITEWAKE</a>
-        <p>{dict.footer.tagline}</p>
+        <p class="ww-footer-tagline">{dict.footer.tagline}</p>
       </div>
 
       <div>
-        <h3>{dict.footer.portalHeading}</h3>
+        <h2>{dict.footer.portalHeading}</h2>
         <ul class="ww-footer-list">
           <li><a href={getPrototypeNavPath('asterra', locale)}>{dict.nav.universe}</a></li>
           <li><a href={getLocalizedPath('characters', locale)}>{dict.nav.characters}</a></li>
@@ -36,7 +36,7 @@ const dict = getDictionary(locale);
       </div>
 
       <div>
-        <h3>{dict.footer.channelsHeading}</h3>
+        <h2>{dict.footer.channelsHeading}</h2>
         <ul class="ww-footer-list">
           <li><a href={OFFICIAL_URLS.encyclopedia}>{dict.footer.encyclopedia} ↗</a></li>
           <li><a href={OFFICIAL_URLS.sydneyEncyclopedia}>{dict.footer.sydneyEncyclopedia} ↗</a></li>
@@ -51,4 +51,3 @@ const dict = getDictionary(locale);
     <div class="ww-copyright">{dict.footer.copyright}</div>
   </div>
 </footer>
-
