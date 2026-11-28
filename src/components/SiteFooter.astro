@@ -1,0 +1,54 @@
+---
+import { getDictionary } from '../i18n';
+import {
+  OFFICIAL_URLS,
+  getLocalizedPath,
+  getPrototypeNavPath,
+  type Locale,
+} from '../lib/localization';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<footer class="ww-footer">
+  <div class="ww-wrap">
+    <div class="ww-footer-grid">
+      <div>
+        <a class="ww-footer-brand" href={getLocalizedPath('home', locale)}>WHITEWAKE</a>
+        <p>{dict.footer.tagline}</p>
+      </div>
+
+      <div>
+        <h3>{dict.footer.portalHeading}</h3>
+        <ul class="ww-footer-list">
+          <li><a href={getPrototypeNavPath('asterra', locale)}>{dict.nav.universe}</a></li>
+          <li><a href={getLocalizedPath('characters', locale)}>{dict.nav.characters}</a></li>
+          <li><a href={getPrototypeNavPath('volumes', locale)}>{dict.nav.volumes}</a></li>
+          <li><a href={getLocalizedPath('releases', locale)}>{dict.nav.releases}</a></li>
+          <li><a href={getPrototypeNavPath('gallery', locale)}>{dict.nav.gallery}</a></li>
+          <li><a href={getPrototypeNavPath('archive', locale)}>{dict.nav.archive}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>{dict.footer.channelsHeading}</h3>
+        <ul class="ww-footer-list">
+          <li><a href={OFFICIAL_URLS.encyclopedia}>{dict.footer.encyclopedia} ↗</a></li>
+          <li><a href={OFFICIAL_URLS.sydneyEncyclopedia}>{dict.footer.sydneyEncyclopedia} ↗</a></li>
+          <li><a href={OFFICIAL_URLS.medium}>{dict.footer.medium} ↗</a></li>
+          <li><a href={OFFICIAL_URLS.pinterest}>{dict.footer.pinterest} ↗</a></li>
+          <li><a href={OFFICIAL_URLS.github}>{dict.footer.github} ↗</a></li>
+          <li><a href={OFFICIAL_URLS.email}>{dict.footer.contact}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ww-copyright">{dict.footer.copyright}</div>
+  </div>
+</footer>
+

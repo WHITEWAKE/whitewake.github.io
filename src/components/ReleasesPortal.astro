@@ -1,0 +1,73 @@
+---
+import { RELEASE_CATEGORIES, getPublishedReleases } from '../data/releases';
+import { getDictionary } from '../i18n';
+import { getLocalizedPath, type Locale } from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReleaseCard from './ReleaseCard.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const releases = getPublishedReleases();
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="releases"
+  title={dict.releasesPage.metaTitle}
+  description={dict.releasesPage.metaDescription}
+>
+  <section class="ww-page-intro">
+    <div class="ww-wrap">
+      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{dict.nav.releases}</span>
+      </nav>
+      <p class="ww-eyebrow">{dict.releasesPage.eyebrow}</p>
+      <h1>{dict.releasesPage.heading}</h1>
+      <p class="ww-lead">{dict.releasesPage.lead}</p>
+      <p style="margin-bottom: 0;">{dict.releasesPage.mediumNotice}</p>
+    </div>
+  </section>
+
+  <section class="ww-section" data-release-filter-root>
+    <div class="ww-wrap">
+      <div class="ww-filter-bar" role="group" aria-label={dict.releasesPage.filterLabel}>
+        <button type="button" class="ww-filter-btn" data-filter-cat="all" aria-pressed="true">
+          {dict.releasesPage.filterAll}
+        </button>
+        {
+          RELEASE_CATEGORIES.map((category) => (
+            <button
+              type="button"
+              class="ww-filter-btn"
+              data-filter-cat={category.id}
+              aria-pressed="false"
+            >
+              {category.labels[locale]}
+            </button>
+          ))
+        }
+      </div>
+
+      <h2 class="ww-visually-hidden">{dict.releasesPage.listHeading}</h2>
+
+      <div class="ww-release-grid">
+        {releases.map((item) => <ReleaseCard item={item} locale={locale} />)}
+      </div>
+
+      <div class="ww-empty-state" hidden data-release-empty role="status" aria-live="polite">
+        <h2>{dict.releasesPage.emptyTitle}</h2>
+        <p>{dict.releasesPage.emptyBody}</p>
+        <button type="button" class="ww-btn ww-btn-secondary" data-filter-reset>
+          {dict.releasesPage.resetFilter}
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

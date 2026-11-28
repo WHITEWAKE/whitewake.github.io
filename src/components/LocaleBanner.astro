@@ -1,0 +1,67 @@
+---
+import { getDictionary } from '../i18n';
+import {
+  LOCALE_META,
+  LOCALES,
+  getLocalizedPath,
+  type Locale,
+  type RouteKey,
+} from '../lib/localization';
+
+export interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+}
+
+const { locale, routeKey } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<aside
+  class="ww-locale-banner"
+  hidden
+  data-locale-banner
+  data-current-locale={locale}
+  data-url-pt={getLocalizedPath(routeKey, 'pt-BR')}
+  data-url-en={getLocalizedPath(routeKey, 'en')}
+  data-url-ru={getLocalizedPath(routeKey, 'ru')}
+  data-prompt-pt={dict.localeBanner.promptByTarget['pt-BR']}
+  data-prompt-en={dict.localeBanner.promptByTarget.en}
+  data-prompt-ru={dict.localeBanner.promptByTarget.ru}
+  data-action-pt={dict.localeBanner.switchActionByTarget['pt-BR']}
+  data-action-en={dict.localeBanner.switchActionByTarget.en}
+  data-action-ru={dict.localeBanner.switchActionByTarget.ru}
+  aria-label={dict.languageSelectorLabel}
+>
+  <div class="ww-locale-banner-inner">
+    <p data-banner-text></p>
+    <div class="ww-locale-banner-actions">
+      <a class="ww-locale-banner-btn" href={getLocalizedPath(routeKey, locale)} data-banner-action>
+      </a>
+      <div class="ww-locale-banner-langs" role="group" aria-label={dict.languageSelectorLabel}>
+        {
+          LOCALES.map((loc) => (
+            <a
+              href={getLocalizedPath(routeKey, loc)}
+              lang={loc}
+              hreflang={loc}
+              aria-label={`${LOCALE_META[loc].shortLabel} — ${LOCALE_META[loc].nativeName}`}
+              aria-current={loc === locale ? 'true' : undefined}
+              data-locale-switch={loc}
+            >
+              {LOCALE_META[loc].shortLabel}
+            </a>
+          ))
+        }
+      </div>
+      <button
+        type="button"
+        class="ww-locale-banner-dismiss"
+        aria-label={dict.localeBanner.dismissLabel}
+        data-banner-dismiss
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+  </div>
+</aside>

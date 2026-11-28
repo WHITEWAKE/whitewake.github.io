@@ -1,0 +1,40 @@
+---
+import { getDictionary } from '../i18n';
+import { getLocalizedPath, type Locale } from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="404"
+  title={dict.routeMeta['404'].title}
+  description={dict.routeMeta['404'].description}
+  noIndex={true}
+>
+  <section class="ww-section">
+    <div class="ww-wrap" style="padding-block: clamp(3rem, 8vw, 6rem);">
+      <p class="ww-eyebrow">{dict.notFoundPage.eyebrow}</p>
+      <h1>{dict.notFoundPage.heading}</h1>
+      <p class="ww-lead">{dict.notFoundPage.lead}</p>
+      <p>{dict.notFoundPage.body}</p>
+      <div class="ww-actions" style="justify-content: flex-start; margin-top: 2rem;">
+        <a class="ww-btn ww-btn-primary" href={getLocalizedPath('home', locale)}>
+          <span>{dict.notFoundPage.homeCta}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('releases', locale)}>
+          <span>{dict.notFoundPage.releasesCta}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

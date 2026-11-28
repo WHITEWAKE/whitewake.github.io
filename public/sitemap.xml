@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <!-- Home (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/" />
+  </url>
+
+  <!-- Asterra (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/asterra.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/asterra.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/asterra.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/asterra.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/asterra.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/asterra.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/asterra.html" />
+  </url>
+
+  <!-- Characters (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/personagens.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/personagens.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/characters.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/characters.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/personagens.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/characters.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/personagens.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/characters.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/characters.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/personagens.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/characters.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/personagens.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/characters.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/characters.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/personagens.html" />
+  </url>
+
+  <!-- Sydney Smoke (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/sydney-smoke.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/sydney-smoke.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/sydney-smoke.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/sydney-smoke.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/sydney-smoke.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/sydney-smoke.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/sydney-smoke.html" />
+  </url>
+
+  <!-- Volumes (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/volumes.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/volumes.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/volumes.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/volumes.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/volumes.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/volumes.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/volumes.html" />
+  </url>
+
+  <!-- Releases (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/lancamentos.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/lancamentos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/releases.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/releases.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/lancamentos.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/releases.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/lancamentos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/releases.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/releases.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/lancamentos.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/releases.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/lancamentos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/releases.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/releases.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/lancamentos.html" />
+  </url>
+
+  <!-- Gallery (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/galeria.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/galeria.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/gallery.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/galeria.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/galeria.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/gallery.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/galeria.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/galeria.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/gallery.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/galeria.html" />
+  </url>
+
+  <!-- Narrative Archive (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/arquivo.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/arquivo.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/archive.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/archive.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/arquivo.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/archive.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/arquivo.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/archive.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/archive.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/arquivo.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/archive.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/arquivo.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/archive.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/archive.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/arquivo.html" />
+  </url>
+</urlset>

@@ -1,0 +1,144 @@
+---
+import '../styles/fonts.css';
+import '../styles/design-system.css';
+import { getDictionary } from '../i18n';
+import {
+  LOCALE_META,
+  LOCALES,
+  OFFICIAL_URLS,
+  getCanonicalUrl,
+  getHreflangAlternates,
+  type Locale,
+  type RouteKey,
+} from '../lib/localization';
+import { buildStructuredDataJson } from '../lib/seo/structuredData';
+import LocaleBanner from '../components/LocaleBanner.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+export interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  includeCharacterJsonLd?: boolean;
+  characterProfileUrl?: string;
+  noIndex?: boolean;
+}
+
+const {
+  locale,
+  routeKey,
+  title: customTitle,
+  description: customDesc,
+  ogImage = `${OFFICIAL_URLS.site}/assets/images/banner.webp`,
+  includeCharacterJsonLd = false,
+  characterProfileUrl,
+  noIndex = false,
+} = Astro.props;
+
+const dict = getDictionary(locale);
+const meta = dict.routeMeta[routeKey];
+const title = customTitle ?? meta.title;
+const description = customDesc ?? meta.description;
+const canonicalUrl = getCanonicalUrl(routeKey, locale);
+const alternates = getHreflangAlternates(routeKey);
+const structuredData = buildStructuredDataJson({
+  locale,
+  pageUrl: canonicalUrl,
+  title,
+  description,
+  includeCharacter: includeCharacterJsonLd,
+  characterProfileUrl,
+});
+
+const preloadFonts =
+  locale === 'ru'
+    ? [
+        '/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2',
+        '/assets/fonts/cormorant-garamond-latin-500-normal.woff2',
+        '/assets/fonts/inter-cyrillic-400-normal.woff2',
+        '/assets/fonts/inter-cyrillic-600-normal.woff2',
+        ...(routeKey === 'home'
+          ? ['/assets/fonts/cormorant-garamond-cyrillic-400-italic.woff2']
+          : []),
+      ]
+    : [
+        '/assets/fonts/cormorant-garamond-latin-500-normal.woff2',
+        '/assets/fonts/inter-latin-400-normal.woff2',
+        '/assets/fonts/inter-latin-600-normal.woff2',
+        ...(routeKey === 'home'
+          ? ['/assets/fonts/cormorant-garamond-latin-400-italic.woff2']
+          : []),
+      ];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080809" />
+    {noIndex && <meta name="robots" content="noindex, follow" />}
+
+    {!noIndex && <link rel="canonical" href={canonicalUrl} />}
+    {
+      !noIndex &&
+        alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+        ))
+    }
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WHITEWAKE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+    {
+      LOCALES.filter((loc) => loc !== locale).map((loc) => (
+        <meta property="og:locale:alternate" content={LOCALE_META[loc].ogLocale} />
+      ))
+    }
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/assets/images/icon.png" type="image/png" />
+    {
+      preloadFonts.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
+
+    <script type="application/ld+json" set:html={structuredData} />
+  </head>
+  <body>
+    <a class="ww-skip" href="#main">{dict.skipToContent}</a>
+    <div
+      data-scroll-sentinel
+      aria-hidden="true"
+      style="position:absolute;top:0;height:1px;width:1px;pointer-events:none;"
+    >
+    </div>
+
+    <SiteHeader locale={locale} routeKey={routeKey} />
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <SiteFooter locale={locale} />
+    <LocaleBanner locale={locale} routeKey={routeKey} />
+    <script src="../scripts/portal.ts"></script>
+  </body>
+</html>

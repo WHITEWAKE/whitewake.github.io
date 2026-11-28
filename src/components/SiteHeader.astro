@@ -1,0 +1,145 @@
+---
+import { getDictionary } from '../i18n';
+import {
+  LOCALE_META,
+  LOCALES,
+  OFFICIAL_URLS,
+  getLocalizedPath,
+  getPrototypeNavPath,
+  type Locale,
+  type RouteKey,
+} from '../lib/localization';
+
+export interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+}
+
+const { locale, routeKey } = Astro.props;
+const dict = getDictionary(locale);
+
+const navItems: Array<{ key: RouteKey; label: string }> = [
+  { key: 'home', label: dict.nav.home },
+  { key: 'asterra', label: dict.nav.universe },
+  { key: 'characters', label: dict.nav.characters },
+  { key: 'volumes', label: dict.nav.volumes },
+  { key: 'releases', label: dict.nav.releases },
+  { key: 'gallery', label: dict.nav.gallery },
+  { key: 'archive', label: dict.nav.archive },
+];
+---
+
+<header class="ww-header">
+  <div class="ww-header-inner">
+    <a class="ww-brand" href={getLocalizedPath('home', locale)} aria-label={dict.brandAria}>
+      <img
+        src="/assets/images/wordmark.webp"
+        alt="WHITEWAKE"
+        width="720"
+        height="270"
+        srcset="/assets/images/wordmark-240.webp 240w, /assets/images/wordmark-360.webp 360w, /assets/images/wordmark.webp 720w"
+        sizes="(max-width: 520px) 108px, (max-width: 960px) 114px, 140px"
+        decoding="async"
+      />
+    </a>
+
+    <nav class="ww-nav-desktop" id="site-nav" aria-label={dict.navAriaLabel}>
+      {
+        navItems.map((item) => (
+          <a
+            href={getPrototypeNavPath(item.key, locale)}
+            aria-current={routeKey === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ww-header-end">
+      <div class="ww-lang-list" role="group" aria-label={dict.languageSelectorLabel}>
+        {
+          LOCALES.map((loc) => (
+            <a
+              class="ww-lang-link"
+              href={getLocalizedPath(routeKey, loc)}
+              lang={loc}
+              hreflang={loc}
+              aria-label={`${LOCALE_META[loc].shortLabel} — ${LOCALE_META[loc].nativeName}`}
+              aria-current={loc === locale ? 'true' : undefined}
+              data-locale-switch={loc}
+            >
+              {LOCALE_META[loc].shortLabel}
+            </a>
+          ))
+        }
+      </div>
+
+      <button
+        id="menu-open"
+        class="ww-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span>{dict.menuOpen}</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-drawer" class="ww-drawer" aria-label={dict.navAriaLabel}>
+  <div class="ww-drawer-inner">
+    <div class="ww-drawer-top">
+      <span class="ww-drawer-title">WHITEWAKE</span>
+      <button
+        id="drawer-close"
+        class="ww-drawer-close"
+        type="button"
+        aria-label={dict.menuClose}
+        autofocus
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <nav class="ww-drawer-nav" aria-label={dict.navAriaLabel}>
+      {
+        navItems.map((item) => (
+          <a
+            href={getPrototypeNavPath(item.key, locale)}
+            aria-current={routeKey === item.key ? 'page' : undefined}
+          >
+            <span>{item.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ww-drawer-footer">
+      <div class="ww-lang-list" role="group" aria-label={dict.languageSelectorLabel}>
+        {
+          LOCALES.map((loc) => (
+            <a
+              class="ww-lang-link"
+              href={getLocalizedPath(routeKey, loc)}
+              lang={loc}
+              hreflang={loc}
+              aria-label={`${LOCALE_META[loc].shortLabel} — ${LOCALE_META[loc].nativeName}`}
+              aria-current={loc === locale ? 'true' : undefined}
+              data-locale-switch={loc}
+            >
+              {LOCALE_META[loc].shortLabel}
+            </a>
+          ))
+        }
+      </div>
+
+      <a class="ww-text-link" href={OFFICIAL_URLS.encyclopedia}>
+        {dict.nav.encyclopedia} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</dialog>

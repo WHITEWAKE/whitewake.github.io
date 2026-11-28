@@ -1,0 +1,160 @@
+---
+import { GALLERY_CATEGORIES, getGalleryItems } from '../data/gallery';
+import { getDictionary } from '../i18n';
+import { getLocalizedPath, type Locale } from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const items = getGalleryItems();
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="gallery"
+  title={dict.routeMeta.gallery.title}
+  description={dict.routeMeta.gallery.description}
+>
+  <section class="ww-page-intro">
+    <div class="ww-wrap">
+      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{dict.nav.gallery}</span>
+      </nav>
+      <p class="ww-eyebrow">{dict.galleryPage.eyebrow}</p>
+      <h1>{dict.galleryPage.heading}</h1>
+      <p class="ww-lead" style="margin-bottom: 0;">{dict.galleryPage.lead}</p>
+    </div>
+  </section>
+
+  <section class="ww-section" data-gallery-filter-root>
+    <div class="ww-wrap">
+      <div class="ww-filter-bar" role="group" aria-label={dict.galleryPage.filterLabel}>
+        <button type="button" class="ww-filter-btn" data-gallery-cat="all" aria-pressed="true">
+          {dict.galleryPage.filterAll}
+        </button>
+        {
+          GALLERY_CATEGORIES.map((category) => (
+            <button
+              type="button"
+              class="ww-filter-btn"
+              data-gallery-cat={category.id}
+              aria-pressed="false"
+            >
+              {category.labels[locale]}
+            </button>
+          ))
+        }
+      </div>
+
+      <h2 class="ww-visually-hidden">{dict.galleryPage.heading}</h2>
+
+      <div class="ww-gallery-full-grid">
+        {
+          items.map((item, idx) => {
+            const copy = item.localized[locale];
+            return (
+              <figure
+                class="ww-gallery-card"
+                data-gallery-item
+                data-gallery-cat={item.category}
+              >
+                <button
+                  type="button"
+                  class="ww-gallery-card-media"
+                  data-lightbox-open
+                  data-art-src={item.src}
+                  data-art-alt={copy.alt}
+                  data-art-caption={`${copy.title} — ${copy.caption}`}
+                  data-art-width={String(item.width)}
+                  data-art-height={String(item.height)}
+                  aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
+                >
+                  <img
+                    src={item.src}
+                    alt={copy.alt}
+                    width={item.width}
+                    height={item.height}
+                    srcset={
+                      item.id === 'img-02'
+                        ? '/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/img-02.webp 1087w'
+                        : undefined
+                    }
+                    sizes={item.id === 'img-02' ? '(max-width: 800px) 46vw, 380px' : undefined}
+                    style={`object-position: ${item.objectPosition};`}
+                    loading={idx < 2 ? undefined : 'lazy'}
+                    fetchpriority={idx === 0 ? 'high' : undefined}
+                    decoding={idx === 0 ? 'sync' : 'async'}
+                  />
+                </button>
+                <figcaption>
+                  <span>{copy.title}</span>
+                  <span class="ww-gallery-code">{item.code}</span>
+                </figcaption>
+              </figure>
+            );
+          })
+        }
+      </div>
+
+      <div class="ww-empty-state" hidden data-gallery-empty role="status" aria-live="polite">
+        <h2>{dict.galleryPage.emptyTitle}</h2>
+        <p>{dict.galleryPage.emptyBody}</p>
+        <button type="button" class="ww-btn ww-btn-secondary" data-gallery-reset>
+          {dict.galleryPage.resetFilter}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <dialog
+    id="art-dialog"
+    class="ww-lightbox"
+    aria-label={dict.galleryPage.dialogAriaLabel}
+  >
+    <div class="ww-lightbox-bar">
+      <span id="lightbox-counter" class="ww-meta-note">1 / {items.length}</span>
+      <div class="ww-lightbox-controls">
+        <button
+          type="button"
+          id="lightbox-prev"
+          class="ww-lightbox-btn"
+          aria-label={dict.galleryPage.prevLabel}
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          id="lightbox-next"
+          class="ww-lightbox-btn"
+          aria-label={dict.galleryPage.nextLabel}
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="ww-lightbox-btn"
+          aria-label={dict.galleryPage.closeLabel}
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </div>
+    <img
+      id="lightbox-img"
+      class="ww-lightbox-img"
+      src={items[0].src}
+      alt={items[0].localized[locale].alt}
+      width={items[0].width}
+      height={items[0].height}
+      decoding="async"
+    />
+    <p id="lightbox-caption" class="ww-lightbox-caption"></p>
+  </dialog>
+</BaseLayout>

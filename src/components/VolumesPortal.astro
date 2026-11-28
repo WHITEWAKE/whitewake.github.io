@@ -1,0 +1,63 @@
+---
+import { getDictionary } from '../i18n';
+import { OFFICIAL_URLS, getLocalizedPath, type Locale } from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="volumes"
+  title={dict.routeMeta.volumes.title}
+  description={dict.routeMeta.volumes.description}
+>
+  <section class="ww-page-intro">
+    <div class="ww-wrap">
+      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{dict.nav.volumes}</span>
+      </nav>
+      <p class="ww-eyebrow">{dict.volumesPage.eyebrow}</p>
+      <h1>{dict.volumesPage.heading}</h1>
+      <p class="ww-lead" style="margin-bottom: 0;">{dict.volumesPage.lead}</p>
+    </div>
+  </section>
+
+  <section class="ww-section">
+    <div class="ww-wrap ww-volume-grid">
+      <figure class="ww-volume-plate" aria-label={dict.volumesPage.title}>
+        <span class="ww-plate-brand">WHITEWAKE</span>
+        <span class="ww-plate-roman" aria-hidden="true">I</span>
+        <span class="ww-plate-label">VOLUME I</span>
+      </figure>
+
+      <div>
+        <p class="ww-eyebrow">{dict.volumesPage.pubEyebrow}</p>
+        <h2>{dict.volumesPage.title}</h2>
+        <span class="ww-status-line">{dict.volumesPage.status}</span>
+        <p class="ww-provisional-note">{dict.volumesPage.provisionalNote}</p>
+        <p class="ww-lead">{dict.volumesPage.pubLead}</p>
+        <p>{dict.volumesPage.pubBody}</p>
+        <p>{dict.volumesPage.pubPolicyNote}</p>
+        <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.5rem;">
+          <a class="ww-btn ww-btn-primary" href={OFFICIAL_URLS.encyclopedia}>
+            <span>{dict.volumesPage.encyclopediaCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('archive', locale)}>
+            <span>{dict.volumesPage.archiveCta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

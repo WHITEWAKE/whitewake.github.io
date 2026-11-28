@@ -1,0 +1,111 @@
+---
+import { getPublishedCharacters } from '../data/characters';
+import { getDictionary } from '../i18n';
+import { getLocalizedPath, type Locale } from '../lib/localization';
+
+export interface Props {
+  locale: Locale;
+  isPageHero?: boolean;
+  showAllCharactersLink?: boolean;
+}
+
+const { locale, isPageHero = false, showAllCharactersLink = true } = Astro.props;
+const dict = getDictionary(locale);
+const characters = getPublishedCharacters();
+---
+
+<div class="ww-character-showcase" data-character-roster>
+  {
+    characters.length > 1 && (
+      <div class="ww-roster-bar" role="group" aria-label={dict.homeSections.characterHighlight.selectorLabel}>
+        {characters.map((char, idx) => (
+          <button
+            type="button"
+            class="ww-roster-chip"
+            data-char-select={char.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {char.locales[locale].name}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    characters.map((char, idx) => {
+      const data = char.locales[locale];
+      const profileHref = char.profileRoutes[locale];
+      const compactFacts = isPageHero ? data.facts : data.facts.slice(0, 4);
+
+      return (
+        <article
+          id={char.id}
+          class="ww-character-stage"
+          data-char-panel={char.id}
+          hidden={idx !== 0}
+        >
+          <figure class="ww-character-art">
+            <img
+              src={char.portraitSrc}
+              alt={data.portraitAlt}
+              width={char.portraitWidth}
+              height={char.portraitHeight}
+              srcset={char.portraitSrcSet}
+              sizes="(max-width: 800px) calc(100vw - 2rem), 540px"
+              loading={isPageHero && idx === 0 ? undefined : 'lazy'}
+              fetchpriority={isPageHero && idx === 0 ? 'high' : undefined}
+              decoding="async"
+            />
+          </figure>
+
+          <div class="ww-character-copy">
+            <p class="ww-eyebrow">{dict.homeSections.characterHighlight.eyebrow}</p>
+            <h2 class="ww-character-name">{data.name}</h2>
+            <p class="ww-character-sub">
+              {data.speciesLabel} / {data.universeLabel}
+            </p>
+            <p class="ww-lead">{data.summary}</p>
+
+            <dl class="ww-facts-compact">
+              {compactFacts.map((fact) => (
+                <div>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div class="ww-actions" style="justify-content: flex-start;">
+              <a class="ww-btn ww-btn-primary" href={profileHref}>
+                <span>
+                  {isPageHero
+                    ? dict.charactersPage.profileCta
+                    : dict.homeSections.characterHighlight.profileCta}
+                </span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="ww-btn ww-btn-secondary" href={char.dossierUrl}>
+                <span>
+                  {isPageHero
+                    ? dict.charactersPage.dossierCta
+                    : dict.homeSections.characterHighlight.dossierCta}
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            {showAllCharactersLink && (
+              <div style="margin-top: 1.1rem;">
+                <a class="ww-text-link" href={getLocalizedPath('characters', locale)}>
+                  {dict.homeSections.characterHighlight.allCharactersCta} →
+                </a>
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+

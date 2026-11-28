@@ -1,0 +1,48 @@
+---
+import { getDictionary } from '../i18n';
+import { getLocalizedPath, getPrototypeNavPath, type Locale } from '../lib/localization';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section class="ww-hero" aria-label={dict.hero.title}>
+  <div class="ww-hero-media">
+    <img
+      src="/assets/images/banner.webp"
+      alt={dict.hero.imageAlt}
+      width="1911"
+      height="823"
+      srcset="/assets/images/banner-480.webp 480w, /assets/images/banner-720.webp 720w, /assets/images/banner-960.webp 960w, /assets/images/banner-1440.webp 1440w, /assets/images/banner.webp 1911w"
+      sizes="(max-width: 800px) 100vw, (max-width: 1532px) 1532px, 100vw"
+      fetchpriority="high"
+      decoding="sync"
+    />
+  </div>
+
+  <div class="ww-hero-scrim" aria-hidden="true"></div>
+
+  <div class="ww-wrap ww-hero-content">
+    <p class="ww-eyebrow">{dict.hero.eyebrow}</p>
+    <h1>{dict.hero.title}</h1>
+    <p class="ww-hero-tagline">{dict.hero.tagline}</p>
+    <p class="ww-hero-desc">{dict.hero.description}</p>
+    <div class="ww-actions">
+      <a class="ww-btn ww-btn-primary" href={getPrototypeNavPath('asterra', locale)}>
+        <span>{dict.hero.primaryCta}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('characters', locale)}>
+        <span>{dict.hero.secondaryCta}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="ww-hero-credit">{dict.hero.credit}</div>
+</section>
+

@@ -1,0 +1,189 @@
+---
+import { getPublishedCharacters } from '../data/characters';
+import { getGalleryItems } from '../data/gallery';
+import { getPublishedReleases } from '../data/releases';
+import { getDictionary } from '../i18n';
+import {
+  OFFICIAL_URLS,
+  getCanonicalUrl,
+  getLocalizedPath,
+  type Locale,
+} from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReleaseCard from './ReleaseCard.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const sydney = getPublishedCharacters().find((c) => c.id === 'sydney-smoke');
+const sydneyLocaleData = sydney?.locales[locale];
+const galleryStudies = getGalleryItems().filter((item) =>
+  ['img-03', 'img-04', 'img-06', 'img-08'].includes(item.id)
+);
+const relatedReleases = getPublishedReleases()
+  .filter((rel) => rel.relatedCharacters.includes('sydney-smoke'))
+  .slice(0, 3);
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="sydney-smoke"
+  title={dict.routeMeta['sydney-smoke'].title}
+  description={dict.routeMeta['sydney-smoke'].description}
+  ogImage={`${OFFICIAL_URLS.site}/assets/images/sydney.webp`}
+  includeCharacterJsonLd={true}
+  characterProfileUrl={getCanonicalUrl('sydney-smoke', locale)}
+>
+  <section class="ww-page-intro">
+    <div class="ww-wrap">
+      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <a href={getLocalizedPath('characters', locale)}>{dict.nav.characters}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{dict.sydneyPage.heading}</span>
+      </nav>
+      <p class="ww-eyebrow">{dict.sydneyPage.eyebrow}</p>
+      <h1>{dict.sydneyPage.heading}</h1>
+      <p class="ww-lead" style="margin-bottom: 0;">{dict.sydneyPage.lead}</p>
+    </div>
+  </section>
+
+  {
+    sydney && sydneyLocaleData && (
+      <section class="ww-section">
+        <div class="ww-wrap">
+          <article class="ww-character-stage">
+            <figure class="ww-character-art">
+              <img
+                src={sydney.portraitSrc}
+                alt={dict.sydneyPage.portraitAlt}
+                width={sydney.portraitWidth}
+                height={sydney.portraitHeight}
+                srcset={sydney.portraitSrcSet}
+                sizes="(max-width: 800px) calc(100vw - 2rem), 540px"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </figure>
+
+            <div class="ww-character-copy">
+              <p class="ww-eyebrow">{dict.sydneyPage.identityEyebrow}</p>
+              <h2 class="ww-character-name">{sydneyLocaleData.name}</h2>
+              <p class="ww-character-sub">{dict.sydneyPage.sub}</p>
+              <p>{sydneyLocaleData.summary}</p>
+
+              <dl class="ww-facts-compact">
+                {sydneyLocaleData.facts.map((fact) => (
+                  <div>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div class="ww-actions" style="justify-content: flex-start;">
+                <a class="ww-btn ww-btn-primary" href={getLocalizedPath('archive', locale)}>
+                  <span>{dict.sydneyPage.archiveCta}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a class="ww-btn ww-btn-secondary" href={sydney.dossierUrl}>
+                  <span>{dict.sydneyPage.encyclopediaCta}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="ww-section ww-section-obsidian" aria-labelledby="sydney-identity-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head">
+        <div>
+          <p class="ww-eyebrow">{dict.sydneyPage.identityEyebrow}</p>
+          <h2 id="sydney-identity-heading">{dict.sydneyPage.identityHeading}</h2>
+        </div>
+      </div>
+
+      <div class="ww-pillars">
+        {
+          dict.sydneyPage.sections.map((section) => (
+            <article class="ww-pillar">
+              <h3>{section.title}</h3>
+              <p>{section.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ww-section" aria-labelledby="sydney-visual-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head">
+        <div>
+          <p class="ww-eyebrow">{dict.sydneyPage.visualEyebrow}</p>
+          <h2 id="sydney-visual-heading">{dict.sydneyPage.visualHeading}</h2>
+        </div>
+        <a class="ww-text-link" href={getLocalizedPath('gallery', locale)}>
+          {dict.sydneyPage.galleryCta} →
+        </a>
+      </div>
+
+      <div class="ww-gallery-preview-grid">
+        {
+          galleryStudies.map((art) => {
+            const copy = art.localized[locale];
+            return (
+              <figure class="ww-gallery-preview-item">
+                <a
+                  class="ww-gallery-preview-media"
+                  href={getLocalizedPath('gallery', locale)}
+                  aria-label={copy.title}
+                >
+                  <img
+                    src={art.src}
+                    alt={copy.alt}
+                    width={art.width}
+                    height={art.height}
+                    style={`object-position: ${art.objectPosition};`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <span>{copy.title}</span>
+                  <span class="ww-gallery-code">{art.code}</span>
+                </figcaption>
+              </figure>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ww-section ww-section-obsidian" aria-labelledby="sydney-dossiers-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head">
+        <div>
+          <p class="ww-eyebrow">{dict.sydneyPage.dossiersEyebrow}</p>
+          <h2 id="sydney-dossiers-heading">{dict.sydneyPage.dossiersHeading}</h2>
+        </div>
+        <a class="ww-text-link" href={getLocalizedPath('releases', locale)}>
+          {dict.homeSections.latestRelease.allReleasesLink} →
+        </a>
+      </div>
+
+      <div class="ww-release-grid">
+        {relatedReleases.map((item) => <ReleaseCard item={item} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,432 @@
+import type { Locale } from '../lib/localization';
+
+export type GalleryCategoryId = 'key-art' | 'character-studies' | 'atmosphere-interiors';
+
+export interface GalleryCategoryDefinition {
+  id: GalleryCategoryId;
+  labels: Record<Locale, string>;
+}
+
+export const GALLERY_CATEGORIES: readonly GalleryCategoryDefinition[] = [
+  {
+    id: 'key-art',
+    labels: {
+      'pt-BR': 'Artes Principais',
+      en: 'Key Art',
+      ru: 'Ключевые иллюстрации',
+    },
+  },
+  {
+    id: 'character-studies',
+    labels: {
+      'pt-BR': 'Estudos de Personagem',
+      en: 'Character Studies',
+      ru: 'Портреты и костюмы',
+    },
+  },
+  {
+    id: 'atmosphere-interiors',
+    labels: {
+      'pt-BR': 'Cenários e Atmosfera',
+      en: 'Environments & Atmosphere',
+      ru: 'Локации и атмосфера',
+    },
+  },
+] as const;
+
+export interface GalleryItem {
+  id: string;
+  order: number;
+  code: string;
+  src: string;
+  width: number;
+  height: number;
+  objectPosition: string;
+  category: GalleryCategoryId;
+  characterTag: string;
+  localized: Record<
+    Locale,
+    {
+      title: string;
+      caption: string;
+      alt: string;
+    }
+  >;
+}
+
+export const GALLERY_ITEMS: readonly GalleryItem[] = [
+  {
+    id: 'img-01',
+    order: 1,
+    code: '01 / KEY ART',
+    src: '/assets/images/img-01.webp',
+    width: 1600,
+    height: 800,
+    objectPosition: '42% 20%',
+    category: 'key-art',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Arte Principal — Horizonte de Asterra',
+        caption: 'Sydney Smoke diante das torres urbanas ao entardecer',
+        alt: 'Ilustração principal oficial de WHITEWAKE mostrando Sydney Smoke diante de torres urbanas iluminadas ao pôr do sol',
+      },
+      en: {
+        title: 'Key Visual — Skyline of Asterra',
+        caption: 'Sydney Smoke before sunlit urban towers',
+        alt: 'Official WHITEWAKE key visual showing Sydney Smoke standing before illuminated cityscape towers',
+      },
+      ru: {
+        title: 'Ключевая иллюстрация — Горизонт Астерры',
+        caption: 'Сидни Смоук на фоне городских башен на закате',
+        alt: 'Ключевая официальная иллюстрация WHITEWAKE с Сидни Смоук на фоне городских башен',
+      },
+    },
+  },
+  {
+    id: 'img-02',
+    order: 2,
+    code: '02 / RETRATO',
+    src: '/assets/images/img-02.webp',
+    width: 1087,
+    height: 1447,
+    objectPosition: '50% 15%',
+    category: 'character-studies',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Retrato Oficial — Traje Cerimonial',
+        caption: 'Retrato vertical de Sydney Smoke em uniforme branco, preto e dourado',
+        alt: 'Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados',
+      },
+      en: {
+        title: 'Official Portrait — Ceremonial Attire',
+        caption: 'Vertical portrait of Sydney Smoke in white, black and gold attire',
+        alt: 'Official portrait of Sydney Smoke with silver-white wolfcut hair, red-amber draconic eyes and white-and-gold outfit',
+      },
+      ru: {
+        title: 'Официальный портрет — Церемониальный костюм',
+        caption: 'Вертикальный портрет Сидни Смоук в белом, чёрном и золотом костюме',
+        alt: 'Официальный портрет Сидни Смоук с серебристо-белыми волосами, красно-янтарными глазами и золотой отделкой костюма',
+      },
+    },
+  },
+  {
+    id: 'img-03',
+    order: 3,
+    code: '03 / ESTUDO',
+    src: '/assets/images/img-03.webp',
+    width: 1254,
+    height: 1254,
+    objectPosition: '50% 22%',
+    category: 'character-studies',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Estudo de Traços Elyren',
+        caption: 'Olhos dracônicos vermelho-âmbar e orelhas pontiagudas em detalhe',
+        alt: 'Folha de estudo oficial detalhando o rosto, os olhos dracônicos vermelho-âmbar e as pequenas orelhas pontiagudas de Sydney Smoke',
+      },
+      en: {
+        title: 'Elyren Trait Study',
+        caption: 'Close study of red-amber draconic eyes and pointed ears',
+        alt: 'Official feature sheet studying Sydney Smoke’s face, red-amber draconic eyes and pointed ears',
+      },
+      ru: {
+        title: 'Исследование черт Элирен',
+        caption: 'Крупный план красно-янтарных драконьих глаз и заострённых ушей',
+        alt: 'Официальный лист деталей внешности Сидни Смоук с крупным планом драконьих глаз и заострённых ушей',
+      },
+    },
+  },
+  {
+    id: 'img-04',
+    order: 4,
+    code: '04 / FIGURINO',
+    src: '/assets/images/img-04.webp',
+    width: 1535,
+    height: 1024,
+    objectPosition: '38% 14%',
+    category: 'character-studies',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Folha de Referência — Três Vistas',
+        caption: 'Referência completa do traje branco e dourado com emblemas',
+        alt: 'Folha oficial de referência de personagem mostrando Sydney Smoke em vistas frontal, lateral e posterior',
+      },
+      en: {
+        title: 'Reference Sheet — Three-View Attire',
+        caption: 'Full costume sheet of the white and gold uniform',
+        alt: 'Official character costume sheet depicting Sydney Smoke in front, side and back views',
+      },
+      ru: {
+        title: 'Референс-лист костюма — Три ракурса',
+        caption: 'Полная развёртка белого с золотом костюма и эмблем',
+        alt: 'Официальный референс-лист костюма Сидни Смоук в трёх ракурсах: спереди, сбоку и со спины',
+      },
+    },
+  },
+  {
+    id: 'img-05',
+    order: 5,
+    code: '05 / CENA',
+    src: '/assets/images/img-05.webp',
+    width: 1600,
+    height: 900,
+    objectPosition: '50% 22%',
+    category: 'atmosphere-interiors',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Aposentos em Crepúsculo',
+        caption: 'Sydney Smoke sentada em quarto antigo sob luz crepuscular',
+        alt: 'Ilustração oficial de Sydney Smoke sentada sobre uma cama em um quarto antigo com frestas luminosas',
+      },
+      en: {
+        title: 'Dusk Chambers',
+        caption: 'Sydney Smoke seated in an aged room lit by twilight',
+        alt: 'Official illustration of Sydney Smoke seated in a weathered chamber under crepuscular light',
+      },
+      ru: {
+        title: 'Сумеречные покои',
+        caption: 'Сидни Смоук в старинной комнате в лучах сумеречного света',
+        alt: 'Официальная иллюстрация Сидни Смоук в старинной спальне при сумеречном освещении',
+      },
+    },
+  },
+  {
+    id: 'img-06',
+    order: 6,
+    code: '06 / HABILIDADE',
+    src: '/assets/images/img-06.webp',
+    width: 1024,
+    height: 1536,
+    objectPosition: '50% 14%',
+    category: 'key-art',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Manifestação da Fumaça Branca',
+        caption: 'Fios densos de fumaça branca emanando da mão direita elevada',
+        alt: 'Ilustração oficial de Sydney Smoke evocando fios de fumaça branca na mão direita em traje branco e preto com trança dourada',
+      },
+      en: {
+        title: 'Manifestation of White Smoke',
+        caption: 'Delicate wisps of white smoke rising from her raised hand',
+        alt: 'Official artwork of Sydney Smoke summoning white smoke from her raised right hand in dark-and-gold attire',
+      },
+      ru: {
+        title: 'Проявление белого дыма',
+        caption: 'Струи белого дыма, поднимающиеся от поднятой правой руки',
+        alt: 'Официальная иллюстрация Сидни Смоук, вызывающей белый дым поднятой правой рукой',
+      },
+    },
+  },
+  {
+    id: 'img-07',
+    order: 7,
+    code: '07 / URBANO',
+    src: '/assets/images/img-07.webp',
+    width: 1087,
+    height: 1447,
+    objectPosition: '50% 14%',
+    category: 'character-studies',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Estudo Urbano — Jaqueta Preta e Âmbar',
+        caption: 'Sydney Smoke em vestimenta urbana sentada em degraus externos',
+        alt: 'Ilustração oficial de Sydney Smoke usando jaqueta preta com detalhes amarelos sentada ao ar livre diante de edifícios modernos',
+      },
+      en: {
+        title: 'Urban Study — Black and Amber Jacket',
+        caption: 'Sydney Smoke in contemporary streetwear seated outdoors',
+        alt: 'Official illustration of Sydney Smoke wearing a black and yellow streetwear jacket outdoors against a city skyline',
+      },
+      ru: {
+        title: 'Городской образ — Чёрно-жёлтая куртка',
+        caption: 'Сидни Смоук в повседневной городской одежде на открытой террасе',
+        alt: 'Официальная иллюстрация Сидни Смоук в чёрно-жёлтой городской куртке на фоне современного мегаполиса',
+      },
+    },
+  },
+  {
+    id: 'img-08',
+    order: 8,
+    code: '08 / ESCADARIA',
+    src: '/assets/images/img-08.webp',
+    width: 1087,
+    height: 1447,
+    objectPosition: '50% 14%',
+    category: 'character-studies',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Figurino Branco e Dourado na Escadaria',
+        caption: 'Sydney Smoke de olhos fechados em traje cerimonial em saguão iluminado',
+        alt: 'Ilustração oficial de Sydney Smoke vestindo traje branco e dourado parada em uma escadaria iluminada',
+      },
+      en: {
+        title: 'White and Gold Attire on the Staircase',
+        caption: 'Sydney Smoke with eyes closed along a sunlit architectural stair',
+        alt: 'Official artwork of Sydney Smoke in white and gold ceremonial attire standing beside a sunlit balustrade',
+      },
+      ru: {
+        title: 'Белый с золотом костюм на лестнице',
+        caption: 'Сидни Смоук в парадном костюме в залитом солнцем зале с лестницей',
+        alt: 'Официальная иллюстрация Сидни Смоук в белом с золотом костюме на освещённой лестнице',
+      },
+    },
+  },
+  {
+    id: 'img-09',
+    order: 9,
+    code: '09 / PRAÇA',
+    src: '/assets/images/img-09.webp',
+    width: 1600,
+    height: 900,
+    objectPosition: '50% 18%',
+    category: 'atmosphere-interiors',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Praça Ensolarada e Gatos',
+        caption: 'Sydney Smoke sentada em jardim urbano acariciando dois gatos',
+        alt: 'Ilustração oficial de ambiente externo com Sydney Smoke sentada no calçamento de uma praça acariciando um gato rajado junto a outro gato adormecido',
+      },
+      en: {
+        title: 'Sunlit Courtyard and Cats',
+        caption: 'Sydney Smoke in a leafy urban square accompanied by two cats',
+        alt: 'Official outdoor illustration featuring Sydney Smoke seated in a sunlit courtyard greeting two cats',
+      },
+      ru: {
+        title: 'Солнечный сквер и коты',
+        caption: 'Сидни Смоук на залитой солнцем мостовой сквера рядом с двумя котами',
+        alt: 'Официальная иллюстрация открытой локации: Сидни Смоук сидит на площади в окружении цветов рядом с двумя котами',
+      },
+    },
+  },
+  {
+    id: 'img-10',
+    order: 10,
+    code: '10 / PASSARELA',
+    src: '/assets/images/img-10.webp',
+    width: 1087,
+    height: 1446,
+    objectPosition: '50% 14%',
+    category: 'character-studies',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Estudo de Traje — Azul-Petróleo e Laranja',
+        caption: 'Sydney Smoke olhando por cima do ombro em passarela envidraçada',
+        alt: 'Ilustração oficial de Sydney Smoke em passarela moderna envidraçada usando jaqueta azul-petróleo com detalhes em laranja',
+      },
+      en: {
+        title: 'Costume Study — Teal and Orange Jacket',
+        caption: 'Sydney Smoke looking back along a glass-lined walkway',
+        alt: 'Official illustration of Sydney Smoke turning over her shoulder along a modern glass walkway in a teal and orange jacket',
+      },
+      ru: {
+        title: 'Образ — Бирюзовая с оранжевым куртка',
+        caption: 'Сидни Смоук оглядывается на современной стеклянной галерее',
+        alt: 'Официальная иллюстрация Сидни Смоук в бирюзовой куртке с оранжевыми деталями на стеклянной галерее',
+      },
+    },
+  },
+  {
+    id: 'img-11',
+    order: 11,
+    code: '11 / VESTÍBULO',
+    src: '/assets/images/img-11.webp',
+    width: 1086,
+    height: 1448,
+    objectPosition: '50% 15%',
+    category: 'character-studies',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Retrato em Saguão Histórico',
+        caption: 'Sydney Smoke em traje branco e dourado diante de arcadas',
+        alt: 'Retrato oficial de Sydney Smoke vestindo uniforme cerimonial branco, preto e dourado em interior monumental',
+      },
+      en: {
+        title: 'Portrait in Grand Hall',
+        caption: 'Sydney Smoke in white and gold ceremonial dress before vaulted arches',
+        alt: 'Official portrait of Sydney Smoke standing beneath grand vaulted arches in ceremonial attire',
+      },
+      ru: {
+        title: 'Портрет в торжественном зале',
+        caption: 'Сидни Смоук в белом с золотом костюме под высокими сводами',
+        alt: 'Официальный портрет Сидни Смоук в белом, чёрном и золотом костюме в просторном сводчатом зале',
+      },
+    },
+  },
+  {
+    id: 'img-12',
+    order: 12,
+    code: '12 / NOTURNO',
+    src: '/assets/images/img-12.webp',
+    width: 1087,
+    height: 1446,
+    objectPosition: '50% 14%',
+    category: 'key-art',
+    characterTag: 'Sydney Smoke',
+    localized: {
+      'pt-BR': {
+        title: 'Traços de Fumaça ao Crepúsculo',
+        caption: 'Sydney Smoke em jaqueta branca e violeta cercada por fumaça branca',
+        alt: 'Ilustração oficial de Sydney Smoke ao anoitecer usando jaqueta branca e roxa enquanto fios de fumaça branca se dispersam à sua volta',
+      },
+      en: {
+        title: 'Twilight Smoke Trails',
+        caption: 'Sydney Smoke in white and violet jacket encircled by white smoke',
+        alt: 'Official twilight artwork of Sydney Smoke in a white and violet technical jacket surrounded by drifting white smoke',
+      },
+      ru: {
+        title: 'Нити дыма в сумерках',
+        caption: 'Сидни Смоук в бело-фиолетовой куртке в потоках белого дыма',
+        alt: 'Официальная вечерняя иллюстрация Сидни Смоук в бело-фиолетовой куртке, окружённой струями белого дыма',
+      },
+    },
+  },
+  {
+    id: 'img-13',
+    order: 13,
+    code: '13 / AMBIENTE',
+    src: '/assets/images/img-13.webp',
+    width: 1600,
+    height: 900,
+    objectPosition: '50% 50%',
+    category: 'atmosphere-interiors',
+    characterTag: 'Asterra',
+    localized: {
+      'pt-BR': {
+        title: 'Sala em Ruínas e Molduras',
+        caption: 'Interior antigo com quadros emoldurados apoiados sobre móvel de madeira',
+        alt: 'Ilustração oficial de ambiente em WHITEWAKE mostrando um interior antigo e desgastado com quadros de paisagens emoldurados sobre um móvel de madeira',
+      },
+      en: {
+        title: 'Weathered Room and Framed Memory',
+        caption: 'Aged interior room with framed landscape paintings on a wooden cabinet',
+        alt: 'Official environment illustration showing a weathered interior room with framed landscape pictures resting on a wooden cabinet',
+      },
+      ru: {
+        title: 'Старинная комната и картины в рамах',
+        caption: 'Обветшалый интерьер с пейзажами в рамах на деревянном комоде',
+        alt: 'Официальная иллюстрация интерьера WHITEWAKE: обветшалая комната с картинами пейзажей на деревянном комоде',
+      },
+    },
+  },
+] as const;
+
+export function getGalleryItems(): GalleryItem[] {
+  return [...GALLERY_ITEMS].sort((a, b) => a.order - b.order);
+}
+
+export function getGalleryCategoryLabel(categoryId: GalleryCategoryId, locale: Locale): string {
+  const match = GALLERY_CATEGORIES.find((c) => c.id === categoryId);
+  return match ? match.labels[locale] : categoryId;
+}
+

@@ -1,0 +1,55 @@
+---
+import { getCategoryLabel, type ReleaseItem } from '../data/releases';
+import { getDictionary } from '../i18n';
+import { LOCALE_META, type Locale } from '../lib/localization';
+
+export interface Props {
+  item: ReleaseItem;
+  locale: Locale;
+}
+
+const { item, locale } = Astro.props;
+const dict = getDictionary(locale);
+const copy = item.localized[locale];
+const categoryLabel = getCategoryLabel(item.category, locale);
+const showOriginalRef = item.originalLocale !== locale;
+---
+
+<article class="ww-release-card" data-release-card data-release-cat={item.category}>
+  <div class="ww-release-thumb">
+    <img
+      src={item.featuredImage}
+      alt={copy.imageAlt}
+      width={item.imageWidth}
+      height={item.imageHeight}
+      style={`object-position: ${item.objectPosition};`}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="ww-release-body">
+    <div class="ww-spotlight-meta">
+      <span class="ww-tag">{categoryLabel}</span>
+      <span class="ww-meta-note">{item.sourceLanguageBadge}</span>
+    </div>
+    <h3>{copy.title}</h3>
+    {
+      showOriginalRef && (
+        <p class="ww-release-original" lang={item.originalLocale}>
+          {dict.releasesPage.originalTitleLabel} ({LOCALE_META[item.originalLocale].shortLabel}):{' '}
+          {item.originalTitle}
+        </p>
+      )
+    }
+    <p>{copy.summary}</p>
+  </div>
+
+  <div class="ww-release-foot">
+    <span class="ww-meta-note">{copy.channelLabel}</span>
+    <a class="ww-text-link" href={item.link}>
+      <span>{dict.releasesPage.openRelease}</span>
+      <span aria-hidden="true">{item.isExternal ? '↗' : '→'}</span>
+    </a>
+  </div>
+</article>

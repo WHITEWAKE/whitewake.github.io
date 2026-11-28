@@ -1,0 +1,258 @@
+---
+import {
+  getCategoryLabel,
+  getFeaturedReleaseForLocale,
+  getPublishedReleases,
+} from '../data/releases';
+import { getDictionary } from '../i18n';
+import {
+  OFFICIAL_URLS,
+  getLocalizedPath,
+  getPrototypeNavPath,
+  type Locale,
+} from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CinematicHero from './CinematicHero.astro';
+import CharacterShowcase from './CharacterShowcase.astro';
+import ReleaseCard from './ReleaseCard.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const latestRelease = getFeaturedReleaseForLocale(locale);
+const latestCopy = latestRelease.localized[locale];
+const recentArticles = getPublishedReleases().slice(0, 3);
+---
+
+<BaseLayout locale={locale} routeKey="home">
+  <CinematicHero locale={locale} />
+
+  {/* 1. Latest Official Release Spotlight */}
+  <section class="ww-release-spotlight" aria-labelledby="latest-release-title">
+    <div class="ww-wrap ww-spotlight-card">
+      <div>
+        <div class="ww-spotlight-meta">
+          <span class="ww-tag">{dict.homeSections.latestRelease.eyebrow}</span>
+          <span class="ww-meta-note">
+            {getCategoryLabel(latestRelease.category, locale)} · {latestRelease.sourceLanguageBadge}
+          </span>
+        </div>
+        <h2 id="latest-release-title">{latestCopy.title}</h2>
+        <p>{latestCopy.summary}</p>
+      </div>
+
+      <div class="ww-spotlight-actions">
+        <a class="ww-btn ww-btn-primary" href={latestRelease.link}>
+          <span>
+            {latestRelease.isExternal
+              ? dict.homeSections.latestRelease.readExternal
+              : dict.homeSections.latestRelease.readInternal}
+          </span>
+          <span aria-hidden="true">{latestRelease.isExternal ? '↗' : '→'}</span>
+        </a>
+        <a class="ww-text-link" href={getLocalizedPath('releases', locale)}>
+          {dict.homeSections.latestRelease.allReleasesLink} →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. Brief Presentation of WHITEWAKE */}
+  <section class="ww-section ww-reveal">
+    <div class="ww-wrap ww-editorial-split">
+      <div>
+        <p class="ww-eyebrow">{dict.homeSections.about.eyebrow}</p>
+        <h2>{dict.homeSections.about.heading}</h2>
+      </div>
+      <div>
+        <p class="ww-lead">{dict.homeSections.about.lead}</p>
+        <p>{dict.homeSections.about.body}</p>
+        <a class="ww-text-link" href={getPrototypeNavPath('volumes', locale)}>
+          {dict.homeSections.about.cta} →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. Featured Character (Cinematic Roster Showcase) */}
+  <section class="ww-section ww-section-obsidian ww-reveal" aria-label={dict.homeSections.characterHighlight.rosterLabel}>
+    <div class="ww-wrap">
+      <CharacterShowcase locale={locale} isPageHero={false} showAllCharactersLink={true} />
+    </div>
+  </section>
+
+  {/* 4. Asterra Universe */}
+  <section id="asterra" class="ww-section ww-reveal" aria-labelledby="asterra-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head">
+        <div>
+          <p class="ww-eyebrow">{dict.homeSections.asterra.eyebrow}</p>
+          <h2 id="asterra-heading">{dict.homeSections.asterra.heading}</h2>
+        </div>
+        <div class="ww-actions">
+          <a class="ww-btn ww-btn-secondary" href={getPrototypeNavPath('asterra', locale)}>
+            <span>{dict.homeSections.asterra.cta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="ww-btn ww-btn-secondary" href={OFFICIAL_URLS.encyclopedia}>
+            <span>{dict.homeSections.asterra.encyclopediaCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="ww-asterra-frame">
+        <img
+          src="/assets/images/img-13.webp"
+          alt={dict.homeSections.asterra.imageAlt}
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{dict.homeSections.asterra.imageCaption}</figcaption>
+      </figure>
+
+      <div class="ww-editorial-split">
+        <p class="ww-lead">{dict.homeSections.asterra.lead}</p>
+        <p>{dict.homeSections.asterra.body}</p>
+      </div>
+
+      <div class="ww-pillars">
+        {
+          dict.homeSections.asterra.pillars.map((pillar) => (
+            <article class="ww-pillar">
+              <h3>{pillar.title}</h3>
+              <p>{pillar.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 5. WHITEWAKE — VOLUME I */}
+  <section id="volume-i" class="ww-section ww-section-obsidian ww-reveal" aria-labelledby="volume-heading">
+    <div class="ww-wrap ww-volume-grid">
+      <div class="ww-volume-plate" role="img" aria-label={dict.homeSections.volumeOne.provisionalNote}>
+        <span class="ww-plate-brand">WHITEWAKE</span>
+        <span class="ww-plate-roman" aria-hidden="true">I</span>
+        <span class="ww-plate-label">VOLUME I</span>
+      </div>
+
+      <div>
+        <p class="ww-eyebrow">{dict.homeSections.volumeOne.eyebrow}</p>
+        <h2 id="volume-heading">{dict.homeSections.volumeOne.title}</h2>
+        <p class="ww-status-line">{dict.homeSections.volumeOne.status}</p>
+        <p class="ww-lead">{dict.homeSections.volumeOne.lead}</p>
+        <p>{dict.homeSections.volumeOne.body}</p>
+        <p class="ww-provisional-note">{dict.homeSections.volumeOne.provisionalNote}</p>
+        <a class="ww-btn ww-btn-secondary" href={getPrototypeNavPath('volumes', locale)}>
+          <span>{dict.homeSections.volumeOne.cta}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* 6. Narrative Archive Preview */}
+  <section id="narrative-archive" class="ww-section ww-reveal" aria-labelledby="archive-heading">
+    <div class="ww-wrap ww-archive-grid">
+      <div>
+        <p class="ww-eyebrow">{dict.homeSections.narrativeArchive.eyebrow}</p>
+        <h2 id="archive-heading">{dict.homeSections.narrativeArchive.heading}</h2>
+        <p class="ww-lead">{dict.homeSections.narrativeArchive.lead}</p>
+        <p>{dict.homeSections.narrativeArchive.body}</p>
+        <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.5rem;">
+          <a class="ww-btn ww-btn-primary" href={getLocalizedPath('archive', locale)}>
+            <span>{dict.homeSections.narrativeArchive.cta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="ww-btn ww-btn-secondary" href={OFFICIAL_URLS.encyclopedia}>
+            <span>{dict.homeSections.narrativeArchive.encyclopediaCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <article class="ww-archive-folio">
+        <div class="ww-archive-folio-spine">
+          <span>{dict.homeSections.narrativeArchive.folioSpineLeft}</span>
+          <span>{dict.homeSections.narrativeArchive.folioSpineRight}</span>
+        </div>
+        <h3>{dict.homeSections.narrativeArchive.bookTitle}</h3>
+        <p>{dict.homeSections.narrativeArchive.bookSubtitle}</p>
+        <p class="ww-archive-folio-meta">{dict.homeSections.narrativeArchive.bookStateLabel}</p>
+      </article>
+    </div>
+  </section>
+
+  {/* 7. Recent Articles & Releases Selection */}
+  <section class="ww-section ww-section-obsidian ww-reveal" aria-labelledby="recent-articles-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head">
+        <div>
+          <p class="ww-eyebrow">{dict.homeSections.recentArticles.eyebrow}</p>
+          <h2 id="recent-articles-heading">{dict.homeSections.recentArticles.heading}</h2>
+          <p style="margin-top: 0.75rem; margin-bottom: 0;">
+            {dict.homeSections.recentArticles.lead}
+          </p>
+        </div>
+        <a class="ww-text-link" href={getLocalizedPath('releases', locale)}>
+          {dict.homeSections.recentArticles.viewAllCta} →
+        </a>
+      </div>
+
+      <div class="ww-release-grid">
+        {recentArticles.map((item) => <ReleaseCard item={item} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  {/* 8. Official Gallery Preview */}
+  <section id="gallery-preview" class="ww-section ww-reveal" aria-labelledby="gallery-preview-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head">
+        <div>
+          <p class="ww-eyebrow">{dict.homeSections.galleryPreview.eyebrow}</p>
+          <h2 id="gallery-preview-heading">{dict.homeSections.galleryPreview.heading}</h2>
+          <p style="margin-top: 0.75rem; margin-bottom: 0;">
+            {dict.homeSections.galleryPreview.lead}
+          </p>
+        </div>
+        <a class="ww-text-link" href={getPrototypeNavPath('gallery', locale)}>
+          {dict.homeSections.galleryPreview.cta} →
+        </a>
+      </div>
+
+      <div class="ww-gallery-preview-grid">
+        {
+          dict.homeSections.galleryPreview.items.map((art) => (
+            <figure class="ww-gallery-preview-item">
+              <a
+                class="ww-gallery-preview-media"
+                href={getPrototypeNavPath('gallery', locale)}
+                aria-label={art.caption}
+              >
+                <img
+                  src={art.src}
+                  alt={art.alt}
+                  width={art.width}
+                  height={art.height}
+                  style={`object-position: ${art.objectPosition};`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>{art.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

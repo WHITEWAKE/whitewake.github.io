@@ -1,0 +1,98 @@
+---
+import { getDictionary } from '../i18n';
+import { OFFICIAL_URLS, getLocalizedPath, type Locale } from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const asterraEssayUrl =
+  'https://medium.com/@whitewakeofficial/asterra-um-mundo-sob-duas-luas-o-universo-de-whitewake-2d56cc61daef';
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="asterra"
+  title={dict.routeMeta.asterra.title}
+  description={dict.routeMeta.asterra.description}
+>
+  <section class="ww-page-intro">
+    <div class="ww-wrap">
+      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{dict.nav.universe}</span>
+      </nav>
+      <p class="ww-eyebrow">{dict.asterraPage.eyebrow}</p>
+      <h1>{dict.asterraPage.heading}</h1>
+      <p class="ww-lead" style="margin-bottom: 0;">{dict.asterraPage.lead}</p>
+    </div>
+  </section>
+
+  <section class="ww-section">
+    <div class="ww-wrap">
+      <figure class="ww-asterra-frame">
+        <img
+          src="/assets/images/banner.webp"
+          alt={dict.asterraPage.imageAlt}
+          width="1911"
+          height="823"
+          srcset="/assets/images/banner-480.webp 480w, /assets/images/banner-720.webp 720w, /assets/images/banner-960.webp 960w, /assets/images/banner-1440.webp 1440w, /assets/images/banner.webp 1911w"
+          sizes="(max-width: 800px) calc(100vw - 2rem), min(1240px, 92vw)"
+          style="aspect-ratio: 1911 / 823;"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>{dict.asterraPage.imageCaption}</figcaption>
+      </figure>
+
+      <div class="ww-editorial-split">
+        <div>
+          <p class="ww-eyebrow">{dict.asterraPage.worldEyebrow}</p>
+          <h2>{dict.asterraPage.worldHeading}</h2>
+        </div>
+        <div>
+          <p class="ww-lead">{dict.asterraPage.worldLead}</p>
+          {dict.asterraPage.worldParagraphs.map((para) => <p>{para}</p>)}
+          <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.5rem;">
+            <a class="ww-btn ww-btn-primary" href={OFFICIAL_URLS.encyclopedia}>
+              <span>{dict.asterraPage.encyclopediaCta}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="ww-btn ww-btn-secondary" href={asterraEssayUrl}>
+              <span>{dict.asterraPage.mediumLinkLabel}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ww-section ww-section-obsidian" aria-labelledby="asterra-categories-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head">
+        <div>
+          <p class="ww-eyebrow">{dict.asterraPage.categoriesEyebrow}</p>
+          <h2 id="asterra-categories-heading">{dict.asterraPage.categoriesHeading}</h2>
+          <p style="margin-top: 0.75rem; margin-bottom: 0;">{dict.asterraPage.categoriesLead}</p>
+        </div>
+      </div>
+
+      <div class="ww-pillars">
+        {
+          dict.asterraPage.categories.map((cat) => (
+            <article class="ww-pillar">
+              <span class="ww-tag" style="margin-bottom: 0.45rem;">{cat.status}</span>
+              <h3>{cat.title}</h3>
+              <p>{cat.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
