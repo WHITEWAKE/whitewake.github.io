@@ -62,3 +62,4 @@ npm run build
 node scripts/verify-sync-plan.mjs
 ```
 Somente se `astro check` reportar `0 errors` e `verify-sync-plan.mjs` aprovar todas as rotas, arquivos de verificação, `sitemap.xml` e ausência de arquivos de desenvolvimento em `dist/`, o pacote estará apto para revisão de publicação pelo autor.
+

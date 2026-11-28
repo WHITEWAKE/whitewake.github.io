@@ -138,3 +138,4 @@ Quando o arquivo oficial do autor (ex.: `public/assets/models/archive-sydney-smo
    - Preencher `threeD.modelPath: '/assets/models/archive-sydney-smoke.glb'`.
    - Ajustar `scale`, `orientationEulerRad`, `camera`, `lighting` e o mapeamento `animations` para refletir exatamente os nomes reais das *Actions* no arquivo exportado.
 3. Nenhuma modificação nos textos de `chapters` em `pt-BR`, `en` ou `ru` é necessária; o mesmo modelo atenderá imediatamente os três idiomas, e para substituir o modelo futuramente basta trocar o `.glb` e atualizar os ajustes de câmera/animação em `threeD`.
+

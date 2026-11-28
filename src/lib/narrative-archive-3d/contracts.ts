@@ -131,3 +131,4 @@ export interface Archive3DRendererAdapter {
   exitTo2D(): Promise<void>;
   dispose(): void;
 }
+
