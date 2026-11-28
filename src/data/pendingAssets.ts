@@ -8,9 +8,11 @@ export type PendingAssetId =
   | 'ARC-3D-01'
   | 'ARC-3D-FUTURE';
 
+export type PendingAssetStatus = 'integrated' | 'reserved' | 'pending';
+
 export interface PendingAssetContract {
   id: PendingAssetId;
-  status: 'pending-author-asset' | 'conditional-on-release';
+  status: PendingAssetStatus;
   desktopAssetPath: string | null;
   mobileAssetPath: string | null;
   recommendedRatio: string;
@@ -24,13 +26,13 @@ export interface PendingAssetContract {
 export const PENDING_OFFICIAL_ASSETS: readonly PendingAssetContract[] = [
   {
     id: 'BRAND-01',
-    status: 'pending-author-asset',
-    desktopAssetPath: null,
-    mobileAssetPath: null,
+    status: 'integrated',
+    desktopAssetPath: '/assets/images/whitewake-wordmark.png',
+    mobileAssetPath: '/assets/images/responsive/whitewake-wordmark-360.webp',
     recommendedRatio: '8:3',
-    recommendedDimensions: '1440×540 px (master) · SVG vector preferred',
+    recommendedDimensions: '2048×682 px (master PNG RGBA) · 240w–720w WebP derivatives',
     acceptedFormats: 'SVG / WebP (RGBA) / PNG (RGBA)',
-    integrationLocation: 'src/components/SiteHeader.astro',
+    integrationLocation: 'src/components/SiteHeader.astro & src/components/SiteFooter.astro',
     focalPointDefault: '50% 50%',
     localizedAltPlaceholder: {
       'pt-BR': 'WHITEWAKE',
@@ -40,55 +42,55 @@ export const PENDING_OFFICIAL_ASSETS: readonly PendingAssetContract[] = [
   },
   {
     id: 'AST-ART-01',
-    status: 'pending-author-asset',
-    desktopAssetPath: null,
-    mobileAssetPath: null,
-    recommendedRatio: '21:9 desktop · 4:5 mobile',
-    recommendedDimensions: '2560×1080 px (desktop) · 1080×1350 px (mobile)',
+    status: 'integrated',
+    desktopAssetPath: '/assets/images/asterra-panorama.png',
+    mobileAssetPath: '/assets/images/responsive/asterra-panorama-768.webp',
+    recommendedRatio: '3:1 desktop · focal 16:9 mobile',
+    recommendedDimensions: '2048×682 px (master PNG) · 480w–2048w WebP derivatives',
     acceptedFormats: 'WebP / PNG',
     integrationLocation: 'src/components/HomePortal.astro & src/components/AsterraPortal.astro',
-    focalPointDefault: '50% 42%',
+    focalPointDefault: '62% 24%',
     localizedAltPlaceholder: {
-      'pt-BR': 'Panorama oficial de Asterra sob duas luas',
-      en: 'Official panorama of Asterra beneath two moons',
-      ru: 'Официальная панорама Астерры под двумя лунами',
+      'pt-BR': 'Paisagem noturna panorâmica de Asterra sob duas luas',
+      en: 'Official nocturnal panorama of Asterra beneath two moons',
+      ru: 'Официальная ночная панорама Asterra под двумя лунами',
     },
   },
   {
     id: 'VOL-ART-01',
-    status: 'pending-author-asset',
-    desktopAssetPath: null,
-    mobileAssetPath: null,
-    recommendedRatio: '2:3',
-    recommendedDimensions: '1200×1800 px (derivatives 400w / 640w / 960w)',
+    status: 'integrated',
+    desktopAssetPath: '/assets/images/whitewake-volume-01-cover.png',
+    mobileAssetPath: '/assets/images/responsive/whitewake-volume-01-cover-640.webp',
+    recommendedRatio: '1009:1559',
+    recommendedDimensions: '1009×1559 px (master PNG) · 400w / 640w / 960w WebP derivatives',
     acceptedFormats: 'WebP / PNG',
     integrationLocation: 'src/data/volumes.ts (Volume I)',
     focalPointDefault: '50% 35%',
     localizedAltPlaceholder: {
       'pt-BR': 'Capa oficial de WHITEWAKE — Volume I',
       en: 'Official cover artwork of WHITEWAKE — Volume I',
-      ru: 'Официальная обложка WHITEWAKE — Том I',
+      ru: 'Официальная обложка WHITEWAKE — Volume I',
     },
   },
   {
     id: 'VOL-ART-02',
-    status: 'conditional-on-release',
+    status: 'reserved',
     desktopAssetPath: null,
     mobileAssetPath: null,
     recommendedRatio: '2:3',
-    recommendedDimensions: '1200×1800 px',
+    recommendedDimensions: 'Reserved — undisclosed until authorized by the author',
     acceptedFormats: 'WebP / PNG',
-    integrationLocation: 'src/data/volumes.ts (future authorized publication)',
+    integrationLocation: 'src/data/volumes.ts (withheld)',
     focalPointDefault: '50% 35%',
     localizedAltPlaceholder: {
-      'pt-BR': 'Capa oficial futura de WHITEWAKE — Volume II',
-      en: 'Future official cover artwork of WHITEWAKE — Volume II',
-      ru: 'Будущая официальная обложка WHITEWAKE — Том II',
+      'pt-BR': 'Reservado',
+      en: 'Reserved',
+      ru: 'Зарезервировано',
     },
   },
   {
     id: 'ARC-3D-01',
-    status: 'pending-author-asset',
+    status: 'pending',
     desktopAssetPath: null,
     mobileAssetPath: null,
     recommendedRatio: 'N/A (0.24m × 0.32m × 0.045m Metric 1.0)',
@@ -99,12 +101,12 @@ export const PENDING_OFFICIAL_ASSETS: readonly PendingAssetContract[] = [
     localizedAltPlaceholder: {
       'pt-BR': 'Arquivo I — Sydney Smoke em edição interativa',
       en: 'Archive I — Sydney Smoke interactive volume',
-      ru: 'Архив I — Сидни Смоук',
+      ru: 'Архив I — Sydney Smoke',
     },
   },
   {
     id: 'ARC-3D-FUTURE',
-    status: 'pending-author-asset',
+    status: 'pending',
     desktopAssetPath: null,
     mobileAssetPath: null,
     recommendedRatio: 'N/A (Metric 1.0)',
