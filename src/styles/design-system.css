@@ -2045,6 +2045,11 @@ button.ww-gallery-card-media {
   gap: 0.5rem;
 }
 
+.ww-lightbox-btn[hidden],
+.ww-lightbox-bar [hidden] {
+  display: none;
+}
+
 .ww-lightbox-btn {
   display: inline-flex;
   align-items: center;
@@ -2367,7 +2372,7 @@ button.ww-gallery-card-media {
   }
 
   .ww-asterra-panorama-media img {
-    object-position: 72% 24%;
+    object-position: 88% 22%;
   }
 
   .ww-asterra-panorama-scrim {

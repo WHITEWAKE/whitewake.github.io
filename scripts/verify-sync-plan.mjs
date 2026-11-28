@@ -103,6 +103,24 @@ for (let i = 1; i <= 13; i += 1) {
   }
 }
 
+const RC03_OFFICIAL_MASTERS = [
+  'assets/images/whitewake-wordmark.png',
+  'assets/images/asterra-panorama.png',
+  'assets/images/whitewake-volume-01-cover.png',
+];
+
+const RC03_DERIVATIVES = [
+  ...[240, 360, 480, 720].map((w) => `assets/images/responsive/whitewake-wordmark-${w}.webp`),
+  ...[480, 768, 1024, 1440, 1920, 2048].map((w) => `assets/images/responsive/asterra-panorama-${w}.webp`),
+  ...[400, 640, 960].map((w) => `assets/images/responsive/whitewake-volume-01-cover-${w}.webp`),
+];
+
+for (const rel of [...RC03_OFFICIAL_MASTERS, ...RC03_DERIVATIVES]) {
+  if (!fs.existsSync(path.join(DIST_DIR, rel))) {
+    errors.push(`Missing RC03 official asset in dist/: ${rel}`);
+  }
+}
+
 const indexNowWorkflow = path.join(REPO_ROOT, '.github', 'workflows', 'indexnow.yml');
 if (!fs.existsSync(indexNowWorkflow)) {
   errors.push('Missing .github/workflows/indexnow.yml');
@@ -174,7 +192,7 @@ console.log('[VERIFY-SYNC-PLAN PASS — Option A Read-Only Audit]');
 console.log(` - Compiled HTML routes verified: ${EXPECTED_HTML_ROUTES.length}/27`);
 console.log(` - Preserved verification/SEO files: ${EXPECTED_PRESERVED_ROOT_FILES.length}/7`);
 console.log(` - Font SIL OFL-1.1 license notices: ${EXPECTED_FONT_LICENSES.length}/2`);
-console.log(' - Official artwork masters + derivatives: 13 masters + 52 responsive WebP');
+console.log(' - Official artwork masters + derivatives: 13 gallery + 3 RC03 PNG masters + 65 responsive WebP');
 console.log(` - IndexNow workflow preserved: YES (.github/workflows/indexnow.yml)`);
 console.log(` - Canonical sitemap URLs: ${sitemapLocCount}/24`);
 console.log(' - Forbidden source/doc/cache entries in dist/: 0');
