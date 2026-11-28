@@ -60,7 +60,7 @@ export const CHARACTERS: readonly CharacterEntry[] = [
         speciesLabel: 'Elyren',
         universeLabel: 'Asterra',
         summary:
-          'Pertencente à espécie Elyren, Sydney Smoke atravessa os mistérios que ligam memória, identidade e existência. Sua habilidade publicamente conhecida é a manifestação de fumaça branca.',
+          'Protagonista de WHITEWAKE, Sydney Smoke é uma Elyren cuja jornada atravessa os mistérios da memória, da identidade e da existência. Sua manifestação de fumaça branca constitui uma de suas características mais singulares.',
         manifestationNote: 'Manifestação de fumaça branca',
         portraitAlt: 'Retrato oficial de Sydney Smoke em traje branco, preto e dourado',
         facts: [
@@ -70,8 +70,11 @@ export const CHARACTERS: readonly CharacterEntry[] = [
           { label: 'Universo', value: 'Asterra' },
           { label: 'Cabelos', value: 'Branco-prateados · Corte wolfcut curto' },
           { label: 'Olhos', value: 'Dracônicos vermelho-âmbar' },
-          { label: 'Traços Elyren', value: 'Pequenas orelhas pontiagudas · Ausência de chifres' },
-          { label: 'Habilidade conhecida', value: 'Manifestação de fumaça branca' },
+          {
+            label: 'Traços Elyren',
+            value: 'Pequenas orelhas com extremidade superior pontiaguda · Ausência de chifres',
+          },
+          { label: 'Manifestação', value: 'Fumaça branca' },
         ],
         visualTags: ['Branco-prateado', 'Vermelho-âmbar', 'Fumaça branca'],
       },
@@ -81,8 +84,8 @@ export const CHARACTERS: readonly CharacterEntry[] = [
         speciesLabel: 'Elyren',
         universeLabel: 'Asterra',
         summary:
-          'A member of the Elyren species, Sydney Smoke navigates the mysteries connecting memory, identity and existence. Her publicly known ability is the manifestation of white smoke.',
-        manifestationNote: 'White smoke manifestation',
+          'Protagonist of WHITEWAKE, Sydney Smoke is an Elyren whose journey crosses the mysteries of memory, identity, and existence. Her manifestation of white smoke stands among her most distinctive traits.',
+        manifestationNote: 'Manifestation of white smoke',
         portraitAlt: 'Official portrait of Sydney Smoke in a white, black and gold outfit',
         facts: [
           { label: 'Name', value: 'Sydney Smoke' },
@@ -91,29 +94,35 @@ export const CHARACTERS: readonly CharacterEntry[] = [
           { label: 'Universe', value: 'Asterra' },
           { label: 'Hair', value: 'Silver-white · Short wolfcut' },
           { label: 'Eyes', value: 'Draconic red-amber' },
-          { label: 'Elyren traits', value: 'Small pointed ears · No horns' },
-          { label: 'Known ability', value: 'White smoke manifestation' },
+          {
+            label: 'Elyren traits',
+            value: 'Small pointed-tip ears · Absence of horns',
+          },
+          { label: 'Manifestation', value: 'White smoke' },
         ],
         visualTags: ['Silver-white', 'Red-amber', 'White smoke'],
       },
       ru: {
         name: 'Сидни Смоук',
-        roleTitle: 'Протагонистка WHITEWAKE',
+        roleTitle: 'Главная героиня WHITEWAKE',
         speciesLabel: 'Элирен',
         universeLabel: 'Астерра',
         summary:
-          'Представительница вида Элирен, Сидни Смоук проходит сквозь тайны, связывающие память, идентичность и существование. Её известная способность — проявление белого дыма.',
+          'Главная героиня WHITEWAKE, Сидни Смоук — представительница вида Элирен, чей путь пролегает сквозь тайны памяти, идентичности и существования. Проявление белого дыма — одна из её самых примечательных черт.',
         manifestationNote: 'Проявление белого дыма',
-        portraitAlt: 'Официальный портрет Сидни Смоук в белом, чёрном и золотом облачении',
+        portraitAlt: 'Официальный портрет Сидни Смоук в белом, чёрном и золотом костюме',
         facts: [
           { label: 'Имя', value: 'Сидни Смоук (Sydney Smoke)' },
           { label: 'Возраст', value: '21 год' },
           { label: 'Вид', value: 'Элирен (Elyren)' },
           { label: 'Вселенная', value: 'Астерра (Asterra)' },
-          { label: 'Волосы', value: 'Серебристо-белые · Короткая стрижка вульфкат' },
+          { label: 'Волосы', value: 'Серебристо-белые · Короткий вульфкат' },
           { label: 'Глаза', value: 'Драконьи красно-янтарные' },
-          { label: 'Особенности вида', value: 'Небольшие заострённые уши · Без рогов' },
-          { label: 'Известная способность', value: 'Проявление белого дыма' },
+          {
+            label: 'Черты Элирен',
+            value: 'Небольшие уши со слегка заострённым кончиком · Отсутствие рогов',
+          },
+          { label: 'Способность', value: 'Проявление белого дыма' },
         ],
         visualTags: ['Серебристо-белый', 'Красно-янтарный', 'Белый дым'],
       },
@@ -124,4 +133,3 @@ export const CHARACTERS: readonly CharacterEntry[] = [
 export function getPublishedCharacters(): CharacterEntry[] {
   return CHARACTERS.filter((char) => char.status === 'published');
 }
-

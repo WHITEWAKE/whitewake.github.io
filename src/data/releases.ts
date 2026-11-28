@@ -2,6 +2,7 @@ import { OFFICIAL_URLS, type Locale } from '../lib/localization';
 
 export type ReleaseCategoryId =
   | 'comunicados-oficiais'
+  | 'artigos-introdutorios'
   | 'novos-personagens'
   | 'dossies'
   | 'historias-individuais'
@@ -19,6 +20,14 @@ export interface ReleaseCategoryDefinition {
 }
 
 export const RELEASE_CATEGORIES: readonly ReleaseCategoryDefinition[] = [
+  {
+    id: 'artigos-introdutorios',
+    labels: {
+      'pt-BR': 'Artigos introdutórios',
+      en: 'Introductory essays',
+      ru: 'Вводные статьи',
+    },
+  },
   {
     id: 'comunicados-oficiais',
     labels: {
@@ -48,7 +57,7 @@ export const RELEASE_CATEGORIES: readonly ReleaseCategoryDefinition[] = [
     labels: {
       'pt-BR': 'Histórias individuais',
       en: 'Individual stories',
-      ru: 'Индивидуальные истории',
+      ru: 'Отдельные истории',
     },
   },
   {
@@ -95,6 +104,7 @@ export const RELEASE_CATEGORIES: readonly ReleaseCategoryDefinition[] = [
 
 export interface ReleaseItem {
   id: string;
+  editorialGroupId: string;
   slug: string;
   order: number;
   category: ReleaseCategoryId;
@@ -125,12 +135,21 @@ export interface ReleaseItem {
   >;
 }
 
+export interface GroupedRelease {
+  groupId: string;
+  category: ReleaseCategoryId;
+  primary: ReleaseItem;
+  variants: ReleaseItem[];
+  relatedCharacters: string[];
+}
+
 const RELEASES: readonly ReleaseItem[] = [
   {
     id: 'rel-medium-whitewake-pt',
+    editorialGroupId: 'grp-whitewake-intro',
     slug: 'whitewake-universo-memoria-identidade-existencia-pt',
     order: 1,
-    category: 'comunicados-oficiais',
+    category: 'artigos-introdutorios',
     status: 'published',
     featuredImage: '/assets/images/img-05.webp',
     imageWidth: 1600,
@@ -156,24 +175,25 @@ const RELEASES: readonly ReleaseItem[] = [
       en: {
         title: 'WHITEWAKE: A Universe About Memory, Identity and Existence',
         summary:
-          'Official introductory essay published in Portuguese presenting the literary premise of WHITEWAKE, its core themes and dark fantasy atmosphere.',
+          'Official introductory essay published in Portuguese presenting the literary premise of WHITEWAKE, its core themes, and its atmosphere of dark fantasy and mystery.',
         imageAlt: 'Official narrative illustration of Sydney Smoke waking in a weathered room',
-        channelLabel: 'Official Medium (Published in PT-BR)',
+        channelLabel: 'Official Medium (PT-BR)',
       },
       ru: {
         title: 'WHITEWAKE: вселенная о памяти, идентичности и существовании',
         summary:
-          'Официальная вводная статья на португальском языке, раскрывающая литературную основу WHITEWAKE и атмосферу тёмного фэнтези и метафизического ужаса.',
-        imageAlt: 'Официальная сюжетная иллюстрация: Сидни Смоук просыпается в обветшалой комнате',
-        channelLabel: 'Официальный Medium (опубликовано на PT-BR)',
+          'Вводная статья на португальском языке, раскрывающая литературную основу WHITEWAKE и атмосферу тёмного фэнтези и метафизического ужаса.',
+        imageAlt: 'Официальная сюжетная иллюстрация: Сидни Смоук просыпается в старинной комнате',
+        channelLabel: 'Официальный Medium (PT-BR)',
       },
     },
   },
   {
     id: 'rel-medium-whitewake-en',
+    editorialGroupId: 'grp-whitewake-intro',
     slug: 'whitewake-original-dark-fantasy-universe-en',
     order: 2,
-    category: 'comunicados-oficiais',
+    category: 'artigos-introdutorios',
     status: 'published',
     featuredImage: '/assets/images/img-01.webp',
     imageWidth: 1600,
@@ -191,30 +211,31 @@ const RELEASES: readonly ReleaseItem[] = [
     featured: true,
     localized: {
       'pt-BR': {
-        title: 'WHITEWAKE: um universo original de fantasia sombria sobre memória, identidade e existência',
+        title: 'WHITEWAKE: An Original Dark Fantasy Universe Exploring Memory, Identity and Existence',
         summary:
-          'Publicação oficial em inglês no Medium dedicada à apresentação internacional do universo literário de WHITEWAKE.',
+          'Edição em inglês do ensaio introdutório sobre a proposta literária de WHITEWAKE, memória, identidade e existência.',
         imageAlt: 'Arte principal oficial de WHITEWAKE apresentando Sydney Smoke diante de estruturas urbanas',
-        channelLabel: 'Medium Oficial (Publicado em EN)',
+        channelLabel: 'Medium Oficial (EN)',
       },
       en: {
         title: 'WHITEWAKE: An Original Dark Fantasy Universe Exploring Memory, Identity and Existence',
         summary:
-          'Official English-language introductory essay introducing the WHITEWAKE literary universe, its thematic pillars and worldbuilding.',
+          'Official English introductory essay presenting the WHITEWAKE literary universe, its thematic pillars, and its setting in Asterra.',
         imageAlt: 'Official key visual of WHITEWAKE featuring Sydney Smoke against architectural towers',
         channelLabel: 'Official Medium (EN)',
       },
       ru: {
         title: 'WHITEWAKE: оригинальная вселенная тёмного фэнтези о памяти, идентичности и существовании',
         summary:
-          'Официальная вводная публикация на английском языке на платформе Medium, представляющая литературную вселенную WHITEWAKE.',
-        imageAlt: 'Ключевая официальная иллюстрация WHITEWAKE с Сидни Смоук на фоне городской архитектуры',
-        channelLabel: 'Официальный Medium (опубликовано на EN)',
+          'Вводная статья на английском языке на платформе Medium, представляющая литературную вселенную WHITEWAKE.',
+        imageAlt: 'Ключевая официальная иллюстрация WHITEWAKE с Сидни Смоук на фоне городских башен',
+        channelLabel: 'Официальный Medium (EN)',
       },
     },
   },
   {
     id: 'rel-medium-sydney-pt',
+    editorialGroupId: 'grp-sydney-intro',
     slug: 'quem-e-sydney-smoke-pt',
     order: 3,
     category: 'dossies',
@@ -235,28 +256,29 @@ const RELEASES: readonly ReleaseItem[] = [
       'pt-BR': {
         title: 'Quem é Sydney Smoke? Conheça a protagonista de WHITEWAKE',
         summary:
-          'Apresentação editorial da protagonista Elyren de WHITEWAKE, seus traços visuais públicos e sua relação com os mistérios de Asterra.',
+          'Apresentação editorial da protagonista Elyren de WHITEWAKE, seus traços visuais e sua relação com os mistérios de Asterra.',
         imageAlt: 'Estudo visual oficial das características físicas de Sydney Smoke: olhos dracônicos e orelhas pontiagudas',
         channelLabel: 'Medium Oficial (PT-BR)',
       },
       en: {
-        title: 'Who is Sydney Smoke? Meet the Protagonist of WHITEWAKE',
+        title: 'Quem é Sydney Smoke? Conheça a protagonista de WHITEWAKE',
         summary:
-          'Official Portuguese editorial essay introducing Sydney Smoke, her public Elyren traits and her place in WHITEWAKE.',
+          'Portuguese editorial profile introducing Sydney Smoke, her Elyren traits, and her presence in Asterra.',
         imageAlt: 'Official feature sheet studying Sydney Smoke’s draconic eyes and pointed ears',
-        channelLabel: 'Official Medium (Published in PT-BR)',
+        channelLabel: 'Official Medium (PT-BR)',
       },
       ru: {
-        title: 'Кто такая Сидни Смоук? Знакомство с протагонисткой WHITEWAKE',
+        title: 'Кто такая Сидни Смоук? Знакомство с главной героиней WHITEWAKE',
         summary:
-          'Редакционная статья на португальском языке о Сидни Смоук, её внешности вида Элирен и открытых сведениях о персонаже.',
+          'Редакционная статья на португальском языке о Сидни Смоук, её внешности Элирен и месте в мире Астерры.',
         imageAlt: 'Официальный лист деталей внешности Сидни Смоук: драконьи глаза и заострённые уши',
-        channelLabel: 'Официальный Medium (опубликовано на PT-BR)',
+        channelLabel: 'Официальный Medium (PT-BR)',
       },
     },
   },
   {
     id: 'rel-medium-sydney-en',
+    editorialGroupId: 'grp-sydney-intro',
     slug: 'who-is-sydney-smoke-en',
     order: 4,
     category: 'dossies',
@@ -275,30 +297,31 @@ const RELEASES: readonly ReleaseItem[] = [
     featured: false,
     localized: {
       'pt-BR': {
-        title: 'Quem é Sydney Smoke? Conheça a protagonista de WHITEWAKE',
+        title: 'Who Is Sydney Smoke? Meet the Protagonist of WHITEWAKE',
         summary:
-          'Artigo oficial publicado em inglês apresentando Sydney Smoke aos leitores internacionais sem antecipar revelações narrativas.',
+          'Versão em inglês do perfil editorial apresentando Sydney Smoke e sua manifestação de fumaça branca.',
         imageAlt: 'Retrato oficial de Sydney Smoke em traje cerimonial branco, preto e dourado',
-        channelLabel: 'Medium Oficial (Publicado em EN)',
+        channelLabel: 'Medium Oficial (EN)',
       },
       en: {
         title: 'Who Is Sydney Smoke? Meet the Protagonist of WHITEWAKE',
         summary:
-          'Official English profile introducing Sydney Smoke, her Elyren appearance and white smoke manifestation.',
+          'Official English profile introducing Sydney Smoke, her Elyren appearance, and white smoke manifestation.',
         imageAlt: 'Official portrait of Sydney Smoke in white, black and gold attire',
         channelLabel: 'Official Medium (EN)',
       },
       ru: {
-        title: 'Кто такая Сидни Смоук? Познакомьтесь с протагонисткой WHITEWAKE',
+        title: 'Кто такая Сидни Смоук? Познакомьтесь с главной героиней WHITEWAKE',
         summary:
-          'Официальный профиль на английском языке, знакомящий международных читателей с Сидни Смоук без раскрытия спойлеров.',
+          'Официальный профиль на английском языке, знакомящий читателей с Сидни Смоук и её проявлением белого дыма.',
         imageAlt: 'Официальный портрет Сидни Смоук в белом, чёрном и золотом костюме',
-        channelLabel: 'Официальный Medium (опубликовано на EN)',
+        channelLabel: 'Официальный Medium (EN)',
       },
     },
   },
   {
     id: 'rel-medium-asterra-pt',
+    editorialGroupId: 'grp-asterra-intro',
     slug: 'asterra-um-mundo-sob-duas-luas-pt',
     order: 5,
     category: 'conteudos-asterra',
@@ -328,19 +351,20 @@ const RELEASES: readonly ReleaseItem[] = [
         summary:
           'Official overview published in Portuguese introducing the worldbuilding foundations of Asterra.',
         imageAlt: 'Sydney Smoke before the cityscape of Asterra beneath two moons',
-        channelLabel: 'Official Medium (Published in PT-BR)',
+        channelLabel: 'Official Medium (PT-BR)',
       },
       ru: {
         title: 'Астерра — мир под двумя лунами: вселенная WHITEWAKE',
         summary:
           'Официальный обзор на португальском языке, посвящённый основам мироустройства Астерры.',
         imageAlt: 'Сидни Смоук на фоне городского пейзажа Астерры под двумя лунами',
-        channelLabel: 'Официальный Medium (опубликовано на PT-BR)',
+        channelLabel: 'Официальный Medium (PT-BR)',
       },
     },
   },
   {
     id: 'rel-notion-official-archive',
+    editorialGroupId: 'grp-official-archive',
     slug: 'whitewake-official-archive-notion',
     order: 6,
     category: 'atualizacoes-enciclopedia',
@@ -350,7 +374,7 @@ const RELEASES: readonly ReleaseItem[] = [
     imageHeight: 900,
     objectPosition: '50% 50%',
     originalLocale: 'pt-BR',
-    originalTitle: 'WHITEWAKE Official Archive — Enciclopédia Institucional',
+    originalTitle: 'WHITEWAKE Official Archive — Enciclopédia Oficial',
     availableLocales: ['pt-BR', 'en', 'ru'],
     sourceLanguageBadge: 'Notion · Archive',
     relatedCharacters: ['sydney-smoke'],
@@ -359,30 +383,31 @@ const RELEASES: readonly ReleaseItem[] = [
     featured: false,
     localized: {
       'pt-BR': {
-        title: 'WHITEWAKE Official Archive — Enciclopédia Institucional',
+        title: 'WHITEWAKE Official Archive — Enciclopédia Oficial',
         summary:
-          'Repositório enciclopédico oficial no Notion com verbetes públicos sobre Asterra, espécies, conceitos e documentação aprovada.',
+          'Arquivo oficial no Notion reunindo registros sobre Asterra, espécies, fenômenos sobrenaturais e documentação de referência.',
         imageAlt: 'Interior em ruínas com quadros emoldurados apoiados sobre um móvel de madeira',
         channelLabel: 'Enciclopédia Oficial (Notion)',
       },
       en: {
-        title: 'WHITEWAKE Official Archive — Institutional Encyclopedia',
+        title: 'WHITEWAKE Official Archive — Official Encyclopedia',
         summary:
-          'Official Notion encyclopedia holding approved public entries on Asterra, species, concepts and official lore.',
+          'Official Notion encyclopedia gathering entries on Asterra, species, supernatural phenomena, and worldbuilding lore.',
         imageAlt: 'Weathered interior room with framed pictures resting on a wooden cabinet',
         channelLabel: 'Official Encyclopedia (Notion)',
       },
       ru: {
-        title: 'WHITEWAKE Official Archive — Институциональная энциклопедия',
+        title: 'WHITEWAKE Official Archive — Официальная энциклопедия',
         summary:
-          'Официальная энциклопедия в Notion с утверждёнными открытыми статьями об Астерре, видах и концепциях вселенной.',
-        imageAlt: 'Обветшалая комната с картинами в рамах на деревянном комоде',
+          'Официальная энциклопедия в Notion со статьями об Астерре, видах и сверхъестественных явлениях.',
+        imageAlt: 'Старинная комната с картинами в рамах на деревянном комоде',
         channelLabel: 'Официальная энциклопедия (Notion)',
       },
     },
   },
   {
     id: 'rel-notion-sydney-dossier',
+    editorialGroupId: 'grp-sydney-dossier',
     slug: 'sydney-smoke-encyclopedia-dossier',
     order: 7,
     category: 'novos-personagens',
@@ -405,46 +430,76 @@ const RELEASES: readonly ReleaseItem[] = [
         summary:
           'Entrada dedicada de Sydney Smoke na enciclopédia oficial, reunindo traços físicos, manifestação de fumaça branca e estudos visuais.',
         imageAlt: 'Folha oficial de estudo de figurino de Sydney Smoke em vistas frontal, lateral e posterior',
-        channelLabel: 'Notion Oficial',
+        channelLabel: 'Enciclopédia Oficial (Notion)',
       },
       en: {
         title: 'Official Dossier — Sydney Smoke',
         summary:
-          'Dedicated encyclopedia record for Sydney Smoke covering her physical attributes, white smoke manifestation and visual references.',
+          'Dedicated encyclopedia record for Sydney Smoke covering her physical attributes, white smoke manifestation, and visual references.',
         imageAlt: 'Official costume reference sheet of Sydney Smoke with front, side and back views',
-        channelLabel: 'Official Notion',
+        channelLabel: 'Official Encyclopedia (Notion)',
       },
       ru: {
         title: 'Официальное досье — Сидни Смоук',
         summary:
           'Отдельная статья о Сидни Смоук в официальной энциклопедии с описанием внешности и проявления белого дыма.',
         imageAlt: 'Официальный референс-лист костюма Сидни Смоук в трёх ракурсах',
-        channelLabel: 'Официальный Notion',
+        channelLabel: 'Официальная энциклопедия (Notion)',
       },
     },
   },
 ];
 
-/**
- * Strictly returns only records cleared for public visibility (`published`).
- * Draft, scheduled, and archived entries are never emitted to the public bundle.
- */
 export function getPublishedReleases(): ReleaseItem[] {
   return RELEASES.filter((item) => item.status === 'published').sort((a, b) => a.order - b.order);
 }
 
 /**
- * Selects the primary featured release for a given locale, prioritizing items
- * explicitly published in that locale while maintaining fallback to the top featured entry.
+ * Groups language editions under stable editorial topics so the site never
+ * displays redundant duplicate cards while preserving exact source URLs/languages.
  */
-export function getFeaturedReleaseForLocale(locale: Locale): ReleaseItem {
+export function getGroupedReleases(locale: Locale): GroupedRelease[] {
   const published = getPublishedReleases();
-  const localeMatch = published.find(
-    (item) => item.featured && item.availableLocales.includes(locale)
-  );
-  if (localeMatch) return localeMatch;
-  const anyFeatured = published.find((item) => item.featured);
-  return anyFeatured ?? published[0];
+  const groupMap = new Map<string, ReleaseItem[]>();
+
+  for (const item of published) {
+    const bucket = groupMap.get(item.editorialGroupId);
+    if (bucket) {
+      bucket.push(item);
+    } else {
+      groupMap.set(item.editorialGroupId, [item]);
+    }
+  }
+
+  const result: GroupedRelease[] = [];
+  for (const [groupId, items] of groupMap.entries()) {
+    const sorted = [...items].sort((a, b) => a.order - b.order);
+    const primary =
+      sorted.find((entry) => entry.originalLocale === locale) ??
+      sorted.find((entry) => entry.availableLocales.includes(locale)) ??
+      sorted[0];
+    const variants = sorted.filter((entry) => entry.id !== primary.id);
+
+    result.push({
+      groupId,
+      category: primary.category,
+      primary,
+      variants,
+      relatedCharacters: primary.relatedCharacters,
+    });
+  }
+
+  return result;
+}
+
+export function getFeaturedGroupedRelease(locale: Locale): GroupedRelease {
+  const groups = getGroupedReleases(locale);
+  return groups.find((g) => g.primary.featured) ?? groups[0];
+}
+
+export function getActiveReleaseCategories(): ReleaseCategoryDefinition[] {
+  const activeIds = new Set(getPublishedReleases().map((item) => item.category));
+  return RELEASE_CATEGORIES.filter((cat) => activeIds.has(cat.id));
 }
 
 export function getCategoryLabel(categoryId: ReleaseCategoryId, locale: Locale): string {

@@ -11,7 +11,7 @@ const dict = getDictionary(locale);
 ---
 
 <section class="ww-hero" aria-label={dict.hero.title}>
-  <div class="ww-hero-media">
+  <div class="ww-hero-media ww-parallax-hero">
     <img
       src="/assets/images/banner.webp"
       alt={dict.hero.imageAlt}
@@ -27,11 +27,11 @@ const dict = getDictionary(locale);
   <div class="ww-hero-scrim" aria-hidden="true"></div>
 
   <div class="ww-wrap ww-hero-content">
-    <p class="ww-eyebrow">{dict.hero.eyebrow}</p>
-    <h1>{dict.hero.title}</h1>
-    <p class="ww-hero-tagline">{dict.hero.tagline}</p>
-    <p class="ww-hero-desc">{dict.hero.description}</p>
-    <div class="ww-actions">
+    <p class="ww-eyebrow" data-hero-seq="1">{dict.hero.eyebrow}</p>
+    <h1 data-hero-seq="2">{dict.hero.title}</h1>
+    <p class="ww-hero-tagline" data-hero-seq="3">{dict.hero.tagline}</p>
+    <p class="ww-hero-desc" data-hero-seq="4">{dict.hero.description}</p>
+    <div class="ww-actions" data-hero-seq="5">
       <a class="ww-btn ww-btn-primary" href={getPrototypeNavPath('asterra', locale)}>
         <span>{dict.hero.primaryCta}</span>
         <span aria-hidden="true">→</span>
@@ -42,7 +42,4 @@ const dict = getDictionary(locale);
       </a>
     </div>
   </div>
-
-  <div class="ww-hero-credit">{dict.hero.credit}</div>
 </section>
-

@@ -18,23 +18,30 @@ const dict = getDictionary(locale);
   description={dict.routeMeta['404'].description}
   noIndex={true}
 >
-  <section class="ww-section">
-    <div class="ww-wrap" style="padding-block: clamp(3rem, 8vw, 6rem);">
-      <p class="ww-eyebrow">{dict.notFoundPage.eyebrow}</p>
-      <h1>{dict.notFoundPage.heading}</h1>
-      <p class="ww-lead">{dict.notFoundPage.lead}</p>
-      <p>{dict.notFoundPage.body}</p>
-      <div class="ww-actions" style="justify-content: flex-start; margin-top: 2rem;">
+  <section class="ww-absence-stage" aria-labelledby="absence-heading">
+    <div class="ww-mist-veil ww-mist-drift" aria-hidden="true"></div>
+    <div class="ww-absence-ring" aria-hidden="true"></div>
+    <div class="ww-absence-ring-inner" aria-hidden="true"></div>
+
+    <div class="ww-absence-content">
+      <p class="ww-eyebrow" data-hero-seq="1">{dict.notFoundPage.eyebrow}</p>
+      <span class="ww-absence-code" data-hero-seq="2" aria-hidden="true">404</span>
+      <h1 id="absence-heading" data-hero-seq="3">{dict.notFoundPage.heading}</h1>
+      <p class="ww-lead" data-hero-seq="4" style="margin-bottom: 0.45rem;">
+        {dict.notFoundPage.lead}
+      </p>
+      <p data-hero-seq="4">{dict.notFoundPage.body}</p>
+
+      <div class="ww-actions" data-hero-seq="5" style="justify-content: center; margin-top: 2rem;">
         <a class="ww-btn ww-btn-primary" href={getLocalizedPath('home', locale)}>
           <span>{dict.notFoundPage.homeCta}</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('releases', locale)}>
-          <span>{dict.notFoundPage.releasesCta}</span>
+        <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('asterra', locale)}>
+          <span>{dict.notFoundPage.secondaryCta}</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 </BaseLayout>
-

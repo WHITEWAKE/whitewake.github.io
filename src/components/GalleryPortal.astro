@@ -24,20 +24,20 @@ const items = getGalleryItems();
   title={dict.routeMeta.gallery.title}
   description={dict.routeMeta.gallery.description}
 >
-  <section class="ww-page-intro">
+  <section class="ww-page-intro" style="padding-block: clamp(1.5rem, 3vw, 2.3rem);">
     <div class="ww-wrap">
       <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
         <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{dict.nav.gallery}</span>
       </nav>
-      <p class="ww-eyebrow">{dict.galleryPage.eyebrow}</p>
-      <h1>{dict.galleryPage.heading}</h1>
-      <p class="ww-lead" style="margin-bottom: 0;">{dict.galleryPage.lead}</p>
+      <p class="ww-eyebrow" data-hero-seq="1">{dict.galleryPage.eyebrow}</p>
+      <h1 data-hero-seq="2">{dict.galleryPage.heading}</h1>
+      <p class="ww-lead" data-hero-seq="3" style="margin-bottom: 0;">{dict.galleryPage.lead}</p>
     </div>
   </section>
 
-  <section class="ww-section" data-gallery-filter-root>
+  <section class="ww-section" style="padding-top: 2rem;" data-gallery-filter-root>
     <div class="ww-wrap">
       <div class="ww-filter-bar" role="group" aria-label={dict.galleryPage.filterLabel}>
         <button type="button" class="ww-filter-btn" data-gallery-cat="all" aria-pressed="true">
@@ -63,11 +63,20 @@ const items = getGalleryItems();
         {
           items.map((item, idx) => {
             const copy = item.localized[locale];
+            const isWide = item.aspectVariant === 'wide';
+            const thumbWidth = isWide ? 960 : 640;
+            const sizesAttr = isWide
+              ? '(max-width: 360px) calc(100vw - 1.5rem), (max-width: 800px) calc(50vw - 1.4rem), min(820px, 64vw)'
+              : '(max-width: 360px) calc(100vw - 1.5rem), (max-width: 800px) calc(50vw - 1.4rem), (max-width: 1024px) calc(50vw - 2rem), min(420px, 32vw)';
+
             return (
               <figure
                 class="ww-gallery-card"
                 data-gallery-item
                 data-gallery-cat={item.category}
+                data-aspect={item.aspectVariant}
+                data-reveal="up"
+                style={`--stagger: ${idx % 3};`}
               >
                 <button
                   type="button"
@@ -81,21 +90,22 @@ const items = getGalleryItems();
                   aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
                 >
                   <img
-                    src={getResponsiveThumbSrc(item.id, 640)}
+                    src={getResponsiveThumbSrc(item.id, thumbWidth)}
                     alt={copy.alt}
                     width={item.width}
                     height={item.height}
                     srcset={getResponsiveImageSrcSet(item.id, item.width)}
-                    sizes="(max-width: 360px) calc(100vw - 1.5rem), (max-width: 800px) calc(50vw - 1.4rem), (max-width: 1024px) calc(50vw - 2rem), min(390px, 31vw)"
+                    sizes={sizesAttr}
                     style={`object-position: ${item.objectPosition};`}
                     loading={idx < 2 ? undefined : 'lazy'}
                     fetchpriority={idx < 2 ? 'high' : undefined}
                     decoding={idx < 2 ? 'sync' : 'async'}
                   />
+                  <span class="ww-zoom-cue" aria-hidden="true">↗</span>
                 </button>
                 <figcaption>
                   <span>{copy.title}</span>
-                  <span class="ww-gallery-code">{item.code}</span>
+                  <span class="ww-gallery-code">{copy.tag}</span>
                 </figcaption>
               </figure>
             );

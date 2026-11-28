@@ -32,7 +32,6 @@ export interface SiteDictionary {
     primaryCta: string;
     secondaryCta: string;
     imageAlt: string;
-    credit: string;
   };
   homeSections: {
     latestRelease: {
@@ -41,7 +40,7 @@ export interface SiteDictionary {
       allReleasesLink: string;
       readExternal: string;
       readInternal: string;
-      originalLanguageNote: string;
+      variantsLabel: string;
     };
     about: {
       eyebrow: string;
@@ -67,7 +66,6 @@ export interface SiteDictionary {
       cta: string;
       encyclopediaCta: string;
       imageAlt: string;
-      imageCaption: string;
     };
     volumeOne: {
       eyebrow: string;
@@ -118,13 +116,10 @@ export interface SiteDictionary {
     metaDescription: string;
     eyebrow: string;
     heading: string;
-    lead: string;
-    rosterTitle: string;
-    rosterHint: string;
-    factsHeading: string;
+    selectorLabel: string;
     profileCta: string;
+    archiveCta: string;
     dossierCta: string;
-    archiveNote: string;
   };
   releasesPage: {
     metaTitle: string;
@@ -132,13 +127,14 @@ export interface SiteDictionary {
     eyebrow: string;
     heading: string;
     lead: string;
+    featuredEyebrow: string;
     listHeading: string;
     filterAll: string;
     filterLabel: string;
     emptyTitle: string;
     emptyBody: string;
     resetFilter: string;
-    availableIn: string;
+    variantsLabel: string;
     originalTitleLabel: string;
     openRelease: string;
     mediumNotice: string;
@@ -148,30 +144,49 @@ export interface SiteDictionary {
     heading: string;
     lead: string;
     imageAlt: string;
-    imageCaption: string;
     worldEyebrow: string;
     worldHeading: string;
     worldLead: string;
     worldParagraphs: string[];
     encyclopediaCta: string;
-    categoriesEyebrow: string;
-    categoriesHeading: string;
-    categoriesLead: string;
-    categories: Array<{ title: string; status: string; summary: string }>;
+    archiveCta: string;
     mediumLinkLabel: string;
+    featuredEyebrow: string;
+    featuredHeading: string;
+    featuredEntries: Array<{
+      tag: string;
+      title: string;
+      summary: string;
+      ctaLabel: string;
+      hrefType: 'sydney' | 'archive' | 'encyclopedia';
+    }>;
+    realmsEyebrow: string;
+    realmsHeading: string;
+    realmsLead: string;
+    realms: Array<{ title: string; summary: string }>;
+    cartographyEyebrow: string;
+    cartographyHeading: string;
+    cartographyBody: string;
   };
   sydneyPage: {
     eyebrow: string;
     heading: string;
     sub: string;
     lead: string;
+    heroImageAlt: string;
     portraitAlt: string;
-    portraitCaption: string;
     encyclopediaCta: string;
     archiveCta: string;
     identityEyebrow: string;
     identityHeading: string;
-    sections: Array<{ title: string; body: string }>;
+    appearanceEyebrow: string;
+    appearanceHeading: string;
+    appearanceLead: string;
+    smokeEyebrow: string;
+    smokeHeading: string;
+    smokeLead: string;
+    smokeBody: string;
+    smokeImageAlt: string;
     visualEyebrow: string;
     visualHeading: string;
     galleryCta: string;
@@ -182,13 +197,7 @@ export interface SiteDictionary {
     eyebrow: string;
     heading: string;
     lead: string;
-    pubEyebrow: string;
-    title: string;
-    status: string;
-    provisionalNote: string;
-    pubLead: string;
-    pubBody: string;
-    pubPolicyNote: string;
+    stageLabel: string;
     encyclopediaCta: string;
     archiveCta: string;
   };
@@ -210,18 +219,17 @@ export interface SiteDictionary {
   archivePage: {
     eyebrow: string;
     heading: string;
+    libraryTitle: string;
     lead: string;
-    modeNotice: string;
-    booksHeading: string;
+    enterReaderCta: string;
+    backToLibraryCta: string;
     chaptersHeading: string;
-    selectBookLabel: string;
     selectChapterLabel: string;
+    progressLabel: string;
     prevChapter: string;
     nextChapter: string;
     viewProfileCta: string;
     encyclopediaCta: string;
-    technicalNoteTitle: string;
-    technicalNoteBody: string;
   };
   notFoundPage: {
     eyebrow: string;
@@ -229,7 +237,7 @@ export interface SiteDictionary {
     lead: string;
     body: string;
     homeCta: string;
-    releasesCta: string;
+    secondaryCta: string;
   };
   footer: {
     tagline: string;
@@ -283,101 +291,98 @@ export const ptBR: SiteDictionary = {
     title: 'WHITEWAKE',
     tagline: 'Memória. Identidade. Existência.',
     description:
-      'Uma franquia literária independente de fantasia sombria, mistério e horror metafísico, ambientada no universo de Asterra.',
+      'Uma obra de fantasia sombria, mistério e horror metafísico, ambientada no universo de Asterra.',
     primaryCta: 'Explorar o universo',
     secondaryCta: 'Conhecer personagens',
     imageAlt: 'Sydney Smoke sob as duas luas de Asterra',
-    credit: 'WHITEWAKE / ARTE OFICIAL',
   },
   homeSections: {
     latestRelease: {
-      eyebrow: 'PUBLICAÇÃO EM DESTAQUE',
-      heading: 'Lançamentos oficiais',
+      eyebrow: 'DESTAQUE EDITORIAL',
+      heading: 'Leitura introdutória',
       allReleasesLink: 'Ver todos os lançamentos',
-      readExternal: 'Ler no canal oficial',
-      readInternal: 'Acessar conteúdo',
-      originalLanguageNote: 'Idioma original do registro:',
+      readExternal: 'Ler publicação',
+      readInternal: 'Acessar registro',
+      variantsLabel: 'Edições disponíveis',
     },
     about: {
-      eyebrow: '01 / A OBRA',
+      eyebrow: 'A OBRA',
       heading: 'O que resta quando a memória se perde?',
-      lead: 'WHITEWAKE é uma obra literária independente construída em torno da memória, dos limites da identidade e das consequências da própria existência.',
-      body: 'Com narrativa, dossiês de personagens, estudos visuais e construção de mundo contínua em Asterra, este portal reúne o cânone público aprovado e as atualizações oficiais da franquia.',
+      lead: 'WHITEWAKE explora os limites da memória, da identidade e da própria existência em um mundo onde nem tudo é aquilo que aparenta ser.',
+      body: 'Entre mistérios, civilizações e fenômenos inexplicáveis, Asterra guarda histórias que transcendem o tempo e a compreensão de seus habitantes.',
       cta: 'Explorar Asterra e os volumes',
     },
     characterHighlight: {
-      eyebrow: '02 / ELENCO OFICIAL',
-      selectorLabel: 'Seleção de personagens autorizados',
+      eyebrow: 'PROTAGONISTA',
+      selectorLabel: 'Seleção de personagens',
       rosterLabel: 'Personagens',
-      profileCta: 'Acessar perfil de Sydney Smoke',
-      dossierCta: 'Dossiê na enciclopédia',
-      allCharactersCta: 'Abrir seleção de personagens',
+      profileCta: 'Perfil de Sydney Smoke',
+      dossierCta: 'Enciclopédia Oficial',
+      allCharactersCta: 'Explorar personagens',
     },
     asterra: {
-      eyebrow: '03 / UNIVERSO',
+      eyebrow: 'UNIVERSO',
       heading: 'Asterra — um mundo sob duas luas',
-      lead: 'Civilizações, espécies, organizações e fenômenos sobrenaturais coexistem em um universo em expansão controlada.',
-      body: 'Geografia, cartografia pública e registros conceituais de Asterra integram o arquivo oficial sem antecipar revelações centrais da narrativa.',
+      lead: 'Civilizações, espécies, organizações e fenômenos sobrenaturais entrelaçam-se sob o céu duplo de Asterra.',
+      body: 'De paisagens crepusculares a registros ancestrais, cada fragmento descoberto revela um mundo que se recusa ao esquecimento.',
       pillars: [
         {
           title: 'Espécies & Civilizações',
-          detail: 'Registros públicos sobre os povos e estruturas sociais de Asterra.',
+          detail: 'Os povos, traços singulares e estruturas que moldam Asterra.',
         },
         {
           title: 'Fenômenos Sobrenaturais',
-          detail: 'Manifestações e leis particulares documentadas no cânone aberto.',
+          detail: 'Manifestações inexplicáveis que atravessam a memória e a matéria.',
         },
         {
-          title: 'Enciclopédia Híbrida',
-          detail: 'Integração contínua com o arquivo institucional oficial no Notion.',
+          title: 'Enciclopédia Oficial',
+          detail: 'Acervo vivo de verbetes, histórias e registros de Asterra no Notion.',
         },
       ],
       cta: 'Explorar Asterra',
       encyclopediaCta: 'Consultar enciclopédia',
-      imageAlt:
-        'Ilustração oficial de ambiente em WHITEWAKE mostrando um interior desgastado com quadros emoldurados sobre um móvel de madeira sob a luz da janela',
-      imageCaption: 'Ilustração oficial de ambiente do universo de WHITEWAKE.',
+      imageAlt: 'Interior antigo e desgastado em Asterra com quadros emoldurados sob luz lateral',
     },
     volumeOne: {
-      eyebrow: '04 / OBRA LITERÁRIA',
+      eyebrow: 'OBRA LITERÁRIA',
       title: 'WHITEWAKE — VOLUME I',
       status: 'Em desenvolvimento',
       provisionalNote:
-        'Representação tipográfica institucional provisória — capa definitiva não divulgada',
+        'Edição tipográfica provisória enquanto a capa oficial do Volume I encontra-se em produção.',
       lead: 'O primeiro volume literário ambientado no universo de Asterra.',
-      body: 'Datas de publicação, especificações editoriais e capa oficial serão anunciadas exclusivamente pelos canais oficiais quando definidas.',
-      cta: 'Página de volumes',
+      body: 'O anúncio completo da edição, capa oficial e detalhes de lançamento serão compartilhados pelos canais oficiais de WHITEWAKE.',
+      cta: 'Explorar volumes',
     },
     narrativeArchive: {
-      eyebrow: '05 / NARRATIVE ARCHIVE',
-      heading: 'Biblioteca narrativa oficial',
-      lead: 'Infraestrutura editorial dedicada aos arquivos individuais de personagens, registros literários e documentos autorizados.',
-      body: 'Estruturada em leitura editorial 2D acessível e preparada para futuras edições interativas em três dimensões sem abrir mão do conteúdo textual em HTML.',
+      eyebrow: 'NARRATIVE ARCHIVE',
+      heading: 'Cada existência guarda uma história.',
+      lead: 'Explore os arquivos individuais dos personagens de WHITEWAKE. Dossiês, registros e histórias reunidos em uma biblioteca em constante expansão.',
+      body: 'Entre diretamente no primeiro volume dedicado a Sydney Smoke ou percorra os registros ligados à enciclopédia oficial.',
       folioSpineLeft: 'ARQUIVO NARRATIVO',
       folioSpineRight: '01 / ELYREN',
       bookTitle: 'Arquivo I — Sydney Smoke',
-      bookSubtitle: 'Dossiê público e registros introdutórios',
-      bookStateLabel: 'Modo editorial 2D ativo · Suporte futuro 3D modular',
-      cta: 'Abrir biblioteca narrativa',
-      encyclopediaCta: 'Arquivo oficial completo',
+      bookSubtitle: 'Identidade, espécie, fumaça branca e estudos visuais',
+      bookStateLabel: 'Volume inaugural disponível para leitura',
+      cta: 'Entrar na biblioteca',
+      encyclopediaCta: 'Arquivo oficial no Notion',
     },
     recentArticles: {
-      eyebrow: '06 / ARTIGOS & REGISTROS',
-      heading: 'Leituras e atualizações oficiais',
-      lead: 'Publicações introdutórias e dossiês publicados no Medium oficial e no acervo institucional de WHITEWAKE.',
-      viewAllCta: 'Explorar centro de lançamentos',
+      eyebrow: 'LEITURAS SELECIONADAS',
+      heading: 'Publicações do universo',
+      lead: 'Ensaios, apresentações de personagem e entradas fundamentais publicadas no Medium oficial e na enciclopédia de WHITEWAKE.',
+      viewAllCta: 'Abrir centro editorial',
     },
     galleryPreview: {
-      eyebrow: '07 / ACERVO VISUAL',
+      eyebrow: 'EXPOSIÇÃO VISUAL',
       heading: 'Galeria oficial',
-      lead: 'Ilustrações canônicas, estudos de figurino e ambientes de Asterra preservados em sua composição original.',
-      cta: 'Abrir galeria completa',
+      lead: 'Ilustrações originais, estudos de figurino e cenários de WHITEWAKE preservados com fidelidade artística.',
+      cta: 'Ver exposição completa',
       items: [
         {
           id: 'img-01',
           src: '/assets/images/img-01.webp',
           alt: 'WHITEWAKE — Arte principal de Sydney Smoke diante de estruturas urbanas',
-          caption: 'Arte principal',
+          caption: 'Horizonte de Asterra',
           width: 1600,
           height: 800,
           objectPosition: '42% 20%',
@@ -386,7 +391,7 @@ export const ptBR: SiteDictionary = {
           id: 'img-08',
           src: '/assets/images/img-08.webp',
           alt: 'WHITEWAKE — Sydney Smoke em traje branco e dourado sobre uma escadaria iluminada',
-          caption: 'Figurino branco e dourado',
+          caption: 'Traje Cerimonial na Escadaria',
           width: 1087,
           height: 1447,
           objectPosition: '50% 14%',
@@ -395,7 +400,7 @@ export const ptBR: SiteDictionary = {
           id: 'img-09',
           src: '/assets/images/img-09.webp',
           alt: 'WHITEWAKE — Ilustração em ambiente externo com Sydney Smoke e dois gatos em uma praça',
-          caption: 'Ambiente externo',
+          caption: 'Praça Ensolarada e Gatos',
           width: 1600,
           height: 900,
           objectPosition: '50% 18%',
@@ -404,7 +409,7 @@ export const ptBR: SiteDictionary = {
           id: 'img-13',
           src: '/assets/images/img-13.webp',
           alt: 'WHITEWAKE — Interior antigo com quadros emoldurados apoiados sobre um móvel de madeira',
-          caption: 'Ilustração de ambiente',
+          caption: 'Sala em Ruínas e Molduras',
           width: 1600,
           height: 900,
           objectPosition: '50% 50%',
@@ -414,193 +419,187 @@ export const ptBR: SiteDictionary = {
   },
   charactersPage: {
     metaTitle: 'Personagens — WHITEWAKE',
-    metaDescription:
-      'Elenco público oficial de WHITEWAKE. Conheça Sydney Smoke e os registros autorizados do universo de Asterra.',
-    eyebrow: 'WHITEWAKE / PERSONAGENS',
-    heading: 'Elenco oficial',
-    lead: 'Personagens publicamente consolidados do universo de Asterra. Novos perfis serão incorporados à medida que forem autorizados para divulgação.',
-    rosterTitle: 'Personagens publicados',
-    rosterHint:
-      'Selecione um personagem para inspecionar o registro resumido ou abrir sua página dedicada.',
-    factsHeading: 'Ficha pública autorizada',
-    profileCta: 'Acessar perfil de Sydney Smoke',
-    dossierCta: 'Dossiê na enciclopédia',
-    archiveNote: 'As informações exibidas respeitam estritamente o cânone público aprovado.',
+    metaDescription: 'Conheça Sydney Smoke e as figuras de WHITEWAKE no universo de Asterra.',
+    eyebrow: 'ELENCO DE WHITEWAKE',
+    heading: 'Personagens',
+    selectorLabel: 'Seleção de personagens',
+    profileCta: 'Explorar perfil de Sydney Smoke',
+    archiveCta: 'Abrir no Narrative Archive',
+    dossierCta: 'Verbete na Enciclopédia',
   },
   releasesPage: {
     metaTitle: 'Lançamentos e Publicações — WHITEWAKE',
     metaDescription:
-      'Centro editorial oficial de WHITEWAKE: comunicados, artigos publicados, dossiês, ilustrações oficiais e novidades de Asterra.',
-    eyebrow: 'WHITEWAKE / CENTRO EDITORIAL',
-    heading: 'Lançamentos e registros',
-    lead: 'Publicações oficiais, artigos introdutórios, dossiês e comunicados verificados da franquia WHITEWAKE.',
-    listHeading: 'Publicações oficiais registradas',
+      'Centro editorial de WHITEWAKE: artigos introdutórios, dossiês de personagens e novidades de Asterra.',
+    eyebrow: 'CENTRO EDITORIAL',
+    heading: 'Lançamentos e publicações',
+    lead: 'Artigos, apresentações oficiais e entradas enciclopédicas que aprofundam o universo de WHITEWAKE.',
+    featuredEyebrow: 'EM EVIDÊNCIA',
+    listHeading: 'Publicações reunidas por tema',
     filterAll: 'Todas as categorias',
-    filterLabel: 'Filtrar lançamentos por categoria',
-    emptyTitle: 'Nenhum registro publicado nesta categoria',
-    emptyBody: 'Novas publicações serão adicionadas aqui assim que liberadas oficialmente pelo autor.',
-    resetFilter: 'Exibir todos os registros',
-    availableIn: 'Disponível em:',
+    filterLabel: 'Filtrar publicações por categoria',
+    emptyTitle: 'Nenhuma publicação nesta categoria ainda',
+    emptyBody: 'Novas entradas serão incorporadas conforme o avanço da franquia.',
+    resetFilter: 'Exibir todas',
+    variantsLabel: 'Idiomas disponíveis:',
     originalTitleLabel: 'Título original',
-    openRelease: 'Acessar publicação',
+    openRelease: 'Ler publicação',
     mediumNotice:
-      'Artigos externos publicados no canal oficial de WHITEWAKE no Medium preservam seu idioma original.',
+      'Os textos publicados no Medium oficial preservam o idioma original de cada edição.',
   },
   asterraPage: {
-    eyebrow: 'WHITEWAKE / ASTERRA',
-    heading: 'Asterra',
+    eyebrow: 'O MUNDO DE WHITEWAKE',
+    heading: 'ASTERRA',
     lead: 'Um mundo sob duas luas.',
-    imageAlt: 'Sydney Smoke diante da paisagem urbana de Asterra sob duas luas',
-    imageCaption: 'Ilustração oficial do universo de WHITEWAKE.',
-    worldEyebrow: '01 / O UNIVERSO',
+    imageAlt: 'Interior em penumbra pertencente ao universo de Asterra',
+    worldEyebrow: 'ATMOSFERA',
     worldHeading: 'Além do visível',
     worldLead:
-      'Asterra é o mundo ficcional de WHITEWAKE, onde civilizações, espécies, organizações e fenômenos sobrenaturais coexistem.',
+      'Asterra é um mundo onde memórias fragmentadas, antigas linhagens e fenômenos silenciosos moldam o destino de quem nele desperta.',
     worldParagraphs: [
-      'Geografia, história, cultura e estruturas de poder integram um projeto contínuo de construção de mundo sob divulgação controlada.',
-      'Este portal apresenta apenas as categorias e referências publicamente autorizadas, preservando as revelações da obra literária.',
+      'Sob duas luas, cidades contemporâneas erguem-se sobre ruínas esquecidas enquanto instituições, espécies e forças inexplicáveis coexistem em equilíbrio frágil.',
+      'Dos registros sobre os Elyren às manifestações de fumaça branca, cada detalhe de Asterra expande o mistério central de WHITEWAKE.',
     ],
-    encyclopediaCta: 'Consultar a enciclopédia oficial',
-    categoriesEyebrow: '02 / ESTRUTURA DE CONSTRUÇÃO DE MUNDO',
-    categoriesHeading: 'Eixos do arquivo de Asterra',
-    categoriesLead:
-      'Estrutura preparada para receber novos registros públicos à medida que forem liberados oficialmente.',
-    categories: [
+    encyclopediaCta: 'Consultar Enciclopédia Oficial',
+    archiveCta: 'Explorar Narrative Archive',
+    mediumLinkLabel: 'Ler ensaio sobre Asterra no Medium',
+    featuredEyebrow: 'REGISTROS EM DESTAQUE',
+    featuredHeading: 'Portas de entrada no mundo',
+    featuredEntries: [
       {
-        title: 'Visão geral',
-        status: 'Publicado',
-        summary: 'Panorama introdutório de Asterra como cenário de fantasia sombria, mistério e horror metafísico.',
+        tag: 'ESPÉCIE · ELYREN',
+        title: 'Sydney Smoke e os Elyren',
+        summary:
+          'Cabelos branco-prateados, olhos dracônicos vermelho-âmbar e pequenas orelhas pontiagudas definem a figura visível dos Elyren em Asterra.',
+        ctaLabel: 'Abrir perfil de Sydney',
+        hrefType: 'sydney',
       },
       {
+        tag: 'FENÔMENO · FUMAÇA BRANCA',
+        title: 'A Manifestação da Fumaça Branca',
+        summary:
+          'Fios de fumaça pálida que respondem à presença de Sydney Smoke sem revelar ainda sua lei oculta.',
+        ctaLabel: 'Ler no Archive',
+        hrefType: 'archive',
+      },
+      {
+        tag: 'ACERVO · NOTION',
+        title: 'Enciclopédia Oficial de Asterra',
+        summary:
+          'Referência externa contínua com verbetes de universo, conceitos fundamentais e arquivos complementares.',
+        ctaLabel: 'Acessar enciclopédia',
+        hrefType: 'encyclopedia',
+      },
+    ],
+    realmsEyebrow: 'HORIZONTES DE ASTERRA',
+    realmsHeading: 'Territórios e áreas do universo',
+    realmsLead:
+      'Domínios que compõem o mapa vivo de Asterra e recebem novos registros ao longo da obra.',
+    realms: [
+      {
         title: 'Geografia',
-        status: 'Em expansão controlada',
-        summary: 'Regiões e paisagens autorizadas disponibilizadas gradualmente no arquivo oficial.',
+        summary: 'Relevo, climas e regiões distintas distribuídas sob as duas luas.',
       },
       {
         title: 'Cartografia',
-        status: 'Reservado à enciclopédia',
-        summary: 'Registros geográficos públicos vinculados às liberações editoriais.',
-      },
-      {
-        title: 'Espécies',
-        status: 'Registro público: Elyren',
-        summary: 'Documentação aberta sobre a espécie Elyren e suas características físicas conhecidas.',
+        summary: 'Mapas regionais e rotas em preparação para consulta direta.',
       },
       {
         title: 'Civilizações',
-        status: 'Em expansão controlada',
-        summary: 'Estruturas sociais e comunidades de Asterra publicadas conforme o avanço da obra.',
+        summary: 'Sociedades urbanas, costumes e legados históricos de Asterra.',
       },
       {
         title: 'Organizações',
-        status: 'Em expansão controlada',
-        summary: 'Instituições e agrupamentos canônicos documentados sem spoilers.',
+        summary: 'Ordens, instituições e forças que atuam nos bastidores do mundo.',
       },
       {
-        title: 'Conceitos públicos',
-        status: 'Publicado no Notion',
-        summary: 'Terminologia e noções fundamentais aprovadas para leitura pública.',
+        title: 'Conceitos',
+        summary: 'Noções filosóficas e metafísicas que regem memória e identidade.',
       },
       {
-        title: 'Fenômenos sobrenaturais',
-        status: 'Registro público: Fumaça branca',
-        summary: 'Manifestações documentadas no cânone aberto, preservando suas origens narrativas.',
-      },
-      {
-        title: 'Arquivos complementares',
-        status: 'Integrado ao Archive',
-        summary: 'Ensaios no Medium, dossiês e registros vinculados ao WHITEWAKE Narrative Archive.',
+        title: 'Registros complementares',
+        summary: 'Ensaios, notas visuais e livros interligados ao acervo oficial.',
       },
     ],
-    mediumLinkLabel: 'Ler ensaio introdutório sobre Asterra no Medium',
+    cartographyEyebrow: 'CARTOGRAFIA OFICIAL',
+    cartographyHeading: 'Mapas de Asterra',
+    cartographyBody:
+      'Os mapas ilustrados oficiais e visões regionais de Asterra serão integrados nesta seção assim que disponibilizados para consulta.',
   },
   sydneyPage: {
-    eyebrow: 'WHITEWAKE / PERSONAGEM OFICIAL',
+    eyebrow: 'PERSONAGEM CENTRAL',
     heading: 'Sydney Smoke',
-    sub: 'ELYREN / ASTERRA',
-    lead: 'Sydney Smoke é a protagonista de WHITEWAKE. Sua jornada atravessa os mistérios que ligam memória, identidade e existência.',
-    portraitAlt: 'Sydney Smoke em traje branco, preto e dourado',
-    portraitCaption: 'Retrato oficial de Sydney Smoke.',
-    encyclopediaCta: 'Ler artigo na enciclopédia',
-    archiveCta: 'Abrir livro no Narrative Archive',
-    identityEyebrow: '01 / IDENTIDADE PÚBLICA',
-    identityHeading: 'Perfil da personagem',
-    sections: [
-      {
-        title: 'Aparência',
-        body: 'Pertencente à espécie Elyren, Sydney apresenta cabelos branco-prateados em corte wolfcut curto, olhos dracônicos vermelho-âmbar, pequenas orelhas pontiagudas e ausência de chifres.',
-      },
-      {
-        title: 'Fumaça branca',
-        body: 'Sua capacidade publicamente conhecida é a manifestação de fumaça branca. Os detalhes sobre sua origem e natureza são preservados pela narrativa.',
-      },
-      {
-        title: 'Arquivo oficial',
-        body: 'O registro completo na enciclopédia e no Narrative Archive reúne apenas os dados públicos aprovados e os estudos visuais canônicos.',
-      },
-    ],
-    visualEyebrow: '02 / IDENTIDADE VISUAL',
-    visualHeading: 'Estudos e ilustrações oficiais',
-    galleryCta: 'Ver galeria completa',
-    dossiersEyebrow: '03 / DOSSIÊS E ARTIGOS',
-    dossiersHeading: 'Leituras oficiais associadas',
+    sub: 'ELYREN · ASTERRA',
+    lead: 'Protagonista de WHITEWAKE, cuja jornada atravessa memória, identidade e existência sob o céu de duas luas.',
+    heroImageAlt: 'Sydney Smoke diante das torres urbanas de Asterra',
+    portraitAlt: 'Retrato oficial de Sydney Smoke em uniforme cerimonial branco, preto e dourado',
+    encyclopediaCta: 'Dossiê na Enciclopédia',
+    archiveCta: 'Ler no Narrative Archive',
+    identityEyebrow: 'FICHA DA PERSONAGEM',
+    identityHeading: 'Identidade e presença',
+    appearanceEyebrow: 'DOSSIÊ DE APARÊNCIA',
+    appearanceHeading: 'Anatomia Elyren e estudos de figurino',
+    appearanceLead:
+      'Folhas oficiais de referência preservadas em visão integral para destacar traços faciais, orelhas pontiagudas, olhos dracônicos e emblemas do uniforme.',
+    smokeEyebrow: 'FENÔMENO SINGULAR',
+    smokeHeading: 'Manifestação de fumaça branca',
+    smokeLead:
+      'Entre os enigmas que envolvem Sydney Smoke, sua habilidade mais visível manifesta-se como fios densos de fumaça branca.',
+    smokeBody:
+      'Nas composições oficiais, a fumaça branca emerge junto à sua mão erguida ou acompanha seus passos ao anoitecer — um sinal cuja origem permanece entre os grandes mistérios de WHITEWAKE.',
+    smokeImageAlt:
+      'Ilustração oficial de Sydney Smoke evocando fios de fumaça branca na mão direita',
+    visualEyebrow: 'ESTUDOS SELECIONADOS',
+    visualHeading: 'Retratos e composições recentes',
+    galleryCta: 'Ver toda a galeria',
+    dossiersEyebrow: 'LEITURAS ASSOCIADAS',
+    dossiersHeading: 'Ensaios e dossiês sobre a personagem',
   },
   volumesPage: {
-    eyebrow: 'WHITEWAKE / PUBLICAÇÕES LITERÁRIAS',
+    eyebrow: 'EXPOSIÇÃO LITERÁRIA',
     heading: 'Volumes',
-    lead: 'A obra literária original de WHITEWAKE ambientada em Asterra.',
-    pubEyebrow: 'PUBLICAÇÃO 01',
-    title: 'WHITEWAKE — VOLUME I',
-    status: 'Em desenvolvimento',
-    provisionalNote:
-      'Representação tipográfica institucional provisória — a capa oficial ainda não foi divulgada.',
-    pubLead: 'O primeiro volume da obra literária oficial de WHITEWAKE.',
-    pubBody:
-      'Datas de lançamento, número de páginas, formatos de edição e capa definitiva ainda não foram divulgados e serão comunicados exclusivamente pelos canais oficiais quando definidos.',
-    pubPolicyNote:
-      'Nenhuma sinopse detalhada ou revelação do enredo é antecipada nesta página para preservar a experiência literária.',
-    encyclopediaCta: 'Acompanhar o arquivo oficial',
-    archiveCta: 'Acessar Narrative Archive',
+    lead: 'As edições literárias que inauguram a travessia de WHITEWAKE em Asterra.',
+    stageLabel: 'Estágio atual',
+    encyclopediaCta: 'Acompanhar enciclopédia',
+    archiveCta: 'Abrir Narrative Archive',
   },
   galleryPage: {
-    eyebrow: 'WHITEWAKE / ACERVO VISUAL',
+    eyebrow: 'EXPOSIÇÃO VISUAL',
     heading: 'Galeria oficial',
-    lead: 'Ilustrações canônicas, retratos, estudos de figurino e ambientes de Sydney Smoke e do universo de WHITEWAKE.',
-    filterAll: 'Todas as categorias',
-    filterLabel: 'Filtrar ilustrações por categoria',
-    enlargePrefix: 'Ampliar',
+    lead: 'Ilustrações originais, retratos, folhas de referência e cenários de Sydney Smoke em Asterra.',
+    filterAll: 'Todas as obras',
+    filterLabel: 'Filtrar obras por categoria',
+    enlargePrefix: 'Ampliar obra',
     closeLabel: 'Fechar visualização',
     prevLabel: 'Ilustração anterior',
     nextLabel: 'Próxima ilustração',
-    dialogAriaLabel: 'Visualizador de ilustração oficial',
-    emptyTitle: 'Nenhuma ilustração nesta categoria',
-    emptyBody: 'Selecione outra categoria ou exiba todo o acervo disponível.',
-    resetFilter: 'Exibir todas as ilustrações',
+    dialogAriaLabel: 'Visualização ampliada de obra oficial',
+    emptyTitle: 'Nenhuma obra nesta categoria',
+    emptyBody: 'Selecione outra categoria ou retorne à exposição completa.',
+    resetFilter: 'Mostrar todas as obras',
   },
   archivePage: {
-    eyebrow: 'WHITEWAKE / NARRATIVE ARCHIVE',
+    eyebrow: 'BIBLIOTECA DE WHITEWAKE',
     heading: 'Narrative Archive',
-    lead: 'Biblioteca narrativa oficial dedicada aos dossiês individuais de personagens e registros autorizados de Asterra.',
-    modeNotice: 'Modo editorial 2D ativo · Textos completos disponíveis em HTML acessível.',
-    booksHeading: 'Volumes do arquivo',
-    chaptersHeading: 'Registros e capítulos públicos',
-    selectBookLabel: 'Selecionar livro do arquivo',
+    libraryTitle: 'Cada existência guarda uma história.',
+    lead: 'Explore os arquivos individuais dos personagens de WHITEWAKE. Dossiês, registros e histórias reunidos em uma biblioteca em constante expansão.',
+    enterReaderCta: 'Abrir arquivo',
+    backToLibraryCta: 'Retornar à biblioteca',
+    chaptersHeading: 'Índice de leitura',
     selectChapterLabel: 'Navegação entre capítulos do livro',
-    prevChapter: 'Registro anterior',
-    nextChapter: 'Próximo registro',
+    progressLabel: 'Progresso de leitura',
+    prevChapter: 'Capítulo anterior',
+    nextChapter: 'Próximo capítulo',
     viewProfileCta: 'Perfil de Sydney Smoke',
-    encyclopediaCta: 'Abrir enciclopédia no Notion',
-    technicalNoteTitle: 'Arquitetura preparatória 2D / 3D',
-    technicalNoteBody:
-      'Esta biblioteca opera integralmente em HTML semântico acessível e está estruturada para receber modelos glTF/GLB produzidos posteriormente pelo autor no Blender, carregados apenas sob demanda.',
+    encyclopediaCta: 'Enciclopédia no Notion',
   },
   notFoundPage: {
-    eyebrow: 'WHITEWAKE / 404',
-    heading: 'Página não encontrada',
-    lead: 'O endereço solicitado não está disponível neste portal.',
-    body: 'Verifique o endereço digitado ou retorne às seções oficiais de WHITEWAKE.',
-    homeCta: 'Voltar ao início',
-    releasesCta: 'Ver lançamentos',
+    eyebrow: 'AUSÊNCIA',
+    heading: 'Nem tudo permanece.',
+    lead: 'Página não encontrada.',
+    body: 'O caminho que você procura não está mais aqui.',
+    homeCta: 'Retornar ao início',
+    secondaryCta: 'Explorar o universo',
   },
   footer: {
     tagline: 'Memória. Identidade. Existência.',
@@ -613,7 +612,7 @@ export const ptBR: SiteDictionary = {
     github: 'GitHub',
     contact: 'Contato institucional',
     copyright:
-      '© 2026 WHITEWAKE. Todos os direitos reservados. Os materiais literários e visuais originais não são disponibilizados sob licença aberta.',
+      '© 2026 WHITEWAKE. Todos os direitos reservados. Os materiais literários e visuais originais são protegidos por direitos autorais.',
   },
   routeMeta: {
     home: {
@@ -623,38 +622,39 @@ export const ptBR: SiteDictionary = {
     },
     asterra: {
       title: 'Asterra — O universo de WHITEWAKE',
-      description: 'Conheça Asterra, o mundo ficcional de WHITEWAKE sob duas luas.',
+      description: 'Conheça Asterra, o mundo sob duas luas onde se passa WHITEWAKE.',
     },
     characters: {
       title: 'Personagens — WHITEWAKE',
-      description: 'Seleção oficial de personagens de WHITEWAKE no universo de Asterra.',
+      description: 'Conheça Sydney Smoke e os personagens do universo de WHITEWAKE.',
     },
     'sydney-smoke': {
-      title: 'Sydney Smoke — Personagem oficial de WHITEWAKE',
+      title: 'Sydney Smoke — WHITEWAKE',
       description:
-        'Sydney Smoke é a protagonista Elyren de WHITEWAKE. Conheça sua aparência, manifestação de fumaça branca e ilustrações oficiais.',
+        'Sydney Smoke é a protagonista Elyren de WHITEWAKE. Conheça sua identidade, estudos visuais e a manifestação de fumaça branca.',
     },
     volumes: {
       title: 'Volumes — WHITEWAKE',
-      description: 'Conheça WHITEWAKE — VOLUME I, em desenvolvimento.',
+      description: 'Conheça WHITEWAKE — VOLUME I, atualmente em desenvolvimento.',
     },
     releases: {
       title: 'Lançamentos — WHITEWAKE',
       description:
-        'Centro editorial oficial de lançamentos, artigos, dossiês e comunicados de WHITEWAKE.',
+        'Centro editorial de artigos, dossiês e novidades oficiais de WHITEWAKE.',
     },
     gallery: {
       title: 'Galeria oficial — WHITEWAKE',
       description:
-        'Galeria oficial de Sydney Smoke: ilustrações e estudos visuais de WHITEWAKE.',
+        'Exposição visual oficial de Sydney Smoke e dos cenários de WHITEWAKE.',
     },
     archive: {
       title: 'Narrative Archive — WHITEWAKE',
-      description: 'Arquivo narrativo oficial de personagens e registros de WHITEWAKE.',
+      description:
+        'Biblioteca narrativa com os arquivos individuais dos personagens de WHITEWAKE.',
     },
     '404': {
-      title: '404 — WHITEWAKE',
-      description: 'Página não encontrada.',
+      title: '404 — Nem tudo permanece — WHITEWAKE',
+      description: 'Página não encontrada em WHITEWAKE.',
     },
   },
 };

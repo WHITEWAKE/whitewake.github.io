@@ -1,6 +1,6 @@
 ---
 import { getDictionary } from '../i18n';
-import { getCanonicalUrl, getLocalizedPath, type Locale } from '../lib/localization';
+import { getCanonicalUrl, type Locale } from '../lib/localization';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CharacterShowcase from './CharacterShowcase.astro';
 
@@ -20,26 +20,9 @@ const dict = getDictionary(locale);
   includeCharacterJsonLd={true}
   characterProfileUrl={getCanonicalUrl('sydney-smoke', locale)}
 >
-  <section class="ww-page-intro">
+  <section class="ww-character-stage-hero" aria-label={dict.charactersPage.heading}>
     <div class="ww-wrap">
-      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
-        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{dict.nav.characters}</span>
-      </nav>
-      <p class="ww-eyebrow">{dict.charactersPage.eyebrow}</p>
-      <h1>{dict.charactersPage.heading}</h1>
-      <p class="ww-lead">{dict.charactersPage.lead}</p>
-    </div>
-  </section>
-
-  <section class="ww-section">
-    <div class="ww-wrap">
-      <CharacterShowcase locale={locale} isPageHero={true} showAllCharactersLink={false} />
-      <p class="ww-provisional-note" style="margin-top: 1.75rem; margin-bottom: 0;">
-        {dict.charactersPage.archiveNote}
-      </p>
+      <CharacterShowcase locale={locale} isPageHero={true} />
     </div>
   </section>
 </BaseLayout>
-

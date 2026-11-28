@@ -21,121 +21,163 @@ const bookCopy = book.localized[locale];
   title={dict.routeMeta.archive.title}
   description={dict.routeMeta.archive.description}
 >
-  <section class="ww-page-intro">
-    <div class="ww-wrap">
-      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
-        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{dict.nav.archive}</span>
-      </nav>
-      <p class="ww-eyebrow">{dict.archivePage.eyebrow}</p>
-      <h1>{dict.archivePage.heading}</h1>
-      <p class="ww-lead">{dict.archivePage.lead}</p>
-      <span class="ww-status-line" style="margin-bottom: 0;">{dict.archivePage.modeNotice}</span>
-    </div>
-  </section>
-
-  <section class="ww-section">
-    <div class="ww-wrap">
-      <article class="ww-archive-book-banner" aria-label={dict.archivePage.booksHeading}>
-        <figure class="ww-archive-book-cover">
-          <img
-            src={book.coverAsset}
-            alt={bookCopy.folioTitle}
-            width="1087"
-            height="1447"
-            srcset="/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/sydney.webp 1087w"
-            sizes="(max-width: 800px) 200px, 210px"
-            fetchpriority="high"
-            decoding="sync"
-          />
-        </figure>
-        <div>
-          <p class="ww-eyebrow">{book.romanIndex} / {bookCopy.speciesAndWorld}</p>
-          <h2 style="margin-bottom: 0.45rem;">{bookCopy.folioTitle}</h2>
-          <p class="ww-meta-note" style="margin-bottom: 0.9rem;">{bookCopy.folioSubtitle}</p>
-          <p>{bookCopy.synopsis}</p>
-          <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.25rem;">
-            <a class="ww-btn ww-btn-primary" href={getLocalizedPath('sydney-smoke', locale)}>
-              <span>{dict.archivePage.viewProfileCta}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a class="ww-btn ww-btn-secondary" href={OFFICIAL_URLS.encyclopedia}>
-              <span>{dict.archivePage.encyclopediaCta}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <div
-        class="ww-archive-reader"
-        data-archive-reader
-        aria-label={dict.archivePage.chaptersHeading}
-      >
-        <nav class="ww-archive-toc" aria-label={dict.archivePage.selectChapterLabel}>
-          {
-            book.chapters.map((chapter, idx) => {
-              const chCopy = chapter.localized[locale];
-              return (
-                <button
-                  type="button"
-                  class="ww-archive-chapter-btn"
-                  data-archive-tab={chapter.id}
-                  aria-pressed={idx === 0 ? 'true' : 'false'}
-                >
-                  <span class="ww-archive-chapter-code">{chapter.code}</span>
-                  <span>{chCopy.title}</span>
-                </button>
-              );
-            })
-          }
+  <div
+    data-archive-shell
+    data-archive-mode="2d"
+    data-archive-3d-status={book.threeD?.availability ?? 'not-configured'}
+    data-archive-slot="ARC-3D-01"
+  >
+    {/* Environment 1: Literary Library */}
+    <section class="ww-section" data-archive-view="library" aria-labelledby="archive-library-heading">
+      <div class="ww-wrap">
+        <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+          <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{dict.archivePage.heading}</span>
         </nav>
 
-        <div style="min-inline-size: 0;">
-          {
-            book.chapters.map((chapter, idx) => {
-              const chCopy = chapter.localized[locale];
-              return (
-                <article
-                  class="ww-archive-page"
-                  data-archive-chapter={chapter.id}
-                  hidden={idx !== 0}
-                >
-                  <div>
-                    <p class="ww-eyebrow">{chapter.code} / {chCopy.canonicalRef}</p>
-                    <h3>{chCopy.title}</h3>
-                    <p class="ww-lead">{chCopy.summary}</p>
-                    {chCopy.paragraphs.map((para) => <p>{para}</p>)}
-                  </div>
-                </article>
-              );
-            })
-          }
+        <div style="max-inline-size: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4rem);">
+          <p class="ww-eyebrow" data-hero-seq="1">{dict.archivePage.eyebrow}</p>
+          <h1 id="archive-library-heading" data-hero-seq="2">{dict.archivePage.libraryTitle}</h1>
+          <p class="ww-lead" data-hero-seq="3" style="margin-bottom: 0;">{dict.archivePage.lead}</p>
+        </div>
 
-          <div class="ww-archive-nav" style="padding: 1.25rem clamp(1.5rem, 4vw, 3rem);">
-            <button type="button" id="archive-prev" class="ww-filter-btn" disabled>
-              ← {dict.archivePage.prevChapter}
-            </button>
-            <span id="archive-counter" class="ww-meta-note">1 / {book.chapters.length}</span>
-            <button type="button" id="archive-next" class="ww-filter-btn">
-              {dict.archivePage.nextChapter} →
-            </button>
+        <article class="ww-archive-library-stage" data-reveal="up">
+          <figure class="ww-archive-book-cover ww-parallax-media">
+            <img
+              src="/assets/images/sydney-480.webp"
+              alt={bookCopy.folioTitle}
+              width="1087"
+              height="1447"
+              srcset="/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/sydney.webp 1087w"
+              sizes="(max-width: 800px) 210px, 340px"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </figure>
+
+          <div>
+            <p class="ww-eyebrow">
+              {book.romanIndex} / {bookCopy.speciesAndWorld}
+            </p>
+            <h2 style="margin-bottom: 0.45rem;">{bookCopy.folioTitle}</h2>
+            <p class="ww-meta-note" style="margin-bottom: 1.1rem;">{bookCopy.folioSubtitle}</p>
+            <p class="ww-lead">{bookCopy.synopsis}</p>
+
+            <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.75rem;">
+              <a
+                class="ww-btn ww-btn-primary"
+                href={`#chapter-${book.chapters[0].id}`}
+                data-archive-enter
+              >
+                <span>{dict.archivePage.enterReaderCta}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('sydney-smoke', locale)}>
+                <span>{dict.archivePage.viewProfileCta}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="ww-btn ww-btn-secondary" href={OFFICIAL_URLS.encyclopedia}>
+                <span>{dict.archivePage.encyclopediaCta}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    {/* Environment 2: Literary Edition Reader */}
+    <section
+      id="sydney-smoke"
+      class="ww-section ww-archive-reader-stage"
+      data-archive-view="reader"
+      hidden
+      aria-labelledby="archive-reader-heading"
+    >
+      <div class="ww-wrap">
+        <div class="ww-archive-reader-topbar">
+          <div>
+            <p class="ww-eyebrow" style="margin-bottom: 0.35rem;">{bookCopy.speciesAndWorld}</p>
+            <h2 id="archive-reader-heading" tabindex="-1" style="margin-bottom: 0;">
+              {bookCopy.folioTitle}
+            </h2>
+          </div>
+          <a href="#library" class="ww-text-link" data-archive-back>
+            <span aria-hidden="true">←</span>
+            <span>{dict.archivePage.backToLibraryCta}</span>
+          </a>
+        </div>
+
+        <div
+          class="ww-archive-progress-wrap"
+          role="progressbar"
+          aria-label={dict.archivePage.progressLabel}
+          aria-valuemin="1"
+          aria-valuemax={String(book.chapters.length)}
+          aria-valuenow="1"
+        >
+          <div id="archive-progress-fill" class="ww-archive-progress-fill"></div>
+        </div>
+
+        <div class="ww-archive-reader" aria-label={dict.archivePage.chaptersHeading}>
+          <nav class="ww-archive-toc" aria-label={dict.archivePage.selectChapterLabel}>
+            {
+              book.chapters.map((chapter, idx) => {
+                const chCopy = chapter.localized[locale];
+                return (
+                  <button
+                    type="button"
+                    class="ww-archive-chapter-btn"
+                    data-archive-tab={chapter.id}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="ww-archive-chapter-code">{chapter.code}</span>
+                    <span>{chCopy.title}</span>
+                  </button>
+                );
+              })
+            }
+          </nav>
+
+          <div class="ww-archive-reading-canvas">
+            {
+              book.chapters.map((chapter, idx) => {
+                const chCopy = chapter.localized[locale];
+                return (
+                  <article
+                    id={`chapter-${chapter.id}`}
+                    class="ww-archive-page"
+                    data-archive-chapter={chapter.id}
+                    hidden={idx !== 0}
+                  >
+                    <div>
+                      <p class="ww-eyebrow">
+                        {chapter.code} / {chCopy.canonicalRef}
+                      </p>
+                      <h3>{chCopy.title}</h3>
+                      <p class="ww-lead">{chCopy.summary}</p>
+                      {chCopy.paragraphs.map((para) => (
+                        <p>{para}</p>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })
+            }
+
+            <div class="ww-archive-nav">
+              <button type="button" id="archive-prev" class="ww-filter-btn" disabled>
+                ← {dict.archivePage.prevChapter}
+              </button>
+              <span id="archive-counter" class="ww-meta-note">1 / {book.chapters.length}</span>
+              <button type="button" id="archive-next" class="ww-filter-btn">
+                {dict.archivePage.nextChapter} →
+              </button>
+            </div>
           </div>
         </div>
       </div>
-
-      <article
-        class="ww-pillar"
-        style="margin-top: 2rem;"
-        data-archive-mode="2d"
-        data-archive-3d-status={book.threeD?.availability ?? 'not-configured'}
-      >
-        <p class="ww-eyebrow" style="margin-bottom: 0.45rem;">FASE 04 / FUTURE 3D READY</p>
-        <h3>{dict.archivePage.technicalNoteTitle}</h3>
-        <p>{dict.archivePage.technicalNoteBody}</p>
-      </article>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
-

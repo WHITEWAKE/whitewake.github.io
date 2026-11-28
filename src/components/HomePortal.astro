@@ -1,12 +1,16 @@
 ---
+import { getPublishedCharacters } from '../data/characters';
 import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
+import { getPendingAsset } from '../data/pendingAssets';
 import {
   getCategoryLabel,
-  getFeaturedReleaseForLocale,
-  getPublishedReleases,
+  getFeaturedGroupedRelease,
+  getGroupedReleases,
 } from '../data/releases';
+import { getPublicVolumes } from '../data/volumes';
 import { getDictionary } from '../i18n';
 import {
+  LOCALE_META,
   OFFICIAL_URLS,
   getLocalizedPath,
   getPrototypeNavPath,
@@ -14,7 +18,6 @@ import {
 } from '../lib/localization';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CinematicHero from './CinematicHero.astro';
-import CharacterShowcase from './CharacterShowcase.astro';
 import ReleaseCard from './ReleaseCard.astro';
 
 export interface Props {
@@ -23,23 +26,45 @@ export interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
-const latestRelease = getFeaturedReleaseForLocale(locale);
+const featuredGroup = getFeaturedGroupedRelease(locale);
+const latestRelease = featuredGroup.primary;
 const latestCopy = latestRelease.localized[locale];
-const recentArticles = getPublishedReleases().slice(0, 3);
+const recentGroups = getGroupedReleases(locale).slice(0, 3);
+const sydney = getPublishedCharacters().find((c) => c.id === 'sydney-smoke');
+const sydneyData = sydney?.locales[locale];
+const volumeOne = getPublicVolumes()[0];
+const volumeCopy = volumeOne?.localized[locale];
+const asterraAsset = getPendingAsset('AST-ART-01');
+const asterraImageSrc = asterraAsset?.desktopAssetPath ?? getResponsiveThumbSrc('img-13', 960);
 ---
 
 <BaseLayout locale={locale} routeKey="home">
   <CinematicHero locale={locale} />
 
-  {/* 1. Latest Official Release Spotlight */}
-  <section class="ww-release-spotlight" aria-labelledby="latest-release-title">
+  {/* HOME-02: Refined Editorial Spotlight Band */}
+  <section class="ww-release-spotlight" aria-labelledby="latest-release-title" data-reveal="up">
     <div class="ww-wrap ww-spotlight-card">
       <div>
         <div class="ww-spotlight-meta">
-          <span class="ww-tag">{dict.homeSections.latestRelease.eyebrow}</span>
-          <span class="ww-meta-note">
-            {getCategoryLabel(latestRelease.category, locale)} · {latestRelease.sourceLanguageBadge}
-          </span>
+          <span class="ww-tag">{getCategoryLabel(latestRelease.category, locale)}</span>
+          <span class="ww-meta-note">{latestRelease.sourceLanguageBadge}</span>
+          {
+            latestRelease.publishedAt && (
+              <time class="ww-meta-note" datetime={latestRelease.publishedAt}>
+                {latestRelease.publishedAt}
+              </time>
+            )
+          }
+          {
+            featuredGroup.variants.length > 0 && (
+              <span class="ww-meta-note">
+                · {dict.homeSections.latestRelease.variantsLabel}:{' '}
+                {featuredGroup.variants
+                  .map((v) => LOCALE_META[v.originalLocale].shortLabel)
+                  .join(' / ')}
+              </span>
+            )
+          }
         </div>
         <h2 id="latest-release-title">{latestCopy.title}</h2>
         <p>{latestCopy.summary}</p>
@@ -61,14 +86,14 @@ const recentArticles = getPublishedReleases().slice(0, 3);
     </div>
   </section>
 
-  {/* 2. Brief Presentation of WHITEWAKE */}
-  <section class="ww-section ww-reveal">
-    <div class="ww-wrap ww-editorial-split">
-      <div>
+  {/* HOME-03: Asymmetrical Literary Presentation */}
+  <section class="ww-section">
+    <div class="ww-wrap ww-asymmetric-intro">
+      <div class="ww-asymmetric-quote" data-reveal="left">
         <p class="ww-eyebrow">{dict.homeSections.about.eyebrow}</p>
         <h2>{dict.homeSections.about.heading}</h2>
       </div>
-      <div>
+      <div class="ww-asymmetric-prose" data-reveal="right" style="--stagger: 1;">
         <p class="ww-lead">{dict.homeSections.about.lead}</p>
         <p>{dict.homeSections.about.body}</p>
         <a class="ww-text-link" href={getPrototypeNavPath('volumes', locale)}>
@@ -78,23 +103,98 @@ const recentArticles = getPublishedReleases().slice(0, 3);
     </div>
   </section>
 
-  {/* 3. Featured Character (Cinematic Roster Showcase) */}
-  <section class="ww-section ww-section-obsidian ww-reveal" aria-label={dict.homeSections.characterHighlight.rosterLabel}>
-    <div class="ww-wrap">
-      <CharacterShowcase locale={locale} isPageHero={false} showAllCharactersLink={true} />
-    </div>
-  </section>
+  {/* HOME-04: Dedicated Unboxed Sydney Smoke Showcase (Staggered Layers) */}
+  {
+    sydney && sydneyData && (
+      <section
+        class="ww-section ww-section-obsidian"
+        aria-label={dict.homeSections.characterHighlight.rosterLabel}
+      >
+        <div class="ww-wrap ww-home-sydney-stage">
+          <figure class="ww-home-sydney-media ww-parallax-media" data-reveal="scale">
+            <img
+              src={sydney.portraitSrc}
+              alt={sydneyData.portraitAlt}
+              width={sydney.portraitWidth}
+              height={sydney.portraitHeight}
+              srcset={sydney.portraitSrcSet}
+              sizes="(max-width: 800px) calc(100vw - 2rem), 460px"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
 
-  {/* 4. Asterra Universe */}
-  <section id="asterra" class="ww-section ww-reveal" aria-labelledby="asterra-heading">
-    <div class="ww-wrap">
-      <div class="ww-section-head">
-        <div>
-          <p class="ww-eyebrow">{dict.homeSections.asterra.eyebrow}</p>
-          <h2 id="asterra-heading">{dict.homeSections.asterra.heading}</h2>
+          <div class="ww-home-sydney-copy">
+            <p class="ww-eyebrow" data-reveal="up" style="--stagger: 0;">
+              {dict.homeSections.characterHighlight.eyebrow}
+            </p>
+            <h2 class="ww-home-sydney-name" data-reveal="up" style="--stagger: 1;">
+              {sydneyData.name}
+            </h2>
+            <p class="ww-character-sub" data-reveal="up" style="--stagger: 2;">
+              {sydneyData.speciesLabel} / {sydneyData.universeLabel}
+            </p>
+            <p class="ww-lead" data-reveal="up" style="--stagger: 3;">
+              {sydneyData.summary}
+            </p>
+            <div
+              class="ww-actions"
+              data-reveal="up"
+              style="--stagger: 4; justify-content: flex-start; margin-top: 1.5rem;"
+            >
+              <a class="ww-btn ww-btn-primary" href={sydney.profileRoutes[locale]}>
+                <span>{dict.homeSections.characterHighlight.profileCta}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="ww-btn ww-btn-secondary" href={sydney.dossierUrl}>
+                <span>{dict.homeSections.characterHighlight.dossierCta}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div data-reveal="up" style="--stagger: 5; margin-top: 1.15rem;">
+              <a class="ww-text-link" href={getLocalizedPath('characters', locale)}>
+                {dict.homeSections.characterHighlight.allCharactersCta} →
+              </a>
+            </div>
+          </div>
         </div>
-        <div class="ww-actions">
-          <a class="ww-btn ww-btn-secondary" href={getPrototypeNavPath('asterra', locale)}>
+      </section>
+    )
+  }
+
+  {/* HOME-05: Asterra Panoramic Environment Band + Editorial Pillars */}
+  <section id="asterra" aria-labelledby="asterra-heading">
+    <div class="ww-asterra-panorama" data-asterra-slot="AST-ART-01">
+      <div class="ww-asterra-panorama-media ww-parallax-media">
+        <img
+          src={asterraImageSrc}
+          srcset={asterraAsset?.desktopAssetPath ? undefined : getResponsiveImageSrcSet('img-13', 1600)}
+          sizes="100vw"
+          alt={dict.homeSections.asterra.imageAlt}
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="ww-asterra-panorama-scrim" aria-hidden="true"></div>
+      <div class="ww-wrap ww-asterra-panorama-content">
+        <p class="ww-eyebrow" data-reveal="up">{dict.homeSections.asterra.eyebrow}</p>
+        <h2 id="asterra-heading" data-reveal="up" style="--stagger: 1;">
+          {dict.homeSections.asterra.heading}
+        </h2>
+        <p class="ww-lead" data-reveal="up" style="--stagger: 2; max-inline-size: 56ch;">
+          {dict.homeSections.asterra.lead}
+        </p>
+        <p data-reveal="up" style="--stagger: 3; max-inline-size: 56ch;">
+          {dict.homeSections.asterra.body}
+        </p>
+        <div
+          class="ww-actions"
+          data-reveal="up"
+          style="--stagger: 4; justify-content: flex-start; margin-top: 1.5rem;"
+        >
+          <a class="ww-btn ww-btn-primary" href={getPrototypeNavPath('asterra', locale)}>
             <span>{dict.homeSections.asterra.cta}</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -104,32 +204,15 @@ const recentArticles = getPublishedReleases().slice(0, 3);
           </a>
         </div>
       </div>
+    </div>
 
-      <figure class="ww-asterra-frame">
-        <img
-          src={getResponsiveThumbSrc('img-13', 960)}
-          srcset={getResponsiveImageSrcSet('img-13', 1600)}
-          sizes="(max-width: 800px) calc(100vw - 2rem), min(1240px, 92vw)"
-          alt={dict.homeSections.asterra.imageAlt}
-          width="1600"
-          height="900"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>{dict.homeSections.asterra.imageCaption}</figcaption>
-      </figure>
-
-      <div class="ww-editorial-split">
-        <p class="ww-lead">{dict.homeSections.asterra.lead}</p>
-        <p>{dict.homeSections.asterra.body}</p>
-      </div>
-
-      <div class="ww-pillars">
+    <div class="ww-section">
+      <div class="ww-wrap ww-asterra-explore-grid" style="margin-bottom: 0;">
         {
-          dict.homeSections.asterra.pillars.map((pillar) => (
-            <article class="ww-pillar">
+          dict.homeSections.asterra.pillars.map((pillar, idx) => (
+            <article class="ww-asterra-feature" data-reveal="up" style={`--stagger: ${idx};`}>
               <h3>{pillar.title}</h3>
-              <p>{pillar.detail}</p>
+              <p style="margin-bottom: 0;">{pillar.detail}</p>
             </article>
           ))
         }
@@ -137,34 +220,48 @@ const recentArticles = getPublishedReleases().slice(0, 3);
     </div>
   </section>
 
-  {/* 5. WHITEWAKE — VOLUME I */}
-  <section id="volume-i" class="ww-section ww-section-obsidian ww-reveal" aria-labelledby="volume-heading">
-    <div class="ww-wrap ww-volume-grid">
-      <div class="ww-volume-plate" role="img" aria-label={dict.homeSections.volumeOne.provisionalNote}>
-        <span class="ww-plate-brand">WHITEWAKE</span>
-        <span class="ww-plate-roman" aria-hidden="true">I</span>
-        <span class="ww-plate-label">VOLUME I</span>
-      </div>
+  {/* HOME-06: WHITEWAKE — VOLUME I Studio Exhibition */}
+  {
+    volumeOne && volumeCopy && (
+      <section id="volume-i" class="ww-section ww-section-obsidian" aria-labelledby="volume-heading">
+        <div class="ww-wrap ww-volume-grid">
+          <div class="ww-volume-stage" data-reveal="scale" data-volume-slot="VOL-ART-01">
+            {volumeOne.coverAsset ? (
+              <figure class="ww-volume-plate" style="padding: 0;">
+                <img src={volumeOne.coverAsset} alt={volumeOne.coverAlt[locale]} />
+              </figure>
+            ) : (
+              <div class="ww-volume-plate" role="img" aria-label={volumeOne.coverAlt[locale]}>
+                <span class="ww-plate-brand">WHITEWAKE</span>
+                <span class="ww-plate-roman" aria-hidden="true">
+                  {volumeOne.romanIndex}
+                </span>
+                <span class="ww-plate-label">VOLUME {volumeOne.romanIndex}</span>
+              </div>
+            )}
+          </div>
 
-      <div>
-        <p class="ww-eyebrow">{dict.homeSections.volumeOne.eyebrow}</p>
-        <h2 id="volume-heading">{dict.homeSections.volumeOne.title}</h2>
-        <p class="ww-status-line">{dict.homeSections.volumeOne.status}</p>
-        <p class="ww-lead">{dict.homeSections.volumeOne.lead}</p>
-        <p>{dict.homeSections.volumeOne.body}</p>
-        <p class="ww-provisional-note">{dict.homeSections.volumeOne.provisionalNote}</p>
-        <a class="ww-btn ww-btn-secondary" href={getPrototypeNavPath('volumes', locale)}>
-          <span>{dict.homeSections.volumeOne.cta}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
+          <div data-reveal="right" style="--stagger: 1;">
+            <p class="ww-eyebrow">{dict.homeSections.volumeOne.eyebrow}</p>
+            <h2 id="volume-heading">{dict.homeSections.volumeOne.title}</h2>
+            <p class="ww-status-line">{dict.homeSections.volumeOne.status}</p>
+            <p class="ww-lead">{dict.homeSections.volumeOne.lead}</p>
+            <p>{dict.homeSections.volumeOne.body}</p>
+            <p class="ww-provisional-note">{dict.homeSections.volumeOne.provisionalNote}</p>
+            <a class="ww-btn ww-btn-secondary" href={getPrototypeNavPath('volumes', locale)}>
+              <span>{dict.homeSections.volumeOne.cta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
-  {/* 6. Narrative Archive Preview */}
-  <section id="narrative-archive" class="ww-section ww-reveal" aria-labelledby="archive-heading">
+  {/* HOME-07: Narrative Archive Invitation */}
+  <section id="narrative-archive" class="ww-section" aria-labelledby="archive-heading">
     <div class="ww-wrap ww-archive-grid">
-      <div>
+      <div data-reveal="left">
         <p class="ww-eyebrow">{dict.homeSections.narrativeArchive.eyebrow}</p>
         <h2 id="archive-heading">{dict.homeSections.narrativeArchive.heading}</h2>
         <p class="ww-lead">{dict.homeSections.narrativeArchive.lead}</p>
@@ -181,7 +278,7 @@ const recentArticles = getPublishedReleases().slice(0, 3);
         </div>
       </div>
 
-      <article class="ww-archive-folio">
+      <article class="ww-archive-folio" data-reveal="right" style="--stagger: 1;">
         <div class="ww-archive-folio-spine">
           <span>{dict.homeSections.narrativeArchive.folioSpineLeft}</span>
           <span>{dict.homeSections.narrativeArchive.folioSpineRight}</span>
@@ -193,10 +290,10 @@ const recentArticles = getPublishedReleases().slice(0, 3);
     </div>
   </section>
 
-  {/* 7. Recent Articles & Releases Selection */}
-  <section class="ww-section ww-section-obsidian ww-reveal" aria-labelledby="recent-articles-heading">
+  {/* HOME-08: Grouped Recent Publications */}
+  <section class="ww-section ww-section-obsidian" aria-labelledby="recent-articles-heading">
     <div class="ww-wrap">
-      <div class="ww-section-head">
+      <div class="ww-section-head" data-reveal="up">
         <div>
           <p class="ww-eyebrow">{dict.homeSections.recentArticles.eyebrow}</p>
           <h2 id="recent-articles-heading">{dict.homeSections.recentArticles.heading}</h2>
@@ -210,15 +307,19 @@ const recentArticles = getPublishedReleases().slice(0, 3);
       </div>
 
       <div class="ww-release-grid">
-        {recentArticles.map((item) => <ReleaseCard item={item} locale={locale} />)}
+        {
+          recentGroups.map((group, idx) => (
+            <ReleaseCard group={group} locale={locale} staggerIndex={idx} />
+          ))
+        }
       </div>
     </div>
   </section>
 
-  {/* 8. Official Gallery Preview */}
-  <section id="gallery-preview" class="ww-section ww-reveal" aria-labelledby="gallery-preview-heading">
+  {/* HOME-09: Official Visual Exhibition Preview */}
+  <section id="gallery-preview" class="ww-section" aria-labelledby="gallery-preview-heading">
     <div class="ww-wrap">
-      <div class="ww-section-head">
+      <div class="ww-section-head" data-reveal="up">
         <div>
           <p class="ww-eyebrow">{dict.homeSections.galleryPreview.eyebrow}</p>
           <h2 id="gallery-preview-heading">{dict.homeSections.galleryPreview.heading}</h2>
@@ -233,8 +334,12 @@ const recentArticles = getPublishedReleases().slice(0, 3);
 
       <div class="ww-gallery-preview-grid">
         {
-          dict.homeSections.galleryPreview.items.map((art) => (
-            <figure class="ww-gallery-preview-item">
+          dict.homeSections.galleryPreview.items.map((art, idx) => (
+            <figure
+              class="ww-gallery-preview-item"
+              data-reveal="up"
+              style={`--stagger: ${idx};`}
+            >
               <a
                 class="ww-gallery-preview-media"
                 href={getPrototypeNavPath('gallery', locale)}
@@ -251,6 +356,7 @@ const recentArticles = getPublishedReleases().slice(0, 3);
                   loading="lazy"
                   decoding="async"
                 />
+                <span class="ww-zoom-cue" aria-hidden="true">↗</span>
               </a>
               <figcaption>{art.caption}</figcaption>
             </figure>
@@ -260,4 +366,3 @@ const recentArticles = getPublishedReleases().slice(0, 3);
     </div>
   </section>
 </BaseLayout>
-

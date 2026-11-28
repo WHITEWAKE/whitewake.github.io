@@ -1,7 +1,13 @@
 ---
-import { RELEASE_CATEGORIES, getPublishedReleases } from '../data/releases';
+import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
+import {
+  getActiveReleaseCategories,
+  getCategoryLabel,
+  getFeaturedGroupedRelease,
+  getGroupedReleases,
+} from '../data/releases';
 import { getDictionary } from '../i18n';
-import { getLocalizedPath, type Locale } from '../lib/localization';
+import { LOCALE_META, getLocalizedPath, type Locale } from '../lib/localization';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReleaseCard from './ReleaseCard.astro';
 
@@ -11,7 +17,12 @@ export interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
-const releases = getPublishedReleases();
+const groups = getGroupedReleases(locale);
+const activeCategories = getActiveReleaseCategories();
+const featuredGroup = getFeaturedGroupedRelease(locale);
+const featuredItem = featuredGroup.primary;
+const featuredCopy = featuredItem.localized[locale];
+const matchedImg = featuredItem.featuredImage.match(/^\/assets\/images\/(img-\d{2})\.webp$/)?.[1];
 ---
 
 <BaseLayout
@@ -27,21 +38,66 @@ const releases = getPublishedReleases();
         <span aria-hidden="true">/</span>
         <span aria-current="page">{dict.nav.releases}</span>
       </nav>
-      <p class="ww-eyebrow">{dict.releasesPage.eyebrow}</p>
-      <h1>{dict.releasesPage.heading}</h1>
-      <p class="ww-lead">{dict.releasesPage.lead}</p>
-      <p style="margin-bottom: 0;">{dict.releasesPage.mediumNotice}</p>
+      <p class="ww-eyebrow" data-hero-seq="1">{dict.releasesPage.eyebrow}</p>
+      <h1 data-hero-seq="2">{dict.releasesPage.heading}</h1>
+      <p class="ww-lead" data-hero-seq="3">{dict.releasesPage.lead}</p>
+      <p data-hero-seq="4" style="margin-bottom: 0;">{dict.releasesPage.mediumNotice}</p>
     </div>
   </section>
 
   <section class="ww-section" data-release-filter-root>
     <div class="ww-wrap">
+      <article class="ww-release-lead-panel" data-reveal="up">
+        <div class="ww-release-thumb" style="aspect-ratio: 16 / 9;">
+          <img
+            src={matchedImg ? getResponsiveThumbSrc(matchedImg, 960) : featuredItem.featuredImage}
+            srcset={
+              matchedImg ? getResponsiveImageSrcSet(matchedImg, featuredItem.imageWidth) : undefined
+            }
+            sizes="(max-width: 800px) calc(100vw - 2rem), 620px"
+            alt={featuredCopy.imageAlt}
+            width={featuredItem.imageWidth}
+            height={featuredItem.imageHeight}
+            style={`object-position: ${featuredItem.objectPosition};`}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+
+        <div>
+          <div class="ww-spotlight-meta">
+            <span class="ww-tag">{dict.releasesPage.featuredEyebrow}</span>
+            <span class="ww-meta-note">
+              {getCategoryLabel(featuredItem.category, locale)} · {featuredItem.sourceLanguageBadge}
+            </span>
+          </div>
+          <h2 style="font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 0.65rem;">
+            {featuredCopy.title}
+          </h2>
+          <p class="ww-lead">{featuredCopy.summary}</p>
+          <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.25rem;">
+            <a class="ww-btn ww-btn-primary" href={featuredItem.link}>
+              <span>{dict.releasesPage.openRelease}</span>
+              <span aria-hidden="true">{featuredItem.isExternal ? '↗' : '→'}</span>
+            </a>
+            {
+              featuredGroup.variants.map((variant) => (
+                <a class="ww-btn ww-btn-secondary" href={variant.link} hreflang={variant.originalLocale}>
+                  <span>{LOCALE_META[variant.originalLocale].shortLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+
       <div class="ww-filter-bar" role="group" aria-label={dict.releasesPage.filterLabel}>
         <button type="button" class="ww-filter-btn" data-filter-cat="all" aria-pressed="true">
           {dict.releasesPage.filterAll}
         </button>
         {
-          RELEASE_CATEGORIES.map((category) => (
+          activeCategories.map((category) => (
             <button
               type="button"
               class="ww-filter-btn"
@@ -57,7 +113,11 @@ const releases = getPublishedReleases();
       <h2 class="ww-visually-hidden">{dict.releasesPage.listHeading}</h2>
 
       <div class="ww-release-grid">
-        {releases.map((item) => <ReleaseCard item={item} locale={locale} />)}
+        {
+          groups.map((group, idx) => (
+            <ReleaseCard group={group} locale={locale} staggerIndex={idx % 3} />
+          ))
+        }
       </div>
 
       <div class="ww-empty-state" hidden data-release-empty role="status" aria-live="polite">
@@ -70,4 +130,3 @@ const releases = getPublishedReleases();
     </div>
   </section>
 </BaseLayout>
-

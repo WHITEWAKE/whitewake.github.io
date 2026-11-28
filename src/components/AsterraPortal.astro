@@ -1,4 +1,7 @@
 ---
+import { getPublishedAsterraMaps } from '../data/asterraCartography';
+import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
+import { getPendingAsset } from '../data/pendingAssets';
 import { getDictionary } from '../i18n';
 import { OFFICIAL_URLS, getLocalizedPath, type Locale } from '../lib/localization';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -11,6 +14,16 @@ const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const asterraEssayUrl =
   'https://medium.com/@whitewakeofficial/asterra-um-mundo-sob-duas-luas-o-universo-de-whitewake-2d56cc61daef';
+const asterraSlot = getPendingAsset('AST-ART-01');
+const heroImageSrc = asterraSlot?.desktopAssetPath ?? getResponsiveThumbSrc('img-13', 960);
+const heroSrcSet = asterraSlot?.desktopAssetPath ? undefined : getResponsiveImageSrcSet('img-13', 1600);
+const maps = getPublishedAsterraMaps();
+
+const entryHrefMap = {
+  sydney: getLocalizedPath('sydney-smoke', locale),
+  archive: getLocalizedPath('archive', locale),
+  encyclopedia: OFFICIAL_URLS.encyclopedia,
+} as const;
 ---
 
 <BaseLayout
@@ -19,79 +32,147 @@ const asterraEssayUrl =
   title={dict.routeMeta.asterra.title}
   description={dict.routeMeta.asterra.description}
 >
-  <section class="ww-page-intro">
-    <div class="ww-wrap">
+  <section class="ww-asterra-hero" data-asterra-slot="AST-ART-01">
+    <div class="ww-asterra-panorama-media ww-parallax-hero">
+      <img
+        src={heroImageSrc}
+        srcset={heroSrcSet}
+        sizes="100vw"
+        alt={dict.asterraPage.imageAlt}
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="ww-asterra-panorama-scrim" aria-hidden="true"></div>
+
+    <div class="ww-wrap ww-asterra-panorama-content">
       <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
         <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{dict.nav.universe}</span>
       </nav>
-      <p class="ww-eyebrow">{dict.asterraPage.eyebrow}</p>
-      <h1>{dict.asterraPage.heading}</h1>
-      <p class="ww-lead" style="margin-bottom: 0;">{dict.asterraPage.lead}</p>
+      <p class="ww-eyebrow" data-hero-seq="1">{dict.asterraPage.eyebrow}</p>
+      <h1 data-hero-seq="2">{dict.asterraPage.heading}</h1>
+      <p class="ww-hero-tagline" data-hero-seq="3" style="margin-bottom: 0;">
+        {dict.asterraPage.lead}
+      </p>
     </div>
   </section>
 
   <section class="ww-section">
-    <div class="ww-wrap">
-      <figure class="ww-asterra-frame">
-        <img
-          src="/assets/images/banner.webp"
-          alt={dict.asterraPage.imageAlt}
-          width="1911"
-          height="823"
-          srcset="/assets/images/banner-480.webp 480w, /assets/images/banner-720.webp 720w, /assets/images/banner-960.webp 960w, /assets/images/banner-1440.webp 1440w, /assets/images/banner.webp 1911w"
-          sizes="(max-width: 800px) calc(100vw - 2rem), min(1240px, 92vw)"
-          style="aspect-ratio: 1911 / 823;"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <figcaption>{dict.asterraPage.imageCaption}</figcaption>
-      </figure>
-
-      <div class="ww-editorial-split">
-        <div>
-          <p class="ww-eyebrow">{dict.asterraPage.worldEyebrow}</p>
-          <h2>{dict.asterraPage.worldHeading}</h2>
+    <div class="ww-wrap ww-asymmetric-intro">
+      <div class="ww-asymmetric-quote" data-reveal="left">
+        <p class="ww-eyebrow">{dict.asterraPage.worldEyebrow}</p>
+        <h2>{dict.asterraPage.worldHeading}</h2>
+      </div>
+      <div class="ww-asymmetric-prose" data-reveal="right" style="--stagger: 1;">
+        <p class="ww-lead">{dict.asterraPage.worldLead}</p>
+        {dict.asterraPage.worldParagraphs.map((para) => <p>{para}</p>)}
+        <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.5rem;">
+          <a class="ww-btn ww-btn-primary" href={OFFICIAL_URLS.encyclopedia}>
+            <span>{dict.asterraPage.encyclopediaCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('archive', locale)}>
+            <span>{dict.asterraPage.archiveCta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <div>
-          <p class="ww-lead">{dict.asterraPage.worldLead}</p>
-          {dict.asterraPage.worldParagraphs.map((para) => <p>{para}</p>)}
-          <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.5rem;">
-            <a class="ww-btn ww-btn-primary" href={OFFICIAL_URLS.encyclopedia}>
-              <span>{dict.asterraPage.encyclopediaCta}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a class="ww-btn ww-btn-secondary" href={asterraEssayUrl}>
-              <span>{dict.asterraPage.mediumLinkLabel}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+        <div style="margin-top: 1.15rem;">
+          <a class="ww-text-link" href={asterraEssayUrl}>
+            <span>{dict.asterraPage.mediumLinkLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="ww-section ww-section-obsidian" aria-labelledby="asterra-categories-heading">
+  <section class="ww-section ww-section-obsidian" aria-labelledby="asterra-featured-heading">
     <div class="ww-wrap">
-      <div class="ww-section-head">
+      <div class="ww-section-head" data-reveal="up">
         <div>
-          <p class="ww-eyebrow">{dict.asterraPage.categoriesEyebrow}</p>
-          <h2 id="asterra-categories-heading">{dict.asterraPage.categoriesHeading}</h2>
-          <p style="margin-top: 0.75rem; margin-bottom: 0;">{dict.asterraPage.categoriesLead}</p>
+          <p class="ww-eyebrow">{dict.asterraPage.featuredEyebrow}</p>
+          <h2 id="asterra-featured-heading">{dict.asterraPage.featuredHeading}</h2>
         </div>
       </div>
 
-      <div class="ww-pillars">
+      <div class="ww-asterra-explore-grid">
         {
-          dict.asterraPage.categories.map((cat) => (
-            <article class="ww-pillar">
-              <span class="ww-tag" style="margin-bottom: 0.45rem;">{cat.status}</span>
-              <h3>{cat.title}</h3>
-              <p>{cat.summary}</p>
+          dict.asterraPage.featuredEntries.map((entry, idx) => (
+            <article class="ww-asterra-feature" data-reveal="up" style={`--stagger: ${idx};`}>
+              <p class="ww-eyebrow" style="margin-bottom: 0.5rem;">{entry.tag}</p>
+              <h3>{entry.title}</h3>
+              <p>{entry.summary}</p>
+              <a class="ww-text-link" href={entryHrefMap[entry.hrefType]}>
+                <span>{entry.ctaLabel}</span>
+                <span aria-hidden="true">{entry.hrefType === 'encyclopedia' ? '↗' : '→'}</span>
+              </a>
             </article>
           ))
         }
+      </div>
+
+      <div data-reveal="up" style="margin-top: 1.5rem;">
+        <p class="ww-eyebrow">{dict.asterraPage.realmsEyebrow}</p>
+        <h3 style="margin-bottom: 0.45rem;">{dict.asterraPage.realmsHeading}</h3>
+        <p style="margin-bottom: 1.75rem;">{dict.asterraPage.realmsLead}</p>
+
+        <div class="ww-asterra-horizon-list">
+          {
+            dict.asterraPage.realms.map((realm, idx) => (
+              <div
+                class="ww-asterra-horizon-item"
+                data-reveal="up"
+                style={`--stagger: ${idx % 3};`}
+              >
+                <h4>{realm.title}</h4>
+                <p>{realm.summary}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ww-section" aria-labelledby="asterra-cartography-heading" data-asterra-cartography>
+    <div class="ww-wrap">
+      <div class="ww-editorial-split">
+        <div data-reveal="left">
+          <p class="ww-eyebrow">{dict.asterraPage.cartographyEyebrow}</p>
+          <h2 id="asterra-cartography-heading">{dict.asterraPage.cartographyHeading}</h2>
+        </div>
+        <div data-reveal="right" style="--stagger: 1;">
+          {
+            maps.length > 0 ? (
+              <div class="ww-asterra-explore-grid" style="grid-template-columns: 1fr;">
+                {maps.map((m) => (
+                  <figure>
+                    {m.highResImageSrc && (
+                      <img
+                        src={m.highResImageSrc}
+                        alt={m.localized[locale].title}
+                        width={m.imageWidth}
+                        height={m.imageHeight}
+                        loading="lazy"
+                      />
+                    )}
+                    <figcaption>
+                      <strong>{m.localized[locale].title}</strong> — {m.localized[locale].legend}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <p class="ww-lead" style="margin-bottom: 0;">
+                {dict.asterraPage.cartographyBody}
+              </p>
+            )
+          }
+        </div>
       </div>
     </div>
   </section>

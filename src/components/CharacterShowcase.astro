@@ -6,10 +6,9 @@ import { getLocalizedPath, type Locale } from '../lib/localization';
 export interface Props {
   locale: Locale;
   isPageHero?: boolean;
-  showAllCharactersLink?: boolean;
 }
 
-const { locale, isPageHero = false, showAllCharactersLink = true } = Astro.props;
+const { locale, isPageHero = true } = Astro.props;
 const dict = getDictionary(locale);
 const characters = getPublishedCharacters();
 ---
@@ -17,7 +16,7 @@ const characters = getPublishedCharacters();
 <div class="ww-character-showcase" data-character-roster>
   {
     characters.length > 1 && (
-      <div class="ww-roster-bar" role="group" aria-label={dict.homeSections.characterHighlight.selectorLabel}>
+      <div class="ww-roster-bar" role="group" aria-label={dict.charactersPage.selectorLabel}>
         {characters.map((char, idx) => (
           <button
             type="button"
@@ -36,76 +35,66 @@ const characters = getPublishedCharacters();
     characters.map((char, idx) => {
       const data = char.locales[locale];
       const profileHref = char.profileRoutes[locale];
-      const compactFacts = isPageHero ? data.facts : data.facts.slice(0, 4);
 
       return (
         <article
           id={char.id}
-          class="ww-character-stage"
+          class="ww-character-cinema"
           data-char-panel={char.id}
           hidden={idx !== 0}
         >
-          <figure class="ww-character-art">
+          <figure class="ww-character-cinema-art ww-parallax-media">
             <img
               src={char.portraitSrc}
               alt={data.portraitAlt}
               width={char.portraitWidth}
               height={char.portraitHeight}
               srcset={char.portraitSrcSet}
-              sizes="(max-width: 800px) calc(100vw - 2rem), 540px"
+              sizes="(max-width: 800px) calc(100vw - 2rem), 500px"
               loading={isPageHero && idx === 0 ? undefined : 'lazy'}
               fetchpriority={isPageHero && idx === 0 ? 'high' : undefined}
               decoding="async"
             />
           </figure>
 
-          <div class="ww-character-copy">
-            <p class="ww-eyebrow">{dict.homeSections.characterHighlight.eyebrow}</p>
-            <h2 class="ww-character-name">{data.name}</h2>
-            <p class="ww-character-sub">
-              {data.speciesLabel} / {data.universeLabel}
+          <div class="ww-character-cinema-copy">
+            <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+              <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{dict.nav.characters}</span>
+            </nav>
+
+            <p class="ww-eyebrow" data-hero-seq="1">{dict.charactersPage.eyebrow}</p>
+            <h1 data-hero-seq="2">{data.name}</h1>
+            <p class="ww-character-sub" data-hero-seq="3">
+              {data.speciesLabel} / {data.universeLabel} · {data.roleTitle}
             </p>
-            <p class="ww-lead">{data.summary}</p>
+            <p class="ww-lead" data-hero-seq="4">{data.summary}</p>
 
-            <dl class="ww-facts-compact">
-              {compactFacts.map((fact) => (
-                <div>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div class="ww-actions" style="justify-content: flex-start;">
+            <div
+              class="ww-actions"
+              data-hero-seq="5"
+              style="justify-content: flex-start; margin-top: 1.75rem;"
+            >
               <a class="ww-btn ww-btn-primary" href={profileHref}>
-                <span>
-                  {isPageHero
-                    ? dict.charactersPage.profileCta
-                    : dict.homeSections.characterHighlight.profileCta}
-                </span>
+                <span>{dict.charactersPage.profileCta}</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a class="ww-btn ww-btn-secondary" href={char.dossierUrl}>
-                <span>
-                  {isPageHero
-                    ? dict.charactersPage.dossierCta
-                    : dict.homeSections.characterHighlight.dossierCta}
-                </span>
-                <span aria-hidden="true">↗</span>
+              <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('archive', locale)}>
+                <span>{dict.charactersPage.archiveCta}</span>
+                <span aria-hidden="true">→</span>
               </a>
             </div>
 
-            {showAllCharactersLink && (
-              <div style="margin-top: 1.1rem;">
-                <a class="ww-text-link" href={getLocalizedPath('characters', locale)}>
-                  {dict.homeSections.characterHighlight.allCharactersCta} →
-                </a>
-              </div>
-            )}
+            <div style="margin-top: 1.15rem;">
+              <a class="ww-text-link" href={char.dossierUrl}>
+                <span>{dict.charactersPage.dossierCta}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </article>
       );
     })
   }
 </div>
-
