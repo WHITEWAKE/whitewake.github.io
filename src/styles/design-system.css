@@ -318,18 +318,19 @@ p {
   min-block-size: 44px;
 }
 
-/* HERO-01.01: +15% proportional wordmark presence while keeping 1px clip-path mitigation */
+/* BRAND-01: Official transparent wordmark — natural proportions without clipping workaround */
 .ww-brand img {
-  width: clamp(124px, 12.2vw, 160px);
+  display: block;
+  width: clamp(146px, 13.5vw, 186px);
   height: auto;
-  aspect-ratio: 720 / 270;
+  aspect-ratio: 720 / 216;
   object-fit: contain;
-  clip-path: inset(1px);
-  transition: transform 280ms var(--ww-ease);
+  transition: transform 280ms var(--ww-ease), filter 280ms var(--ww-ease);
 }
 
 .ww-brand:hover img {
   transform: scale(1.02);
+  filter: drop-shadow(0 0 12px rgba(245, 243, 239, 0.22));
 }
 
 .ww-nav-desktop {
@@ -454,7 +455,7 @@ p {
   }
 
   .ww-brand img {
-    width: clamp(114px, 11vw, 136px);
+    width: clamp(128px, 12.2vw, 152px);
   }
 }
 
@@ -496,7 +497,7 @@ p {
   }
 
   .ww-brand img {
-    width: clamp(102px, 30vw, 128px);
+    width: clamp(118px, 34vw, 146px);
   }
 }
 
@@ -543,11 +544,12 @@ p {
   padding-bottom: 0.9rem;
 }
 
-.ww-drawer-title {
-  font-family: var(--ww-font-serif);
-  font-weight: 500;
-  font-size: 1.25rem;
-  letter-spacing: 0.14em;
+.ww-drawer-brand {
+  display: block;
+  width: 140px;
+  height: auto;
+  aspect-ratio: 720 / 216;
+  object-fit: contain;
 }
 
 .ww-drawer-close {
@@ -2172,18 +2174,22 @@ button.ww-gallery-card-media {
 }
 
 .ww-footer-brand {
-  font-family: var(--ww-font-serif);
-  font-weight: 500;
-  font-size: clamp(1.75rem, 2.5vw, 2.1rem);
-  letter-spacing: 0.16em;
-  color: var(--ww-fg-ivory);
   display: inline-block;
-  margin-bottom: 0.55rem;
-  transition: color 200ms ease;
+  margin-bottom: 0.75rem;
+  transition: opacity 220ms ease, transform 220ms var(--ww-ease);
 }
 
 .ww-footer-brand:hover {
-  color: var(--ww-accent-gold-hover);
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.ww-footer-wordmark {
+  display: block;
+  width: clamp(164px, 15vw, 210px);
+  height: auto;
+  aspect-ratio: 720 / 216;
+  object-fit: contain;
 }
 
 .ww-footer-tagline {

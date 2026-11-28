@@ -19,7 +19,19 @@ const dict = getDictionary(locale);
   <div class="ww-wrap">
     <div class="ww-footer-grid">
       <div class="ww-footer-identity">
-        <a class="ww-footer-brand" href={getLocalizedPath('home', locale)}>WHITEWAKE</a>
+        <a class="ww-footer-brand" href={getLocalizedPath('home', locale)} aria-label={dict.brandAria}>
+          <img
+            class="ww-footer-wordmark"
+            src="/assets/images/responsive/whitewake-wordmark-480.webp"
+            srcset="/assets/images/responsive/whitewake-wordmark-240.webp 240w, /assets/images/responsive/whitewake-wordmark-360.webp 360w, /assets/images/responsive/whitewake-wordmark-480.webp 480w, /assets/images/responsive/whitewake-wordmark-720.webp 720w"
+            sizes="(max-width: 520px) 164px, 210px"
+            width="720"
+            height="216"
+            alt="WHITEWAKE"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
         <p class="ww-footer-tagline">{dict.footer.tagline}</p>
       </div>
 

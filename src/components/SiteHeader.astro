@@ -33,12 +33,12 @@ const navItems: Array<{ key: RouteKey; label: string }> = [
   <div class="ww-header-inner">
     <a class="ww-brand" href={getLocalizedPath('home', locale)} aria-label={dict.brandAria}>
       <img
-        src="/assets/images/wordmark.webp"
+        src="/assets/images/responsive/whitewake-wordmark-360.webp"
         alt="WHITEWAKE"
         width="720"
-        height="270"
-        srcset="/assets/images/wordmark-240.webp 240w, /assets/images/wordmark-360.webp 360w, /assets/images/wordmark.webp 720w"
-        sizes="(max-width: 520px) 108px, (max-width: 960px) 114px, 140px"
+        height="216"
+        srcset="/assets/images/responsive/whitewake-wordmark-240.webp 240w, /assets/images/responsive/whitewake-wordmark-360.webp 360w, /assets/images/responsive/whitewake-wordmark-480.webp 480w, /assets/images/responsive/whitewake-wordmark-720.webp 720w"
+        sizes="(max-width: 520px) 126px, (max-width: 960px) 144px, 186px"
         decoding="async"
       />
     </a>
@@ -92,7 +92,16 @@ const navItems: Array<{ key: RouteKey; label: string }> = [
 <dialog id="mobile-drawer" class="ww-drawer" aria-label={dict.navAriaLabel}>
   <div class="ww-drawer-inner">
     <div class="ww-drawer-top">
-      <span class="ww-drawer-title">WHITEWAKE</span>
+      <img
+        class="ww-drawer-brand"
+        src="/assets/images/responsive/whitewake-wordmark-360.webp"
+        srcset="/assets/images/responsive/whitewake-wordmark-240.webp 240w, /assets/images/responsive/whitewake-wordmark-360.webp 360w, /assets/images/responsive/whitewake-wordmark-480.webp 480w"
+        sizes="140px"
+        width="720"
+        height="216"
+        alt="WHITEWAKE"
+        decoding="async"
+      />
       <button
         id="drawer-close"
         class="ww-drawer-close"

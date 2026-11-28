@@ -17,7 +17,7 @@ export function buildStructuredDataJson(input: StructuredDataInput): string {
       '@id': `${OFFICIAL_URLS.site}/#organization`,
       name: 'WHITEWAKE',
       url: `${OFFICIAL_URLS.site}/`,
-      logo: `${OFFICIAL_URLS.site}/assets/images/wordmark.webp`,
+      logo: `${OFFICIAL_URLS.site}/assets/images/whitewake-wordmark.png`,
       sameAs: [
         OFFICIAL_URLS.github,
         OFFICIAL_URLS.encyclopedia,
