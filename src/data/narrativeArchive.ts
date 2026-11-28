@@ -1,26 +1,23 @@
 import type { Locale } from '../lib/localization';
+import {
+  DEFAULT_BLENDER_CLIP_CANDIDATES,
+  type Archive3DAssetConfig,
+  type ArchiveBookChapter,
+  type ArchiveEditorialStatus,
+} from '../lib/narrative-archive-3d';
 
-export interface ArchiveChapter {
-  id: string;
-  code: string;
-  localized: Record<
-    Locale,
-    {
-      title: string;
-      summary: string;
-      paragraphs: string[];
-      canonicalRef: string;
-    }
-  >;
-}
+export type ArchiveChapter = ArchiveBookChapter;
 
 export interface ArchiveBookEntry {
   id: string;
   characterId: string;
   romanIndex: string;
   coverAsset: string;
-  future3dModelPath: string;
+  editorialStatus: ArchiveEditorialStatus;
+  availableLocales: readonly Locale[];
+  relatedNarrativeIds: readonly string[];
   status: 'unlocked' | 'locked';
+  threeD?: Archive3DAssetConfig;
   localized: Record<
     Locale,
     {
@@ -39,8 +36,54 @@ export const NARRATIVE_ARCHIVE_BOOKS: readonly ArchiveBookEntry[] = [
     characterId: 'sydney-smoke',
     romanIndex: 'I',
     coverAsset: '/assets/images/sydney.webp',
-    future3dModelPath: '/assets/models/archive-sydney-smoke.glb',
+    editorialStatus: 'published',
+    availableLocales: ['pt-BR', 'en', 'ru'],
+    relatedNarrativeIds: [
+      'rel-notion-sydney-dossier',
+      'rel-medium-sydney-pt',
+      'rel-medium-sydney-en',
+    ],
     status: 'unlocked',
+    threeD: {
+      availability: 'pending-author-asset',
+      modelPath: null,
+      scale: { x: 1, y: 1, z: 1 },
+      orientationEulerRad: { x: 0, y: 0, z: 0 },
+      initialPosition: { x: 0, y: 0, z: 0 },
+      camera: {
+        libraryPosition: { x: 0, y: 0.45, z: 2.2 },
+        libraryTarget: { x: 0, y: 0.12, z: 0 },
+        readingPosition: { x: 0, y: 0.9, z: 0.72 },
+        readingTarget: { x: 0, y: 0.05, z: 0 },
+        fovDeg: 38,
+        nearClip: 0.05,
+        farClip: 40,
+      },
+      lighting: {
+        atmosphere: 'obsidian-institutional',
+        ambientColorHex: '#19191d',
+        ambientIntensity: 0.55,
+        keyLightColorHex: '#f5e4c3',
+        keyLightIntensity: 1.65,
+        keyLightPosition: { x: 1.4, y: 2.1, z: 1.8 },
+        rimLightColorHex: '#d4af66',
+        rimLightIntensity: 0.9,
+        rimLightPosition: { x: -1.6, y: 1.3, z: -1.5 },
+      },
+      animations: { ...DEFAULT_BLENDER_CLIP_CANDIDATES },
+      interaction: {
+        supportsPointerDrag: true,
+        supportsKeyboardTurn: true,
+        allowSkipAnimation: true,
+        transitionTimeoutMs: 1200,
+      },
+      fallback2D: {
+        mode: '2d-html',
+        preserveFullTextInDom: true,
+        autoFallbackOnMissingClip: true,
+        autoFallbackOnContextLoss: true,
+      },
+    },
     localized: {
       'pt-BR': {
         folioTitle: 'Arquivo I — Sydney Smoke',

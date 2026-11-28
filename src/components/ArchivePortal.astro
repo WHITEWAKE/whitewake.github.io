@@ -125,7 +125,12 @@ const bookCopy = book.localized[locale];
         </div>
       </div>
 
-      <article class="ww-pillar" style="margin-top: 2rem;" data-future-3d-hook={book.future3dModelPath}>
+      <article
+        class="ww-pillar"
+        style="margin-top: 2rem;"
+        data-archive-mode="2d"
+        data-archive-3d-status={book.threeD?.availability ?? 'not-configured'}
+      >
         <p class="ww-eyebrow" style="margin-bottom: 0.45rem;">FASE 04 / FUTURE 3D READY</p>
         <h3>{dict.archivePage.technicalNoteTitle}</h3>
         <p>{dict.archivePage.technicalNoteBody}</p>
