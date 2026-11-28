@@ -223,10 +223,34 @@ const volumeCopy = volumeOne?.localized[locale];
       <section id="volume-i" class="ww-section ww-section-obsidian" aria-labelledby="volume-heading">
         <div class="ww-wrap ww-volume-grid">
           <div class="ww-volume-stage" data-reveal="scale" data-volume-slot="VOL-ART-01">
-            {volumeOne.coverAsset ? (
-              <figure class="ww-volume-plate" style="padding: 0;">
-                <img src={volumeOne.coverAsset} alt={volumeOne.coverAlt[locale]} />
-              </figure>
+            {volumeOne.coverAsset && volumeOne.coverThumbSrc && volumeOne.coverSrcSet ? (
+              <>
+                <button
+                  type="button"
+                  class="ww-volume-plate ww-volume-plate-cover"
+                  data-lightbox-open
+                  data-art-src={volumeOne.coverAsset}
+                  data-art-alt={volumeOne.coverAlt[locale]}
+                  data-art-caption={volumeCopy.title}
+                  data-art-width={String(volumeOne.coverWidth)}
+                  data-art-height={String(volumeOne.coverHeight)}
+                  aria-label={`${dict.galleryPage.enlargePrefix}: ${volumeCopy.title}`}
+                >
+                  <img
+                    src={volumeOne.coverThumbSrc}
+                    srcset={volumeOne.coverSrcSet}
+                    sizes="(max-width: 800px) 280px, 340px"
+                    alt={volumeOne.coverAlt[locale]}
+                    width={volumeOne.coverWidth}
+                    height={volumeOne.coverHeight}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <span class="ww-volume-zoom-label" aria-hidden="true">
+                  {dict.galleryPage.enlargePrefix} ↗
+                </span>
+              </>
             ) : (
               <div class="ww-volume-plate" role="img" aria-label={volumeOne.coverAlt[locale]}>
                 <span class="ww-plate-brand">WHITEWAKE</span>
@@ -362,4 +386,54 @@ const volumeCopy = volumeOne?.localized[locale];
       </div>
     </div>
   </section>
+
+  {
+    volumeOne?.coverAsset && (
+      <dialog
+        id="art-dialog"
+        class="ww-lightbox"
+        aria-label={dict.galleryPage.dialogAriaLabel}
+      >
+        <div class="ww-lightbox-bar">
+          <span id="lightbox-counter" class="ww-meta-note">1 / 1</span>
+          <div class="ww-lightbox-controls">
+            <button
+              type="button"
+              id="lightbox-prev"
+              class="ww-lightbox-btn"
+              aria-label={dict.galleryPage.prevLabel}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              id="lightbox-next"
+              class="ww-lightbox-btn"
+              aria-label={dict.galleryPage.nextLabel}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+            <button
+              type="button"
+              id="lightbox-close"
+              class="ww-lightbox-btn"
+              aria-label={dict.galleryPage.closeLabel}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </div>
+        <img
+          id="lightbox-img"
+          class="ww-lightbox-img"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+          alt=""
+          width={volumeOne.coverWidth}
+          height={volumeOne.coverHeight}
+          decoding="async"
+        />
+        <p id="lightbox-caption" class="ww-lightbox-caption"></p>
+      </dialog>
+    )
+  }
 </BaseLayout>

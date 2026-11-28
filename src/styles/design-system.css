@@ -1217,16 +1217,18 @@ p {
 .ww-volume-stage {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
   padding-block: 1.5rem;
-  perspective: 980px;
+  perspective: 1050px;
 }
 
 .ww-volume-stage::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 42%, rgba(191, 160, 106, 0.16), transparent 64%);
+  background: radial-gradient(circle at 50% 42%, rgba(191, 160, 106, 0.2), transparent 64%);
   pointer-events: none;
 }
 
@@ -1250,12 +1252,68 @@ p {
   transition: transform 420ms var(--ww-ease), box-shadow 420ms var(--ww-ease);
 }
 
+.ww-volume-plate-cover {
+  aspect-ratio: 1009 / 1559;
+  max-inline-size: 345px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(191, 160, 106, 0.3);
+  background: #09090c;
+  cursor: zoom-in;
+  box-shadow:
+    0 30px 64px rgba(0, 0, 0, 0.82),
+    0 0 42px rgba(191, 160, 106, 0.08);
+}
+
+.ww-volume-plate-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 520ms var(--ww-ease);
+}
+
+.ww-volume-plate-cover:focus-visible {
+  outline: 2px solid var(--ww-accent-gold-hover);
+  outline-offset: 4px;
+}
+
 .ww-volume-stage:hover .ww-volume-plate {
   transform: rotateY(-5deg) rotateX(2.5deg) translateY(-4px);
   box-shadow:
     12px 32px 64px rgba(0, 0, 0, 0.8),
     inset 0 0 0 8px rgba(8, 8, 9, 0.65),
     inset 0 0 0 9px rgba(191, 160, 106, 0.42);
+}
+
+.ww-volume-stage:hover .ww-volume-plate-cover {
+  transform: rotateY(-3.5deg) rotateX(1.5deg) translateY(-4px);
+  box-shadow:
+    10px 36px 72px rgba(0, 0, 0, 0.88),
+    0 0 54px rgba(191, 160, 106, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-volume-stage:hover .ww-volume-plate,
+  .ww-volume-stage:hover .ww-volume-plate-cover {
+    transform: none;
+  }
+}
+
+.ww-volume-zoom-label {
+  position: relative;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ww-fg-silver);
+  opacity: 0.85;
+  transition: color 220ms ease, opacity 220ms ease;
+}
+
+.ww-volume-stage:hover .ww-volume-zoom-label {
+  color: var(--ww-accent-gold-hover);
+  opacity: 1;
 }
 
 .ww-volume-plate .ww-plate-brand {

@@ -348,10 +348,9 @@ export const ptBR: SiteDictionary = {
       eyebrow: 'OBRA LITERÁRIA',
       title: 'WHITEWAKE — VOLUME I',
       status: 'Em desenvolvimento',
-      provisionalNote:
-        'Edição tipográfica provisória enquanto a capa oficial do Volume I encontra-se em produção.',
+      provisionalNote: 'Capa oficial apresentada. Selecione a edição para ampliar.',
       lead: 'O primeiro volume literário ambientado no universo de Asterra.',
-      body: 'O anúncio completo da edição, capa oficial e detalhes de lançamento serão compartilhados pelos canais oficiais de WHITEWAKE.',
+      body: 'Detalhes editoriais completos e o anúncio de publicação serão compartilhados pelos canais oficiais de WHITEWAKE.',
       cta: 'Explorar volumes',
     },
     narrativeArchive: {

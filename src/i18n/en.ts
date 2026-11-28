@@ -94,10 +94,9 @@ export const en: SiteDictionary = {
       eyebrow: 'LITERARY WORK',
       title: 'WHITEWAKE — VOLUME I',
       status: 'In development',
-      provisionalNote:
-        'Typographic edition mark presented while official cover art for Volume I is in creation.',
+      provisionalNote: 'Official cover revealed. Select the cover to inspect it in full detail.',
       lead: 'The opening literary volume set in the universe of Asterra.',
-      body: 'Official publication milestones, edition cover art, and release details will be shared through official WHITEWAKE channels.',
+      body: 'Full publication milestones and release announcements will be shared exclusively through official WHITEWAKE channels.',
       cta: 'Explore volumes',
     },
     narrativeArchive: {

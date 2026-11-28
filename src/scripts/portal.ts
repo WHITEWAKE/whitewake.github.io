@@ -367,7 +367,11 @@ if (lightboxDialog && typeof lightboxDialog.showModal === 'function') {
     }
     if (counterEl) {
       counterEl.textContent = `${currentIdx + 1} / ${activeVisibleTriggers.length}`;
+      counterEl.hidden = activeVisibleTriggers.length <= 1;
     }
+    const singleItem = activeVisibleTriggers.length <= 1;
+    if (prevBtn) prevBtn.hidden = singleItem;
+    if (nextBtn) nextBtn.hidden = singleItem;
   };
 
   triggers.forEach((btn) => {
@@ -403,6 +407,7 @@ if (lightboxDialog && typeof lightboxDialog.showModal === 'function') {
   });
 
   lightboxDialog.addEventListener('keydown', (event) => {
+    if (activeVisibleTriggers.length <= 1) return;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
       syncSlide(currentIdx - 1);

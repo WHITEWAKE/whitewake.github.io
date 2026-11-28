@@ -13,6 +13,10 @@ export interface VolumeEntry {
   status: 'public' | 'withheld';
   stage: VolumeEditorialStage;
   coverAsset: string | null;
+  coverThumbSrc: string | null;
+  coverSrcSet: string | null;
+  coverWidth: number;
+  coverHeight: number;
   coverAlt: Record<Locale, string>;
   localized: Record<
     Locale,
@@ -35,11 +39,16 @@ export const VOLUMES: readonly VolumeEntry[] = [
     order: 1,
     status: 'public',
     stage: 'development',
-    coverAsset: null,
+    coverAsset: '/assets/images/whitewake-volume-01-cover.png',
+    coverThumbSrc: '/assets/images/responsive/whitewake-volume-01-cover-640.webp',
+    coverSrcSet:
+      '/assets/images/responsive/whitewake-volume-01-cover-400.webp 400w, /assets/images/responsive/whitewake-volume-01-cover-640.webp 640w, /assets/images/responsive/whitewake-volume-01-cover-960.webp 960w',
+    coverWidth: 1009,
+    coverHeight: 1559,
     coverAlt: {
-      'pt-BR': 'Representação tipográfica de WHITEWAKE — Volume I',
-      en: 'Typographic edition emblem for WHITEWAKE — Volume I',
-      ru: 'Типографическая композиция WHITEWAKE — Том I',
+      'pt-BR': 'Capa oficial de WHITEWAKE — Volume I apresentando Sydney Smoke',
+      en: 'Official cover artwork of WHITEWAKE — Volume I featuring Sydney Smoke',
+      ru: 'Официальная обложка WHITEWAKE — Том I с портретом Sydney Smoke',
     },
     localized: {
       'pt-BR': {
@@ -49,7 +58,8 @@ export const VOLUMES: readonly VolumeEntry[] = [
         lead: 'O primeiro volume literário ambientado no universo de Asterra.',
         description:
           'Atualmente em etapa de desenvolvimento, este primeiro volume inaugura a narrativa principal de WHITEWAKE entre os mistérios da memória, da identidade e da existência.',
-        coverNote: 'Capa oficial em criação — o livro será revelado integralmente junto ao anúncio de publicação.',
+        coverNote:
+          'Capa oficial autorizada. Informações de edição e lançamento serão divulgadas oportunamente pelos canais oficiais.',
       },
       en: {
         seriesEyebrow: 'LITERARY WORK I',
@@ -58,16 +68,18 @@ export const VOLUMES: readonly VolumeEntry[] = [
         lead: 'The opening literary volume set in the universe of Asterra.',
         description:
           'Currently in development, this first volume inaugurates the main narrative of WHITEWAKE across mysteries of memory, identity, and existence.',
-        coverNote: 'Official cover in preparation — final edition details will follow through official channels.',
+        coverNote:
+          'Authorized official cover artwork. Publication details will follow exclusively through official WHITEWAKE channels.',
       },
       ru: {
         seriesEyebrow: 'ЛИТЕРАТУРНОЕ ИЗДАНИЕ I',
         title: 'WHITEWAKE — VOLUME I',
         stageLabel: 'В разработке',
-        lead: 'Первый литературный том во вселенной Астерры.',
+        lead: 'Первый литературный том во вселенной Asterra.',
         description:
           'Том I находится в стадии разработки и открывает основную историю WHITEWAKE о памяти, идентичности и существовании.',
-        coverNote: 'Официальная обложка готовится к представлению по мере готовности издания.',
+        coverNote:
+          'Официальная обложка представлена автором. Подробности выхода издания будут объявлены на официальных ресурсах.',
       },
     },
   },

@@ -11,6 +11,7 @@ export interface Props {
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const volumes = getPublicVolumes();
+const primaryVolume = volumes[0];
 ---
 
 <BaseLayout
@@ -18,6 +19,9 @@ const volumes = getPublicVolumes();
   routeKey="volumes"
   title={dict.routeMeta.volumes.title}
   description={dict.routeMeta.volumes.description}
+  ogImage={primaryVolume?.coverAsset
+    ? `${OFFICIAL_URLS.site}${primaryVolume.coverAsset}`
+    : undefined}
 >
   <section class="ww-page-intro">
     <div class="ww-wrap">
@@ -33,16 +37,41 @@ const volumes = getPublicVolumes();
   </section>
 
   {
-    volumes.map((vol) => {
+    volumes.map((vol, idx) => {
       const copy = vol.localized[locale];
       return (
         <section class="ww-section">
           <div class="ww-wrap ww-volume-grid">
             <div class="ww-volume-stage" data-reveal="scale" data-volume-slot="VOL-ART-01">
-              {vol.coverAsset ? (
-                <figure class="ww-volume-plate" style="padding: 0;">
-                  <img src={vol.coverAsset} alt={vol.coverAlt[locale]} />
-                </figure>
+              {vol.coverAsset && vol.coverThumbSrc && vol.coverSrcSet ? (
+                <>
+                  <button
+                    type="button"
+                    class="ww-volume-plate ww-volume-plate-cover"
+                    data-lightbox-open
+                    data-art-src={vol.coverAsset}
+                    data-art-alt={vol.coverAlt[locale]}
+                    data-art-caption={copy.title}
+                    data-art-width={String(vol.coverWidth)}
+                    data-art-height={String(vol.coverHeight)}
+                    aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
+                  >
+                    <img
+                      src={vol.coverThumbSrc}
+                      srcset={vol.coverSrcSet}
+                      sizes="(max-width: 800px) 290px, 360px"
+                      alt={vol.coverAlt[locale]}
+                      width={vol.coverWidth}
+                      height={vol.coverHeight}
+                      loading={idx === 0 ? undefined : 'lazy'}
+                      fetchpriority={idx === 0 ? 'high' : undefined}
+                      decoding="async"
+                    />
+                  </button>
+                  <span class="ww-volume-zoom-label" aria-hidden="true">
+                    {dict.galleryPage.enlargePrefix} ↗
+                  </span>
+                </>
               ) : (
                 <figure class="ww-volume-plate" aria-label={vol.coverAlt[locale]}>
                   <span class="ww-plate-brand">WHITEWAKE</span>
@@ -79,5 +108,55 @@ const volumes = getPublicVolumes();
         </section>
       );
     })
+  }
+
+  {
+    primaryVolume?.coverAsset && (
+      <dialog
+        id="art-dialog"
+        class="ww-lightbox"
+        aria-label={dict.galleryPage.dialogAriaLabel}
+      >
+        <div class="ww-lightbox-bar">
+          <span id="lightbox-counter" class="ww-meta-note">1 / 1</span>
+          <div class="ww-lightbox-controls">
+            <button
+              type="button"
+              id="lightbox-prev"
+              class="ww-lightbox-btn"
+              aria-label={dict.galleryPage.prevLabel}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              id="lightbox-next"
+              class="ww-lightbox-btn"
+              aria-label={dict.galleryPage.nextLabel}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+            <button
+              type="button"
+              id="lightbox-close"
+              class="ww-lightbox-btn"
+              aria-label={dict.galleryPage.closeLabel}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </div>
+        <img
+          id="lightbox-img"
+          class="ww-lightbox-img"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+          alt=""
+          width={primaryVolume.coverWidth}
+          height={primaryVolume.coverHeight}
+          decoding="async"
+        />
+        <p id="lightbox-caption" class="ww-lightbox-caption"></p>
+      </dialog>
+    )
   }
 </BaseLayout>
