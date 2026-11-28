@@ -1,4 +1,5 @@
 ---
+import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
 import {
   getCategoryLabel,
   getFeaturedReleaseForLocale,
@@ -106,7 +107,9 @@ const recentArticles = getPublishedReleases().slice(0, 3);
 
       <figure class="ww-asterra-frame">
         <img
-          src="/assets/images/img-13.webp"
+          src={getResponsiveThumbSrc('img-13', 960)}
+          srcset={getResponsiveImageSrcSet('img-13', 1600)}
+          sizes="(max-width: 800px) calc(100vw - 2rem), min(1240px, 92vw)"
           alt={dict.homeSections.asterra.imageAlt}
           width="1600"
           height="900"
@@ -238,7 +241,9 @@ const recentArticles = getPublishedReleases().slice(0, 3);
                 aria-label={art.caption}
               >
                 <img
-                  src={art.src}
+                  src={getResponsiveThumbSrc(art.id, 640)}
+                  srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                  sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px"
                   alt={art.alt}
                   width={art.width}
                   height={art.height}

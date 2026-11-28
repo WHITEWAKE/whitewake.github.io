@@ -15,6 +15,7 @@
 - **FASE 02 & FASE 02.1:** Construção do protótipo navegável Astro + TypeScript (`9` rotas) e homologação QA com Lighthouse + capturas visuais.
 - **FASE 02.2:** Engenharia corretiva e estabilização (`0 px` de overflow de `320 px` a `1920 px`, `LocaleBanner` fixo fora do fluxo, eliminação de `CLS` e gargalos pós-FCP, `7` miniaturas exclusivas em lançamentos, acessibilidade `100`).
 - **FASE 03:** Reconstrução completa das **27 páginas estáticas** localizadas (`pt-BR`, `en`, `ru`), galeria inicial de 13 ilustrações com lightbox `<dialog>`, `Narrative Archive` 2D semântico, páginas `asterra`, `sydney-smoke`, `volumes` e `404`, `sitemap.xml` com `24` URLs canônicas e `scripts/verify-sync-plan.mjs`.
+- **FASE 03.1:** Geração não destrutiva de `52` derivações WebP responsivas (`320 px`, `480 px`, `640 px`, `960 px` via Pillow `LANCZOS`), preservação SHA-256 integral dos `26` ativos originais, `srcset`/`sizes` em `GalleryPortal`, `HomePortal`, `SydneyProfilePortal` e `ReleaseCard`; `/galeria.html` Mobile elevado de `Performance 84 (LCP 4,4 s)` para **`Performance 97 (mediana), LCP 2,5 s, CLS 0, TBT 0 ms`** e Desktop **`100`**.
 
 ---
 
@@ -22,8 +23,8 @@
 
 | Etapa | Mensagem do Commit | SHA | Observações |
 | :--- | :--- | :--- | :--- |
-| Checkpoint F00–F03 + Licenças OFL-1.1 | `feat: complete WHITEWAKE V2.0 multilingual static portal` | *(a preencher após commit inicial)* | Código-fonte Astro, 27 rotas, i18n, licenças `OFL-1.1`, `verify-sync-plan.mjs` |
-| FASE 03.1 | `perf: optimize responsive official artwork gallery` | *(pendente)* | — |
+| Checkpoint F00–F03 + Licenças OFL-1.1 | `feat: complete WHITEWAKE V2.0 multilingual static portal` | `1f0a004` | Código-fonte Astro, 27 rotas, i18n, licenças `OFL-1.1`, `verify-sync-plan.mjs` |
+| FASE 03.1 | `perf: optimize responsive official artwork gallery` | *(em execução)* | `52` derivações WebP, `0` alterações nos originais, placeholder lightbox sem preload antecipado |
 | FASE 04 (Contratos 3D) | `feat: prepare narrative archive 3D asset integration contracts` | *(pendente)* | — |
 | FASE 04 (Guias) | `docs: add Blender integration and content publishing guides` | *(pendente)* | — |
 | FASE 05 (Homologação) | `test: complete multilingual portal pre-production validation` | *(pendente)* | — |

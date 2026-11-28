@@ -1,6 +1,6 @@
 ---
 import { getPublishedCharacters } from '../data/characters';
-import { getGalleryItems } from '../data/gallery';
+import { getGalleryItems, getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
 import { getPublishedReleases } from '../data/releases';
 import { getDictionary } from '../i18n';
 import {
@@ -148,7 +148,9 @@ const relatedReleases = getPublishedReleases()
                   aria-label={copy.title}
                 >
                   <img
-                    src={art.src}
+                    src={getResponsiveThumbSrc(art.id, 640)}
+                    srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                    sizes="(max-width: 800px) 46vw, 290px"
                     alt={copy.alt}
                     width={art.width}
                     height={art.height}

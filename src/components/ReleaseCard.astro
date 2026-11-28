@@ -1,4 +1,5 @@
 ---
+import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
 import { getCategoryLabel, type ReleaseItem } from '../data/releases';
 import { getDictionary } from '../i18n';
 import { LOCALE_META, type Locale } from '../lib/localization';
@@ -13,12 +14,21 @@ const dict = getDictionary(locale);
 const copy = item.localized[locale];
 const categoryLabel = getCategoryLabel(item.category, locale);
 const showOriginalRef = item.originalLocale !== locale;
+const imageIdMatch = item.featuredImage.match(/^\/assets\/images\/(img-\d{2})\.webp$/);
+const matchedImageId = imageIdMatch ? imageIdMatch[1] : null;
+const thumbSrc = matchedImageId ? getResponsiveThumbSrc(matchedImageId, 640) : item.featuredImage;
+const thumbSrcSet = matchedImageId ? getResponsiveImageSrcSet(matchedImageId, item.imageWidth) : undefined;
+const thumbSizes = matchedImageId
+  ? '(max-width: 800px) calc(100vw - 2rem), (max-width: 1024px) 46vw, 390px'
+  : undefined;
 ---
 
 <article class="ww-release-card" data-release-card data-release-cat={item.category}>
   <div class="ww-release-thumb">
     <img
-      src={item.featuredImage}
+      src={thumbSrc}
+      srcset={thumbSrcSet}
+      sizes={thumbSizes}
       alt={copy.imageAlt}
       width={item.imageWidth}
       height={item.imageHeight}

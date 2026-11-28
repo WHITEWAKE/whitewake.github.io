@@ -430,3 +430,24 @@ export function getGalleryCategoryLabel(categoryId: GalleryCategoryId, locale: L
   return match ? match.labels[locale] : categoryId;
 }
 
+export const GALLERY_DERIVATIVE_WIDTHS = [320, 480, 640, 960] as const;
+
+export function getResponsiveImageSrcSet(
+  imageId: string,
+  originalWidth: number,
+  widths: readonly number[] = GALLERY_DERIVATIVE_WIDTHS
+): string {
+  const candidates = widths
+    .filter((w) => w < originalWidth)
+    .map((w) => `/assets/images/responsive/${imageId}-${w}.webp ${w}w`);
+  candidates.push(`/assets/images/${imageId}.webp ${originalWidth}w`);
+  return candidates.join(', ');
+}
+
+export function getResponsiveThumbSrc(
+  imageId: string,
+  preferredWidth: 320 | 480 | 640 | 960 = 640
+): string {
+  return `/assets/images/responsive/${imageId}-${preferredWidth}.webp`;
+}
+

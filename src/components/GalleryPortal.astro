@@ -1,5 +1,10 @@
 ---
-import { GALLERY_CATEGORIES, getGalleryItems } from '../data/gallery';
+import {
+  GALLERY_CATEGORIES,
+  getGalleryItems,
+  getResponsiveImageSrcSet,
+  getResponsiveThumbSrc,
+} from '../data/gallery';
 import { getDictionary } from '../i18n';
 import { getLocalizedPath, type Locale } from '../lib/localization';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -76,20 +81,16 @@ const items = getGalleryItems();
                   aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
                 >
                   <img
-                    src={item.src}
+                    src={getResponsiveThumbSrc(item.id, 640)}
                     alt={copy.alt}
                     width={item.width}
                     height={item.height}
-                    srcset={
-                      item.id === 'img-02'
-                        ? '/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/img-02.webp 1087w'
-                        : undefined
-                    }
-                    sizes={item.id === 'img-02' ? '(max-width: 800px) 46vw, 380px' : undefined}
+                    srcset={getResponsiveImageSrcSet(item.id, item.width)}
+                    sizes="(max-width: 360px) calc(100vw - 1.5rem), (max-width: 800px) calc(50vw - 1.4rem), (max-width: 1024px) calc(50vw - 2rem), min(390px, 31vw)"
                     style={`object-position: ${item.objectPosition};`}
                     loading={idx < 2 ? undefined : 'lazy'}
-                    fetchpriority={idx === 0 ? 'high' : undefined}
-                    decoding={idx === 0 ? 'sync' : 'async'}
+                    fetchpriority={idx < 2 ? 'high' : undefined}
+                    decoding={idx < 2 ? 'sync' : 'async'}
                   />
                 </button>
                 <figcaption>
@@ -149,8 +150,8 @@ const items = getGalleryItems();
     <img
       id="lightbox-img"
       class="ww-lightbox-img"
-      src={items[0].src}
-      alt={items[0].localized[locale].alt}
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+      alt=""
       width={items[0].width}
       height={items[0].height}
       decoding="async"
