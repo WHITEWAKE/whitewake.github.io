@@ -18,6 +18,7 @@
 - **FASE 03.1:** Geração não destrutiva de `52` derivações WebP responsivas (`320 px`, `480 px`, `640 px`, `960 px` via Pillow `LANCZOS`), preservação SHA-256 integral dos `26` ativos originais, `srcset`/`sizes` em `GalleryPortal`, `HomePortal`, `SydneyProfilePortal` e `ReleaseCard`; `/galeria.html` Mobile elevado de `Performance 84 (LCP 4,4 s)` para **`Performance 97 (mediana), LCP 2,5 s, CLS 0, TBT 0 ms`** e Desktop **`100`**.
 
 - **FASE 04 (Contratos 3D):** Contratos modulares tipados (`src/lib/narrative-archive-3d/contracts.ts`, `stateMachine.ts`, `accessibility.ts`), registro sem caminhos GLB inexistentes (`availability: 'pending-author-asset'`, `modelPath: null`), sem instalação de `three`.
+- **FASE 04 (Documentação Técnica e Editorial):** Criados [`WHITEWAKE_BLENDER_WEB_INTEGRATION.md`](WHITEWAKE_BLENDER_WEB_INTEGRATION.md) e [`WHITEWAKE_CONTENT_PUBLISHING_GUIDE.md`](WHITEWAKE_CONTENT_PUBLISHING_GUIDE.md).
 
 ---
 
@@ -27,7 +28,8 @@
 | :--- | :--- | :--- | :--- |
 | Checkpoint F00–F03 + Licenças OFL-1.1 | `feat: complete WHITEWAKE V2.0 multilingual static portal` | `1f0a004` | Código-fonte Astro, 27 rotas, i18n, licenças `OFL-1.1`, `verify-sync-plan.mjs` |
 | FASE 03.1 | `perf: optimize responsive official artwork gallery` | `e439ca8` | `52` derivações WebP, `0` alterações nos originais, placeholder lightbox sem preload antecipado |
-| FASE 04 (Contratos 3D) | `feat: prepare narrative archive 3D asset integration contracts` | *(em execução)* | Máquina de estados 3D, contratos GLB opcionais, acessibilidade e fallback 2D integral |
+| FASE 04 (Contratos 3D) | `feat: prepare narrative archive 3D asset integration contracts` | `3d880bb` | Máquina de estados 3D, contratos GLB opcionais, acessibilidade e fallback 2D integral |
+| FASE 04 (Guias) | `docs: add Blender integration and content publishing guides` | *(em execução)* | Guias independentes de integração Blender/GLB e fluxo editorial |
 | FASE 04 (Contratos 3D) | `feat: prepare narrative archive 3D asset integration contracts` | *(pendente)* | — |
 | FASE 04 (Guias) | `docs: add Blender integration and content publishing guides` | *(pendente)* | — |
 | FASE 05 (Homologação) | `test: complete multilingual portal pre-production validation` | *(pendente)* | — |
