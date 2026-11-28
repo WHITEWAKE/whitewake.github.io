@@ -1099,7 +1099,7 @@ p {
 .ww-asterra-panorama {
   position: relative;
   overflow: clip;
-  min-block-size: clamp(380px, 52vw, 600px);
+  min-block-size: clamp(440px, 37vw, 660px);
   display: grid;
   align-items: end;
   border-bottom: 1px solid var(--ww-border-subtle);
@@ -1116,44 +1116,43 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 62% 24%;
 }
 
 .ww-asterra-panorama-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
+  background:
+    linear-gradient(
       to top,
-      rgba(8, 8, 9, 0.94) 0%,
-      rgba(8, 8, 9, 0.64) 38%,
-      rgba(8, 8, 9, 0.2) 78%,
-      rgba(8, 8, 9, 0.5) 100%
+      rgba(8, 8, 9, 0.92) 0%,
+      rgba(8, 8, 9, 0.56) 34%,
+      rgba(8, 8, 9, 0.12) 62%,
+      rgba(8, 8, 9, 0) 100%
     ),
-    linear-gradient(to right, rgba(8, 8, 9, 0.78) 0%, transparent 62%);
+    radial-gradient(
+      ellipse 70% 80% at 14% 88%,
+      rgba(8, 8, 9, 0.78) 0%,
+      rgba(8, 8, 9, 0.36) 48%,
+      transparent 76%
+    );
   pointer-events: none;
 }
 
 .ww-asterra-panorama-content {
   position: relative;
   z-index: 2;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(2.5rem, 5.5vw, 4.25rem);
 }
 
 .ww-asterra-hero {
   position: relative;
-  min-block-size: clamp(460px, 68svh, 740px);
+  min-block-size: clamp(480px, 42vw, 720px);
   display: grid;
   align-items: end;
   overflow: clip;
   border-bottom: 1px solid var(--ww-border-subtle);
-  background:
-    radial-gradient(circle at 76% 24%, rgba(245, 243, 239, 0.16) 0%, rgba(191, 160, 106, 0.09) 12%, transparent 32%),
-    radial-gradient(circle at 86% 18%, rgba(245, 243, 239, 0.1) 0%, transparent 18%),
-    var(--ww-bg-void);
-}
-
-.ww-asterra-hero .ww-asterra-panorama-media img {
-  opacity: 0.42;
+  background-color: var(--ww-bg-void);
 }
 
 .ww-asterra-hero h1 {
@@ -2291,6 +2290,44 @@ button.ww-gallery-card-media {
 
   .ww-archive-book-cover {
     max-inline-size: 210px;
+  }
+
+  .ww-asterra-panorama,
+  .ww-asterra-hero {
+    display: flex;
+    flex-direction: column;
+    min-block-size: auto;
+  }
+
+  .ww-asterra-panorama-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-block-size: 205px;
+    max-block-size: 290px;
+  }
+
+  .ww-asterra-panorama-media img {
+    object-position: 72% 24%;
+  }
+
+  .ww-asterra-panorama-scrim {
+    inset: 0 0 auto 0;
+    aspect-ratio: 16 / 9;
+    min-block-size: 205px;
+    max-block-size: 290px;
+    background: linear-gradient(
+      to top,
+      rgba(8, 8, 9, 0.96) 0%,
+      rgba(8, 8, 9, 0.32) 34%,
+      rgba(8, 8, 9, 0) 68%
+    );
+  }
+
+  .ww-asterra-panorama-content {
+    padding-block: 1.35rem 2.25rem;
+    background-color: var(--ww-bg-void);
   }
 
   .ww-facts-compact {

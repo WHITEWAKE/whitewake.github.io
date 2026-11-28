@@ -341,7 +341,8 @@ export const ptBR: SiteDictionary = {
       ],
       cta: 'Explorar Asterra',
       encyclopediaCta: 'Consultar enciclopédia',
-      imageAlt: 'Interior antigo e desgastado em Asterra com quadros emoldurados sob luz lateral',
+      imageAlt:
+        'Paisagem noturna panorâmica de Asterra sob duas luas, com montanhas, vale arborizado, cursos d’água e neblina',
     },
     volumeOne: {
       eyebrow: 'OBRA LITERÁRIA',
@@ -451,7 +452,8 @@ export const ptBR: SiteDictionary = {
     eyebrow: 'O MUNDO DE WHITEWAKE',
     heading: 'ASTERRA',
     lead: 'Um mundo sob duas luas.',
-    imageAlt: 'Interior em penumbra pertencente ao universo de Asterra',
+    imageAlt:
+      'Representação ambiental oficial de Asterra sob duas luas: vale extenso, montanhas, neblina atmosférica e cursos d’água',
     worldEyebrow: 'ATMOSFERA',
     worldHeading: 'Além do visível',
     worldLead:

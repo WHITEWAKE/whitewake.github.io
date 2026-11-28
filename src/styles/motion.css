@@ -147,6 +147,38 @@
       animation-range: 0px 900px;
       will-change: transform;
     }
+
+    .ww-asterra-panorama-media.ww-parallax-media > img {
+      animation: ww-asterra-parallax-shift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+
+    .ww-asterra-panorama-media.ww-parallax-hero > img {
+      animation: ww-asterra-hero-parallax linear both;
+      animation-timeline: scroll();
+      animation-range: 0px 760px;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes ww-asterra-parallax-shift {
+  from {
+    transform: translateY(-2.4%) scale(1.045);
+  }
+  to {
+    transform: translateY(2.4%) scale(1.045);
+  }
+}
+
+@keyframes ww-asterra-hero-parallax {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(5%) scale(1.03);
   }
 }
 

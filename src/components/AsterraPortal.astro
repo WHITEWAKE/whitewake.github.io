@@ -1,7 +1,5 @@
 ---
 import { getPublishedAsterraMaps } from '../data/asterraCartography';
-import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
-import { getPendingAsset } from '../data/pendingAssets';
 import { getDictionary } from '../i18n';
 import { OFFICIAL_URLS, getLocalizedPath, type Locale } from '../lib/localization';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -14,9 +12,6 @@ const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const asterraEssayUrl =
   'https://medium.com/@whitewakeofficial/asterra-um-mundo-sob-duas-luas-o-universo-de-whitewake-2d56cc61daef';
-const asterraSlot = getPendingAsset('AST-ART-01');
-const heroImageSrc = asterraSlot?.desktopAssetPath ?? getResponsiveThumbSrc('img-13', 960);
-const heroSrcSet = asterraSlot?.desktopAssetPath ? undefined : getResponsiveImageSrcSet('img-13', 1600);
 const maps = getPublishedAsterraMaps();
 
 const entryHrefMap = {
@@ -31,16 +26,17 @@ const entryHrefMap = {
   routeKey="asterra"
   title={dict.routeMeta.asterra.title}
   description={dict.routeMeta.asterra.description}
+  ogImage={`${OFFICIAL_URLS.site}/assets/images/asterra-panorama.png`}
 >
   <section class="ww-asterra-hero" data-asterra-slot="AST-ART-01">
     <div class="ww-asterra-panorama-media ww-parallax-hero">
       <img
-        src={heroImageSrc}
-        srcset={heroSrcSet}
+        src="/assets/images/responsive/asterra-panorama-1440.webp"
+        srcset="/assets/images/responsive/asterra-panorama-480.webp 480w, /assets/images/responsive/asterra-panorama-768.webp 768w, /assets/images/responsive/asterra-panorama-1024.webp 1024w, /assets/images/responsive/asterra-panorama-1440.webp 1440w, /assets/images/responsive/asterra-panorama-1920.webp 1920w, /assets/images/responsive/asterra-panorama-2048.webp 2048w"
         sizes="100vw"
         alt={dict.asterraPage.imageAlt}
-        width="1600"
-        height="900"
+        width="2048"
+        height="682"
         fetchpriority="high"
         decoding="async"
       />

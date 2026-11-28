@@ -87,7 +87,8 @@ export const en: SiteDictionary = {
       ],
       cta: 'Explore Asterra',
       encyclopediaCta: 'Open encyclopedia',
-      imageAlt: 'Weathered room in Asterra with framed landscapes lit from the side',
+      imageAlt:
+        'Panoramic nocturnal landscape of Asterra beneath two moons, with mountain ranges, misty valley, rivers, and wooded slopes',
     },
     volumeOne: {
       eyebrow: 'LITERARY WORK',
@@ -197,7 +198,8 @@ export const en: SiteDictionary = {
     eyebrow: 'THE WORLD OF WHITEWAKE',
     heading: 'ASTERRA',
     lead: 'A world beneath two moons.',
-    imageAlt: 'Shadowed interior chamber belonging to the world of Asterra',
+    imageAlt:
+      'Official nocturnal panorama of Asterra beneath two moons with forested ridges, atmospheric mist, and winding waterways',
     worldEyebrow: 'ATMOSPHERE',
     worldHeading: 'Beyond the visible',
     worldLead:

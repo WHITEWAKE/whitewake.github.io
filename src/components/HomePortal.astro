@@ -1,7 +1,6 @@
 ---
 import { getPublishedCharacters } from '../data/characters';
 import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
-import { getPendingAsset } from '../data/pendingAssets';
 import {
   getCategoryLabel,
   getFeaturedGroupedRelease,
@@ -34,8 +33,6 @@ const sydney = getPublishedCharacters().find((c) => c.id === 'sydney-smoke');
 const sydneyData = sydney?.locales[locale];
 const volumeOne = getPublicVolumes()[0];
 const volumeCopy = volumeOne?.localized[locale];
-const asterraAsset = getPendingAsset('AST-ART-01');
-const asterraImageSrc = asterraAsset?.desktopAssetPath ?? getResponsiveThumbSrc('img-13', 960);
 ---
 
 <BaseLayout locale={locale} routeKey="home">
@@ -167,12 +164,12 @@ const asterraImageSrc = asterraAsset?.desktopAssetPath ?? getResponsiveThumbSrc(
     <div class="ww-asterra-panorama" data-asterra-slot="AST-ART-01">
       <div class="ww-asterra-panorama-media ww-parallax-media">
         <img
-          src={asterraImageSrc}
-          srcset={asterraAsset?.desktopAssetPath ? undefined : getResponsiveImageSrcSet('img-13', 1600)}
+          src="/assets/images/responsive/asterra-panorama-1440.webp"
+          srcset="/assets/images/responsive/asterra-panorama-480.webp 480w, /assets/images/responsive/asterra-panorama-768.webp 768w, /assets/images/responsive/asterra-panorama-1024.webp 1024w, /assets/images/responsive/asterra-panorama-1440.webp 1440w, /assets/images/responsive/asterra-panorama-1920.webp 1920w, /assets/images/responsive/asterra-panorama-2048.webp 2048w"
           sizes="100vw"
           alt={dict.homeSections.asterra.imageAlt}
-          width="1600"
-          height="900"
+          width="2048"
+          height="682"
           loading="lazy"
           decoding="async"
         />

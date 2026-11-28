@@ -87,7 +87,8 @@ export const ru: SiteDictionary = {
       ],
       cta: 'Исследовать Астерру',
       encyclopediaCta: 'Открыть энциклопедию',
-      imageAlt: 'Старинная комната во вселенной Астерры с картинами в боковом свете',
+      imageAlt:
+        'Панорамный ночной пейзаж Asterra под двумя лунами с горными хребтами, долиной, реками и туманом',
     },
     volumeOne: {
       eyebrow: 'ЛИТЕРАТУРНОЕ ИЗДАНИЕ',
@@ -197,7 +198,8 @@ export const ru: SiteDictionary = {
     eyebrow: 'МИР WHITEWAKE',
     heading: 'ASTERRA',
     lead: 'Мир под двумя лунами.',
-    imageAlt: 'Затенённый интерьер во вселенной Астерры',
+    imageAlt:
+      'Официальная ночная панорама Asterra под двумя лунами с горами, лесистыми склонами, реками и атмосферной дымкой',
     worldEyebrow: 'АТМОСФЕРА',
     worldHeading: 'За гранью видимого',
     worldLead:
