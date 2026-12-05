@@ -13,11 +13,10 @@
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.5",
     "@fontsource/inter": "^5.2.5",
-    "astro": "^5.1.0"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "typescript": "^5.7.3"
   }
 }
-
