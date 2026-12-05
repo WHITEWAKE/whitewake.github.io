@@ -4,7 +4,7 @@
 - **Repositório oficial:** `https://github.com/WHITEWAKE/whitewake.github.io.git`
 - **Branch de desenvolvimento:** `redesign/v2.0`
 - **Commit de origem (`main` preservada):** `574ea7489ebe89c09e2a5ce33a488137e8801c78` (`574ea74 Fix mobile layout stability and CLS v1.2`)
-- **Trava de produção:** Branch `main` intacta; nenhum push, merge ou deploy executado.
+- **Trava de produção:** Branch `main` intacta em `574ea74`; branch de desenvolvimento `redesign/v2.0` e tags `whitewake-v2.0-rc01`, `whitewake-v2.0-rc02` e `whitewake-v2.0-rc03` sincronizadas no GitHub sem merge, push ou deploy em `main`/GitHub Pages.
 - **Stack verificado:** Node `v24.19.0` · npm `11.17.0` · Astro `5.18.2` · TypeScript `5.9.3` · `@astrojs/check 0.9.12` · `@fontsource/cormorant-garamond 5.3.0` (`OFL-1.1`) · `@fontsource/inter 5.3.0` (`OFL-1.1`)
 
 ---
@@ -29,6 +29,12 @@
   - Decisões editoriais aplicadas: `EDI-SYD-01` (`Altura: 1,59 m` / `Peso: 61 kg` em PT-BR, EN e RU), `EDI-RU-01` (preservação da grafia canônica original para `WHITEWAKE`, `Sydney Smoke`, `Asterra`, `Elyren`, `Wolfcut` e `Narrative Archive`), divulgação exclusiva do Volume I (`VOL-ART-02` mantido reservado) e inventário `src/data/pendingAssets.ts` atualizado (`integrated` / `reserved` / `pending`).
   - Homologação integral: `npm run check` (`0` erros em `65` arquivos), `npm run build` (`27` rotas em `4,69 s`), `verify-sync-plan.mjs` aprovado (`13` galeria + `3` PNGs RC03 + `65` WebPs), SHA-256 (`52/52` originais + `6/6` mestres RC03 sem divergências), Playwright (`243/243` viewports sem overflow, `0` erros console/rede, motion real e fallback No-JS validados), e Lighthouse RC03 (`100` Acessibilidade/Best Practices/SEO, `CLS 0`–`0.0062`, Performance `94–98` Mobile e `98–100` Desktop).
   - **Pendências remanescentes:** `ARC-3D-01` (`pending`, modelo GLB de Sydney Smoke futuro no Blender), `VOL-ART-02` (`reserved`, divulgação não autorizada) e avaliação visual final do autor para desbloqueio da FASE 06 (branch `main` preservada em `574ea74`).
+- **SINCRONIZAÇÃO REMOTA NO GITHUB (RC03 — Publicação da Branch de Desenvolvimento):**
+  - Branch `redesign/v2.0` publicada em `origin` (`https://github.com/WHITEWAKE/whitewake.github.io.git`) com tracking atualizado para `origin/redesign/v2.0`.
+  - Commit RC03 `0a5bbdf` (`0a5bbdf3e362f57dd9031f4e73499d90dde756f2`) congelado na tag `whitewake-v2.0-rc03`.
+  - Tags oficiais publicadas no remoto: `whitewake-v2.0-rc01` (`d100fea`), `whitewake-v2.0-rc02` (`6a2be49`), `whitewake-v2.0-rc03` (`0a5bbdf`).
+  - Auditoria prévia de segurança, conteúdo e workflows aprovada (ausência de credenciais, tokens privados, conteúdo narrativo reservado, spoilers, capa do Volume II, `node_modules/`, `dist/` e arquivos temporários).
+  - Branch `main` preservada intacta em `574ea7489ebe89c09e2a5ce33a488137e8801c78` (`574ea74`) e GitHub Pages mantido exclusivamente em `main`, sem disparo de deploy.
 
 ---
 
@@ -48,4 +54,5 @@
 | RC03 (Panorama AST-ART-01) | `feat: integrate official cinematic Asterra panorama` | `4eaf3a6` | Panorama oficial `asterra-panorama.png` + `6` WebPs (`480w–2048w`) em Home e Asterra + `ogImage` |
 | RC03 (Capa VOL-ART-01) | `feat: integrate authorized Volume I cover` | `cf777ee` | Capa oficial Volume I + `3` WebPs (`400w–960w`) em Home e Volumes com ampliação em `<dialog>` |
 | RC03 (Editorial & Termos RU) | `content: finalize Sydney Smoke physical profile and Russian terminology` | `d5b25ea` | Dados físicos `1,59 m` / `61 kg`, grafia canônica em russo e inventário `pendingAssets.ts` |
-| RC03 (Homologação Final) | `test: validate RC03 official asset integration` | *(HEAD deste commit)* | Polimento mobile/lightbox, `verify-sync-plan.mjs`, checkpoint, QA (`243` checks) e Lighthouse RC03 |
+| RC03 (Homologação Final) | `test: validate RC03 official asset integration` | `0a5bbdf` | Polimento mobile/lightbox, `verify-sync-plan.mjs`, checkpoint, QA (`243` checks) e Lighthouse RC03 |
+| RC03 (Sincronização Remota) | `docs: record RC03 remote synchronization in checkpoint` | *(HEAD deste commit)* | Publicação remota de `redesign/v2.0`, criação/envio de `whitewake-v2.0-rc03` (`0a5bbdf`) e registro de auditoria |
