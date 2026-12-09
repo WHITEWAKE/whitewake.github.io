@@ -134,6 +134,9 @@ export function auditPrivateContent({ repoRoot = REPO_ROOT, targetDir, skipSourc
   }
 
   if (fs.existsSync(resolvedTarget)) {
+    const isPublishTree =
+      resolvedTarget.endsWith('MAIN_PUBLISH_WORKTREE') ||
+      fs.existsSync(path.join(resolvedTarget, '.github', 'workflows', 'indexnow.yml'));
     const distFiles = walkFiles(resolvedTarget);
     for (const { rel, full } of distFiles) {
       const base = path.posix.basename(rel);
@@ -141,11 +144,10 @@ export function auditPrivateContent({ repoRoot = REPO_ROOT, targetDir, skipSourc
       if (FORBIDDEN_PATH_PATTERNS.some((re) => re.test(rel))) {
         errors.push(`[dist] Forbidden private/artifact file in output: ${rel}`);
       }
-      if (FORBIDDEN_DIST_FILENAMES.has(base) && !resolvedTarget.endsWith('MAIN_PUBLISH_WORKTREE')) {
-        // README.md is permitted at root of main branch, not in dist/
-        errors.push(`[dist] Forbidden non-public file leaked into build output: ${rel}`);
-      } else if (FORBIDDEN_DIST_FILENAMES.has(base) && base !== 'README.md') {
-        errors.push(`[dist] Forbidden non-public file leaked into publish tree: ${rel}`);
+      if (FORBIDDEN_DIST_FILENAMES.has(base)) {
+        if (!(isPublishTree && rel === 'README.md')) {
+          errors.push(`[dist] Forbidden non-public file leaked into build output: ${rel}`);
+        }
       }
       if (FORBIDDEN_DIST_ROOT_PREFIXES.some((prefix) => rel.startsWith(prefix))) {
         errors.push(`[dist] Forbidden source/internal directory leaked into output: ${rel}`);
