@@ -31,6 +31,12 @@ const FORBIDDEN_DIST_FILENAMES = new Set([
   'whitewake_v2_rc03_1_security_hardening.md',
   'whitewake_v2_gold_production_release.md',
   'whitewake_v2_1_1_technical_consolidation.md',
+  'whitewake_v2_1_2_official_media_update.md',
+  'AUTHOR_PENDING_DECISIONS.md',
+  'REFERENCES_RESEARCH.md',
+  'USAGE_GUIDELINES_PROPOSAL.md',
+  'WHITEWAKE_PRESS_MEDIA_KIT_PHASE01_REPORT.md',
+  'WHITEWAKE_PRESS_MEDIA_KIT_PHASE02_03_REPORT.md',
 ]);
 
 const FORBIDDEN_DIST_ROOT_PREFIXES = [
@@ -161,6 +167,9 @@ export function auditPrivateContent({ repoRoot = REPO_ROOT, targetDir, skipSourc
       const html = fs.readFileSync(full, 'utf8');
       if (/\/r\/[A-Za-z0-9_-]{22}/.test(html)) {
         errors.push(`[dist] Institutional page ${rel} references an opaque /r/ editorial route`);
+      }
+      if (/PROPOSTA SUJEITA|SUBJECT TO AUTHOR APPROVAL|CANDIDATO DE HOMOLOGA|INTERNAL HOMOLOGATION CANDIDATE/i.test(html)) {
+        errors.push(`[dist] Internal review notice leaked into public page ${rel}`);
       }
     }
     const sitemapPath = path.join(resolvedTarget, 'sitemap.xml');

@@ -37,6 +37,12 @@ const FORBIDDEN_DIST_ENTRIES = [
   'whitewake_v2_rc03_1_security_hardening.md',
   'whitewake_v2_gold_production_release.md',
   'whitewake_v2_1_1_technical_consolidation.md',
+  'whitewake_v2_1_2_official_media_update.md',
+  'AUTHOR_PENDING_DECISIONS.md',
+  'REFERENCES_RESEARCH.md',
+  'USAGE_GUIDELINES_PROPOSAL.md',
+  'WHITEWAKE_PRESS_MEDIA_KIT_PHASE01_REPORT.md',
+  'WHITEWAKE_PRESS_MEDIA_KIT_PHASE02_03_REPORT.md',
 ];
 
 const registry = getRegistrySnapshot();

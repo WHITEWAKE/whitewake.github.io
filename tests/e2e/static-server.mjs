@@ -21,6 +21,9 @@ const MIME = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.mp3': 'audio/mpeg',
+  '.pdf': 'application/pdf',
+  '.zip': 'application/zip',
+  '.md': 'text/markdown; charset=utf-8',
 };
 
 function resolveFile(urlPath) {
