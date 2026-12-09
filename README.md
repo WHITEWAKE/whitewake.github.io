@@ -1,25 +1,78 @@
 # WHITEWAKE — Official Website
 
-Site estático oficial de WHITEWAKE. Português e inglês, sem dependências externas ou etapas de compilação.
+Portal institucional oficial de **WHITEWAKE** (`https://whitewake.github.io/`), desenvolvido em **Astro (`7.4.14`) + TypeScript** com geração estática (SSG) e suporte integral a três idiomas: **Português (Brasil)**, **Inglês** e **Russo**.
 
-## Publicação
+## Arquitetura Atual
 
-Este projeto foi preparado para `https://whitewake.github.io/`. Envie o conteúdo da pasta diretamente à raiz da branch `main` do repositório `WHITEWAKE/whitewake.github.io`, incluindo `.nojekyll` e as pastas `assets` e `en`. Não envie a pasta externa como um subdiretório. GitHub Pages: Deploy from a branch → main → / (root).
+- **Stack:** Astro `7.4.14` (SSG), TypeScript (`astro/tsconfigs/strict`), Vite `cssMinify: false` (preservação do parallax nativo `animation-timeline: scroll()`), fontes auto-hospedadas (`Cormorant Garamond` e `Inter`, licença SIL OFL-1.1).
+- **Idiomas:** `pt-BR` (`/`), `en` (`/en/`), `ru` (`/ru/`), com `24` URLs canônicas indexáveis, `3` páginas `404` localizadas (`noindex, follow`) e `sitemap.xml` gerado deterministicamente com reciprocidade `hreflang` e `x-default`.
+- **Estrutura de Código-Fonte (`source/v2.1.1`):**
+  - `src/pages/` — entrypoints estáticos localizados (`pt-BR`, `en`, `ru`).
+  - `src/components/` — componentes modulares (`HomePortal`, `AsterraPortal`, `CharacterShowcase`, `CharacterProfilePortal`, `VolumesPortal`, `ReleasesPortal`, `GalleryPortal`, `ArchivePortal`).
+  - `src/data/` — fontes tipadas (`characters.ts`, `volumes.ts`, `gallery.ts`, `releases.ts`, `narrativeArchive.ts`, `asterraCartography.ts`).
+  - `src/lib/` — contratos reutilizáveis (`contracts/character.ts`, `design-system/tokens.ts`, `archive/storage.ts`, `narrative-archive-3d/`, `localization/`, `seo/`, `site/`).
+  - `src/scripts/` — módulos cliente (`core/`, `experience/`, `features/`) com carregamento específico por rota.
+  - `src/styles/` — folhas modulares (`tokens.css`, `base.css`, `typography.css`, `layout.css`, `components.css`, `navigation.css`, `sections/`, `experience/`, `motion.css`, `fonts.css`).
+  - `public/` — ativos estáticos oficiais (capa oficial do Volume I, panorama de Asterra, wordmark oficial, 13 ilustrações da galeria + derivações WebP responsivas, fontes, verificações SEO e `sitemap.xml`).
+  - `config/` — metadados de plataforma (`platform.json`), registro centralizado de rotas (`routes.json`) e baseline independente de URLs públicas (`public-url-baseline.json`).
+  - `scripts/` — automação de sitemap, validação de build, auditoria de conteúdo privado, recuperação cross-machine e release guard.
+  - `tests/` — suíte versionada (`unit/`, `integration/`, `e2e/`, `fixtures/`).
+  - `docs/architecture/` — documentação arquitetural e contratos de expansão.
 
-Para testar localmente, na pasta que contém `index.html`, execute `python -m http.server 8000` e acesse `http://localhost:8000/`. Os caminhos absolutos exigem um servidor HTTP na raiz; abrir por duplo clique não reproduz o site.
+## Instalação e Desenvolvimento Local
 
-## Conteúdo
+Requisitos: **Node.js >= 22** (homologado em Node `v24.19.0`) e **npm**.
 
-- `index.html`, `asterra.html`, `sydney-smoke.html`, `volumes.html`, `galeria.html`: páginas em português.
-- `en/`: versões em inglês.
-- `404.html`: página de erro.
-- `assets/`: CSS, JavaScript e imagens oficiais otimizadas para a web.
-- `sitemap.xml`, `robots.txt`: rastreamento e descoberta.
+```powershell
+npm ci
+npm run dev
+```
 
-O Volume I está em desenvolvimento. O elemento visual na seção Volumes é uma representação tipográfica, não uma capa oficial. A enciclopédia permanece no Notion. Nenhum código de rastreamento, formulário externo ou conteúdo editorial privado foi incluído.
+## Compilação, Testes e Verificação
 
-## Search Console
+```powershell
+# Verificação de tipos (Astro + TypeScript)
+npm run check
 
-Após o deploy, adicione `https://whitewake.github.io/` como propriedade de Prefixo do URL. Baixe o arquivo HTML de verificação fornecido pelo Google e envie-o, sem renomear, à raiz da branch `main`. Depois de publicado, verifique a propriedade e envie `sitemap.xml` na área de Sitemaps. O token é exclusivo da conta e não está incluído no pacote. A indexação não é garantida pelo sitemap.
+# Testes unitários e de integração (sem dependência de ativos musicais privados)
+npm run test
 
-© 2026 WHITEWAKE. Todos os direitos reservados. Os materiais literários e visuais originais não são disponibilizados sob licença aberta.
+# Build estático institucional (27 rotas HTML)
+npm run build
+
+# Validação completa de rotas, ativos, sitemap determinístico e conteúdo privado
+npm run verify
+
+# Testes funcionais e responsivos (Playwright)
+npm run test:e2e
+```
+
+## Estratégia de Branches e Publicação (Opção A)
+
+- **Branch de código-fonte oficial:** `source/v2.1.1` (sucessora de `source/v2.1`).
+- **Branch de produção (GitHub Pages):** `main` (`Deploy from a branch → main → /`).
+- Os comandos de compilação (`npm run build`) **nunca** realizam `push` automático.
+- A preparação de release utiliza `scripts/prepare-release.mjs` (`--dry-run` por padrão) e exige o **Release Guard** (`scripts/release-guard.mjs`) antes de qualquer atualização em `main`.
+
+## Preservação de URLs Editoriais e Recuperação em Outro Computador
+
+O portal possui uma experiência musical editorial publicada cuja URL permanente é referenciada em QR Codes impressos.
+
+- **Regra absoluta:** Nenhuma publicação em produção pode remover, renomear ou invalidar rotas editoriais já publicadas, nem remover seus recursos dependentes (HTML, manifesto, áudio, capa, CSS, JS e fontes).
+- Em um novo computador sem acesso ao workspace privado original:
+  1. Clonar `https://github.com/WHITEWAKE/whitewake.github.io.git` na branch de código-fonte oficial e buscar `origin/main` e as tags (`git fetch origin --tags`).
+  2. Recuperar o bundle autorizado diretamente da árvore pública publicada em `origin/main` para diretório local ignorado pelo Git (`.local/recovered-music-bundle`):
+     ```powershell
+     node scripts/recover-music-bundle.mjs
+     ```
+  3. Compilar definindo `WHITEWAKE_MUSIC_BUNDLE_DIR=.local/recovered-music-bundle` (ou executar `npm run release:prepare -- --dry-run`), validando com `npm run verify:release`.
+
+Para detalhes operacionais, consulte [WHITEWAKE_CONTENT_PUBLISHING_GUIDE.md](WHITEWAKE_CONTENT_PUBLISHING_GUIDE.md), [docs/architecture/RELEASE_PROCESS.md](docs/architecture/RELEASE_PROCESS.md) e [docs/architecture/EDITORIAL_URL_PRESERVATION.md](docs/architecture/EDITORIAL_URL_PRESERVATION.md).
+
+## Rollback Seguro
+
+O histórico e as tags anotadas (`whitewake-v2.0`, `whitewake-v2.1`, `whitewake-v2.1.1`) permitem reversão integral **sem `git push --force`**: em um clone ou worktree isolada de `main`, restaure a árvore da tag anterior via novo commit de reversão preservando `.github/workflows/` e `README.md` e realize push normal.
+
+---
+
+© 2026 WHITEWAKE. Todos os direitos reservados. Os materiais literários, musicais e visuais originais não são disponibilizados sob licença aberta.

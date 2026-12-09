@@ -108,3 +108,18 @@
   1. Em clone isolado da branch `main`, restaurar o conteúdo estático do commit `bef79d27cb6b2d2e95b10abbbb24c1200222e8f1` (`whitewake-v2.0`) via `git checkout whitewake-v2.0 -- .` preservando `.github/workflows/indexnow.yml` e `README.md`.
   2. Executar `git commit -m "revert: restore WHITEWAKE V2.0 baseline"` e `git push origin main`.
   3. Validar conclusão dos workflows `pages build and deployment` e restauração das `27` páginas em `https://whitewake.github.io/`.
+
+---
+
+## FASE 08 — Consolidação Técnica e Arquitetura Modular (`WHITEWAKE V2.1.1`)
+
+- **Versão do pacote e plataforma:** `2.1.1` sincronizada em [`package.json`](package.json), [`package-lock.json`](package-lock.json) e [`config/platform.json`](config/platform.json).
+- **Diretriz visual:** Congelamento estético integral em relação à V2.1 (sem redesign, sem novas telas, sem novos personagens ou volumes).
+- **Preservação de URLs Editoriais (`AUD-01`):** Implementados [`scripts/lib/editorial-preservation.mjs`](scripts/lib/editorial-preservation.mjs), [`scripts/recover-music-bundle.mjs`](scripts/recover-music-bundle.mjs) (recuperação cross-machine a partir de `origin/main` preservando bytes exatos de áudio, capa e manifesto JSON) e [`scripts/release-guard.mjs`](scripts/release-guard.mjs) (bloqueio automatizado de deploys destrutivos).
+- **Proteção e Limpeza (`AUD-03` & `AUD-05`):** `.gitignore` fortalecido, [`scripts/check-private-content.mjs`](scripts/check-private-content.mjs) adicionado e `47` arquivos legados v1.x redundantes removidos da branch de código-fonte com equivalência estática validada.
+- **Contratos Genéricos & Multi-Livro (`AUD-06`, `AUD-07`, `AUD-12`):** Contrato [`CharacterEntry`](src/lib/contracts/character.ts) com `CharacterFactId` semântico, componente [`CharacterProfilePortal.astro`](src/components/CharacterProfilePortal.astro), dados estruturados generalizados em [`src/lib/seo/structuredData.ts`](src/lib/seo/structuredData.ts) e suporte multi-livro com migração não destrutiva `v1 -> v2` em [`src/lib/archive/storage.ts`](src/lib/archive/storage.ts).
+- **Validação Dinâmica e Sitemap (`AUD-08`):** Registro centralizado em [`config/routes.json`](config/routes.json), baseline independente [`config/public-url-baseline.json`](config/public-url-baseline.json), gerador determinístico [`scripts/generate-sitemap.mjs`](scripts/generate-sitemap.mjs) e [`scripts/verify-sync-plan.mjs`](scripts/verify-sync-plan.mjs) sem contagens fixas.
+- **Dimensões e Modularização (`AUD-09` & `AUD-10`):** Sincronização integral de `src`/`srcset`/`sizes`/`alt`/`width`/`height`/`aspectVariant` em `applyArtworkSource`, divisão dos scripts em `src/scripts/{core,experience,features}/` com carregamento específico por rota, divisão dos estilos em parciais semânticas preservando cascata e `animation-timeline: scroll()`, e catálogo de tokens em [`src/lib/design-system/tokens.ts`](src/lib/design-system/tokens.ts).
+- **QA Automatizado e CI (`AUD-04`):** Suíte versionada em `tests/{unit,integration,e2e,fixtures}/` com Node test runner e Playwright, workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) e automação de release [`scripts/prepare-release.mjs`](scripts/prepare-release.mjs).
+- **Documentação Arquitetural e Future Development Lab:** Consolidados `README.md`, `WHITEWAKE_CONTENT_PUBLISHING_GUIDE.md` e os seis documentos em [`docs/architecture/`](docs/architecture/).
+
