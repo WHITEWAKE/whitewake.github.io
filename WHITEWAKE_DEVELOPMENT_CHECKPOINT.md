@@ -123,3 +123,12 @@
 - **QA Automatizado e CI (`AUD-04`):** Suíte versionada em `tests/{unit,integration,e2e,fixtures}/` com Node test runner e Playwright, workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) e automação de release [`scripts/prepare-release.mjs`](scripts/prepare-release.mjs).
 - **Documentação Arquitetural e Future Development Lab:** Consolidados `README.md`, `WHITEWAKE_CONTENT_PUBLISHING_GUIDE.md` e os seis documentos em [`docs/architecture/`](docs/architecture/).
 
+---
+
+## FASE 09 — Integração Oficial do Press & Media Center (`WHITEWAKE V2.1.2`)
+
+- **Versão do pacote e plataforma:** `2.1.2` (`source/v2.1.2`, Media Kit `v1.0`).
+- **Classificação Editorial & Sincronização:** Apenas artefatos `PUBLIC_DISTRIBUTION` (`documents/`, `logos/`, `social/`, `qr/`, `packages/`, `PUBLIC_MANIFEST.json`, `SHA256SUMS.txt`) foram copiados para `public/media/` via [`scripts/sync-media-kit-public.mjs`](scripts/sync-media-kit-public.mjs). Ilustrações oficiais permanecem em `PUBLIC_VIEW_ONLY` via miniaturas responsivas existentes e `INTERNAL_REVIEW` / `WITHHELD` permanecem excluídos.
+- **Rotas & Arquitetura Modular:** Registrada a chave `media-center` (`/imprensa.html`, `/en/media-center.html`, `/ru/media-center.html`, sitemap com `27` URLs canônicas, acesso discreto via rodapé), carregando [`src/styles/features/media-center.css`](src/styles/features/media-center.css) e [`src/scripts/features/media-center.ts`](src/scripts/features/media-center.ts) estritamente nessas rotas.
+- **Preservação Musical & Segurança:** CI ampliado com `npm audit`, auditores estendidos contra vazamentos internos e proteção permanente via `release-guard.mjs`. Consulte [`docs/architecture/MEDIA_CENTER_INTEGRATION.md`](docs/architecture/MEDIA_CENTER_INTEGRATION.md).
+

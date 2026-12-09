@@ -1,6 +1,6 @@
-# WHITEWAKE V2.1.1 — Guia de Publicação Editorial e Evolução do Portal
+# WHITEWAKE V2.1.2 — Guia de Publicação Editorial e Evolução do Portal
 
-Este guia documenta o fluxo estruturado **data-driven** do portal WHITEWAKE (consolidado na versão `2.1.1`). Os conteúdos públicos residem em fontes TypeScript centralizadas em [`src/data/`](src/data/), [`src/i18n/`](src/i18n/) e [`config/`](config/), alimentando automaticamente rotas localizadas, componentes, metadados SEO (`canonical`, `hreflang`, JSON-LD) e `sitemap.xml` determinístico.
+Este guia documenta o fluxo estruturado **data-driven** do portal WHITEWAKE (consolidado na versão `2.1.1` e expandido com o **Official Press & Media Center v1.0** na `2.1.2`). Os conteúdos públicos residem em fontes TypeScript centralizadas em [`src/data/`](src/data/), [`src/i18n/`](src/i18n/) e [`config/`](config/), alimentando automaticamente rotas localizadas, componentes, metadados SEO (`canonical`, `hreflang`, JSON-LD) e `sitemap.xml` determinístico.
 
 ---
 
@@ -55,6 +55,14 @@ Atualizar [`src/data/volumes.ts`](src/data/volumes.ts) e [`VolumesPortal.astro`]
 2. Criar o dicionário tipado em `src/i18n/<locale>.ts`, registrar em `src/i18n/index.ts` e adicionar as traduções nos arquivos de `src/data/`.
 3. Criar os entrypoints em `src/pages/<locale>/` e rodar `npm run sitemap:generate`.
 
+### 2.7 Atualização do Press & Media Center (`v1.0` em `/media/`)
+1. Editar conteúdos e regenerar artefatos `PUBLIC_DISTRIBUTION` no workspace independente `PRESS_MEDIA_KIT` (`generate-public-press-documents.mjs`, `generate-v1-public-pdfs.mjs`, `build-v1-public-distribution.mjs`).
+2. Sincronizar exclusivamente arquivos elegíveis para o portal e validar build:
+   ```powershell
+   node scripts/sync-media-kit-public.mjs
+   ```
+3. Materiais `INTERNAL_REVIEW` (propostas de uso e rascunhos) ou `WITHHELD` permanecem bloqueados por `sync-media-kit-public.mjs` e `check-private-content.mjs`. Consulte [docs/architecture/MEDIA_CENTER_INTEGRATION.md](docs/architecture/MEDIA_CENTER_INTEGRATION.md).
+
 ---
 
 ## 3. Verificação Obrigatória e Preparação de Release
@@ -79,8 +87,8 @@ node scripts/prepare-release.mjs --dry-run
 
 ## 4. Branches, Versionamento e Rollback
 
-- **Código-fonte:** `source/v2.1.1` (desenvolvimento em `development/v2.1.1`; linha anterior preservada em `source/v2.1`).
+- **Código-fonte:** `source/v2.1.2` (desenvolvimento em `development/v2.1.2`; linhas anteriores preservadas em `source/v2.1.1` e `source/v2.1`).
 - **Produção (GitHub Pages):** `main` (`Deploy from a branch → main → /`).
 - **Metadados de versão:** [`config/platform.json`](config/platform.json), [`package.json`](package.json) e [`package-lock.json`](package-lock.json) devem permanecer sincronizados e refletidos nas tags `whitewake-v<versão>-gold` (código-fonte) e `whitewake-v<versão>` (produção).
-- **Rollback sem `--force`:** restaurar o commit/tag anterior íntegro em worktree isolada de `main` por meio de um novo commit de reversão preservando `.github/workflows/indexnow.yml` e `README.md`.
+- **Rollback sem `--force`:** restaurar o commit/tag anterior íntegro (`whitewake-v2.1.1`) em worktree isolada de `main` por meio de um novo commit de reversão preservando `.github/workflows/indexnow.yml` e `README.md`.
 - Consulte [docs/architecture/RELEASE_PROCESS.md](docs/architecture/RELEASE_PROCESS.md) para o fluxo completo.
