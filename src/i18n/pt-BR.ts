@@ -251,6 +251,54 @@ export interface SiteDictionary {
     contact: string;
     copyright: string;
   };
+  experience: {
+    boot: {
+      ariaLabel: string;
+      skipLabel: string;
+    };
+    modes: {
+      groupLabel: string;
+      cinematic: string;
+      balanced: string;
+      reduced: string;
+      soundEnable: string;
+      soundDisable: string;
+      scrollCue: string;
+    };
+    navExtras: {
+      backToTop: string;
+    };
+    characterVisuals: {
+      collectionEyebrow: string;
+      collectionHeading: string;
+      collectionLead: string;
+      prevArt: string;
+      nextArt: string;
+      fullscreenArt: string;
+      keyVisualTabsLabel: string;
+    };
+    galleryModes: {
+      viewLabel: string;
+      gridView: string;
+      exhibitionView: string;
+      exhibitionLabel: string;
+    };
+    archiveTools: {
+      immersiveEnter: string;
+      immersiveExit: string;
+      fontLabel: string;
+      fontSmall: string;
+      fontMedium: string;
+      fontLarge: string;
+      bookmarkAdd: string;
+      bookmarkRemove: string;
+      bookmarkedBadge: string;
+      resumeCta: string;
+    };
+    releasesExtras: {
+      showingLabel: string;
+    };
+  };
   routeMeta: Record<RouteKey, { title: string; description: string }>;
 }
 
@@ -614,6 +662,54 @@ export const ptBR: SiteDictionary = {
     contact: 'Contato institucional',
     copyright:
       '© 2026 WHITEWAKE. Todos os direitos reservados. Os materiais literários e visuais originais são protegidos por direitos autorais.',
+  },
+  experience: {
+    boot: {
+      ariaLabel: 'Introdução cinematográfica de WHITEWAKE',
+      skipLabel: 'Pular introdução',
+    },
+    modes: {
+      groupLabel: 'Intensidade visual',
+      cinematic: 'CINEMATIC',
+      balanced: 'BALANCED',
+      reduced: 'REDUCED',
+      soundEnable: 'Ativar som sutil de interface',
+      soundDisable: 'Silenciar som de interface',
+      scrollCue: 'Descer para explorar',
+    },
+    navExtras: {
+      backToTop: 'Voltar ao topo',
+    },
+    characterVisuals: {
+      collectionEyebrow: 'COLEÇÃO VISUAL OFICIAL',
+      collectionHeading: 'Ilustrações e estudos autorizados',
+      collectionLead: 'Explore em detalhe cada retrato e composição preservando proporções e atmosfera originais.',
+      prevArt: 'Ilustração anterior',
+      nextArt: 'Próxima ilustração',
+      fullscreenArt: 'Abrir em tela cheia',
+      keyVisualTabsLabel: 'Seleção visual de personagem',
+    },
+    galleryModes: {
+      viewLabel: 'Modo de exibição',
+      gridView: 'Grade editorial',
+      exhibitionView: 'Exposição',
+      exhibitionLabel: 'Sala de exposição visual',
+    },
+    archiveTools: {
+      immersiveEnter: 'Leitura imersiva',
+      immersiveExit: 'Sair do modo imersivo',
+      fontLabel: 'Tamanho da leitura',
+      fontSmall: 'P',
+      fontMedium: 'M',
+      fontLarge: 'G',
+      bookmarkAdd: 'Marcar capítulo',
+      bookmarkRemove: 'Capítulo marcado',
+      bookmarkedBadge: 'Marcado',
+      resumeCta: 'Retomar última leitura',
+    },
+    releasesExtras: {
+      showingLabel: 'publicações exibidas',
+    },
   },
   routeMeta: {
     home: {

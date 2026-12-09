@@ -57,6 +57,50 @@ const navItems: Array<{ key: RouteKey; label: string }> = [
     </nav>
 
     <div class="ww-header-end">
+      <div class="ww-exp-controls">
+        <div class="ww-mode-group" role="group" aria-label={dict.experience.modes.groupLabel}>
+          <button
+            type="button"
+            class="ww-mode-btn"
+            data-exp-mode="cinematic"
+            aria-pressed="true"
+          >
+            {dict.experience.modes.cinematic}
+          </button>
+          <button
+            type="button"
+            class="ww-mode-btn"
+            data-exp-mode="balanced"
+            aria-pressed="false"
+          >
+            {dict.experience.modes.balanced}
+          </button>
+          <button
+            type="button"
+            class="ww-mode-btn"
+            data-exp-mode="reduced"
+            aria-pressed="false"
+          >
+            {dict.experience.modes.reduced}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="ww-sound-btn"
+          data-sound-toggle
+          data-label-on={dict.experience.modes.soundEnable}
+          data-label-off={dict.experience.modes.soundDisable}
+          aria-pressed="false"
+          aria-label={dict.experience.modes.soundEnable}
+          title={dict.experience.modes.soundEnable}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12" />
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label={dict.languageSelectorLabel}>
         {
           LOCALES.map((loc) => (
@@ -128,6 +172,34 @@ const navItems: Array<{ key: RouteKey; label: string }> = [
     </nav>
 
     <div class="ww-drawer-footer">
+      <div class="ww-drawer-controls">
+        <div class="ww-mode-group" role="group" aria-label={dict.experience.modes.groupLabel}>
+          <button type="button" class="ww-mode-btn" data-exp-mode="cinematic" aria-pressed="true">
+            {dict.experience.modes.cinematic}
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="balanced" aria-pressed="false">
+            {dict.experience.modes.balanced}
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="reduced" aria-pressed="false">
+            {dict.experience.modes.reduced}
+          </button>
+        </div>
+        <button
+          type="button"
+          class="ww-sound-btn"
+          data-sound-toggle
+          data-label-on={dict.experience.modes.soundEnable}
+          data-label-off={dict.experience.modes.soundDisable}
+          aria-pressed="false"
+          aria-label={dict.experience.modes.soundEnable}
+          title={dict.experience.modes.soundEnable}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12" />
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label={dict.languageSelectorLabel}>
         {
           LOCALES.map((loc) => (

@@ -362,6 +362,54 @@ export const ru: SiteDictionary = {
     copyright:
       '© 2026 WHITEWAKE. Все права защищены. Оригинальные литературные и визуальные материалы охраняются авторским правом.',
   },
+  experience: {
+    boot: {
+      ariaLabel: 'Кинематографическое вступление WHITEWAKE',
+      skipLabel: 'Пропустить',
+    },
+    modes: {
+      groupLabel: 'Визуальная интенсивность',
+      cinematic: 'CINEMATIC',
+      balanced: 'BALANCED',
+      reduced: 'REDUCED',
+      soundEnable: 'Включить деликатный звук интерфейса',
+      soundDisable: 'Выключить звук интерфейса',
+      scrollCue: 'Прокрутите вниз',
+    },
+    navExtras: {
+      backToTop: 'Наверх',
+    },
+    characterVisuals: {
+      collectionEyebrow: 'ОФИЦИАЛЬНАЯ КОЛЛЕКЦИЯ',
+      collectionHeading: 'Официальные иллюстрации и этюды',
+      collectionLead: 'Изучайте каждый портрет и композицию в оригинальных пропорциях с адаптивной атмосферой.',
+      prevArt: 'Предыдущая иллюстрация',
+      nextArt: 'Следующая иллюстрация',
+      fullscreenArt: 'На весь экран',
+      keyVisualTabsLabel: 'Выбор иллюстрации персонажа',
+    },
+    galleryModes: {
+      viewLabel: 'Режим просмотра',
+      gridView: 'Сетка',
+      exhibitionView: 'Выставка',
+      exhibitionLabel: 'Зал визуальной выставки',
+    },
+    archiveTools: {
+      immersiveEnter: 'Режим погружения',
+      immersiveExit: 'Выйти из режима погружения',
+      fontLabel: 'Размер текста',
+      fontSmall: 'S',
+      fontMedium: 'M',
+      fontLarge: 'L',
+      bookmarkAdd: 'Добавить закладку',
+      bookmarkRemove: 'В закладках',
+      bookmarkedBadge: 'Закладка',
+      resumeCta: 'Продолжить чтение',
+    },
+    releasesExtras: {
+      showingLabel: 'публикаций показано',
+    },
+  },
   routeMeta: {
     home: {
       title: 'WHITEWAKE — Официальная литературная вселенная',

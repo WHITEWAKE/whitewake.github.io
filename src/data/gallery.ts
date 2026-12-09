@@ -46,6 +46,7 @@ export interface GalleryItem {
   aspectVariant: GalleryAspectVariant;
   category: GalleryCategoryId;
   characterTag: string;
+  moodColor: string;
   localized: Record<
     Locale,
     {
@@ -69,6 +70,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'wide',
     category: 'key-art',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(64, 46, 86, 0.58)',
     localized: {
       'pt-BR': {
         tag: '01 / ARTE PRINCIPAL',
@@ -101,6 +103,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'portrait',
     category: 'character-studies',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(84, 70, 54, 0.54)',
     localized: {
       'pt-BR': {
         tag: '02 / RETRATO',
@@ -133,6 +136,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'sheet',
     category: 'character-studies',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(46, 48, 64, 0.52)',
     localized: {
       'pt-BR': {
         tag: '03 / ANATOMIA',
@@ -165,6 +169,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'sheet',
     category: 'character-studies',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(72, 64, 52, 0.5)',
     localized: {
       'pt-BR': {
         tag: '04 / REFERÊNCIA',
@@ -197,6 +202,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'landscape',
     category: 'atmosphere-interiors',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(48, 38, 56, 0.58)',
     localized: {
       'pt-BR': {
         tag: '05 / CENA NARRATIVA',
@@ -229,6 +235,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'portrait',
     category: 'key-art',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(56, 54, 74, 0.58)',
     localized: {
       'pt-BR': {
         tag: '06 / MANIFESTAÇÃO',
@@ -261,6 +268,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'portrait',
     category: 'character-studies',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(82, 62, 38, 0.54)',
     localized: {
       'pt-BR': {
         tag: '07 / FIGURINO URBANO',
@@ -293,6 +301,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'portrait',
     category: 'character-studies',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(92, 78, 54, 0.52)',
     localized: {
       'pt-BR': {
         tag: '08 / FIGURINO',
@@ -325,6 +334,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'wide',
     category: 'atmosphere-interiors',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(78, 68, 48, 0.52)',
     localized: {
       'pt-BR': {
         tag: '09 / ATMOSFERA',
@@ -357,6 +367,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'portrait',
     category: 'character-studies',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(38, 64, 72, 0.56)',
     localized: {
       'pt-BR': {
         tag: '10 / FIGURINO',
@@ -389,6 +400,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'portrait',
     category: 'character-studies',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(76, 62, 48, 0.54)',
     localized: {
       'pt-BR': {
         tag: '11 / RETRATO',
@@ -421,6 +433,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'portrait',
     category: 'key-art',
     characterTag: 'Sydney Smoke',
+    moodColor: 'rgba(58, 42, 82, 0.6)',
     localized: {
       'pt-BR': {
         tag: '12 / NOTURNO',
@@ -453,6 +466,7 @@ export const GALLERY_ITEMS: readonly GalleryItem[] = [
     aspectVariant: 'landscape',
     category: 'atmosphere-interiors',
     characterTag: 'Asterra',
+    moodColor: 'rgba(64, 54, 42, 0.55)',
     localized: {
       'pt-BR': {
         tag: '13 / CENÁRIO',

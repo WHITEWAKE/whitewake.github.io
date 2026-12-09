@@ -1,4 +1,64 @@
+import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, passthroughImageService } from 'astro/config';
+
+const bundleDirEnv = process.env.WHITEWAKE_MUSIC_BUNDLE_DIR?.trim();
+
+function validateMediaName(value) {
+  if (
+    typeof value !== 'string' ||
+    !/^(?!(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\.)(?!.*\.\.)[a-z0-9][a-z0-9._-]{0,127}\.(?:wav|mp3|mpeg|m4a|aac|ogg|opus|flac|webm|png|jpe?g|webp|avif|gif)$/i.test(
+      value
+    )
+  ) {
+    throw new Error('Invalid media filename in music bundle manifest.');
+  }
+  return value;
+}
+
+async function buildExclusiveMusicIntegration(bundleDir) {
+  const resolvedDir = path.resolve(bundleDir);
+  const settingsRaw = await readFile(path.join(resolvedDir, 'settings.json'), 'utf8');
+  const settings = JSON.parse(settingsRaw);
+
+  if (!settings || typeof settings.routeId !== 'string' || !/^[A-Za-z0-9_-]{22}$/.test(settings.routeId)) {
+    throw new Error('Invalid opaque routeId in music bundle settings.json.');
+  }
+
+  const routePattern = `/r/${settings.routeId}`;
+  const entrypoint = fileURLToPath(new URL('./src/music/MusicExperience.astro', import.meta.url));
+
+  return {
+    name: 'whitewake-exclusive-music-route',
+    hooks: {
+      'astro:config:setup': ({ injectRoute }) => {
+        injectRoute({
+          pattern: routePattern,
+          entrypoint,
+          prerender: true,
+        });
+      },
+      'astro:build:done': async ({ dir }) => {
+        const manifestRaw = await readFile(path.join(resolvedDir, 'track.json'), 'utf8');
+        const manifest = JSON.parse(manifestRaw);
+        const audioName = validateMediaName(manifest.audio || 'track.mp3');
+        const coverName = manifest.cover ? validateMediaName(manifest.cover) : undefined;
+
+        const targetDir = new URL(routePattern.slice(1) + '/', dir);
+        await mkdir(targetDir, { recursive: true });
+        await rename(new URL(routePattern.slice(1) + '.html', dir), new URL('index.html', targetDir));
+        await writeFile(new URL('track.json', targetDir), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+        await copyFile(path.join(resolvedDir, audioName), new URL(audioName, targetDir));
+        if (coverName) {
+          await copyFile(path.join(resolvedDir, coverName), new URL(coverName, targetDir));
+        }
+      },
+    },
+  };
+}
+
+const integrations = bundleDirEnv ? [await buildExclusiveMusicIntegration(bundleDirEnv)] : [];
 
 export default defineConfig({
   site: 'https://whitewake.github.io',
@@ -17,5 +77,5 @@ export default defineConfig({
     },
   },
   compressHTML: false,
+  integrations,
 });
-

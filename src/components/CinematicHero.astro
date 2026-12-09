@@ -25,6 +25,8 @@ const dict = getDictionary(locale);
   </div>
 
   <div class="ww-hero-scrim" aria-hidden="true"></div>
+  <div class="ww-hero-veil" aria-hidden="true"></div>
+  <div class="ww-hero-orbits" aria-hidden="true"></div>
 
   <div class="ww-wrap ww-hero-content">
     <p class="ww-eyebrow" data-hero-seq="1">{dict.hero.eyebrow}</p>
@@ -41,5 +43,9 @@ const dict = getDictionary(locale);
         <span aria-hidden="true">→</span>
       </a>
     </div>
+    <p class="ww-hero-scroll-cue" data-hero-seq="5" aria-hidden="true">
+      <span class="ww-hero-scroll-line"></span>
+      <span>{dict.experience.modes.scrollCue}</span>
+    </p>
   </div>
 </section>

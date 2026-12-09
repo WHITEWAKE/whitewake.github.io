@@ -1,5 +1,6 @@
 ---
 import { getPublishedCharacters } from '../data/characters';
+import { getGalleryItems, getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
 import { getDictionary } from '../i18n';
 import { getLocalizedPath, type Locale } from '../lib/localization';
 
@@ -11,9 +12,12 @@ export interface Props {
 const { locale, isPageHero = true } = Astro.props;
 const dict = getDictionary(locale);
 const characters = getPublishedCharacters();
+const sydneyVisuals = getGalleryItems().filter((item) =>
+  ['img-02', 'img-06', 'img-12', 'img-08'].includes(item.id)
+);
 ---
 
-<div class="ww-character-showcase" data-character-roster>
+<div class="ww-character-showcase ww-char-stage-wrap" data-character-roster>
   {
     characters.length > 1 && (
       <div class="ww-roster-bar" role="group" aria-label={dict.charactersPage.selectorLabel}>
@@ -35,27 +39,66 @@ const characters = getPublishedCharacters();
     characters.map((char, idx) => {
       const data = char.locales[locale];
       const profileHref = char.profileRoutes[locale];
+      const compactFacts = data.facts.filter((_, fIdx) => [2, 3, 4, 9].includes(fIdx));
 
       return (
         <article
           id={char.id}
           class="ww-character-cinema"
           data-char-panel={char.id}
+          data-char-visual-stage
           hidden={idx !== 0}
         >
-          <figure class="ww-character-cinema-art ww-parallax-media">
-            <img
-              src={char.portraitSrc}
-              alt={data.portraitAlt}
-              width={char.portraitWidth}
-              height={char.portraitHeight}
-              srcset={char.portraitSrcSet}
-              sizes="(max-width: 800px) calc(100vw - 2rem), 500px"
-              loading={isPageHero && idx === 0 ? undefined : 'lazy'}
-              fetchpriority={isPageHero && idx === 0 ? 'high' : undefined}
-              decoding="async"
-            />
-          </figure>
+          <div class="ww-char-art-frame">
+            <figure class="ww-character-cinema-art ww-char-halo ww-parallax-media">
+              <img
+                data-char-main-img
+                src={char.portraitSrc}
+                alt={data.portraitAlt}
+                width={char.portraitWidth}
+                height={char.portraitHeight}
+                srcset={char.portraitSrcSet}
+                sizes="(max-width: 800px) calc(100vw - 2rem), 500px"
+                loading={isPageHero && idx === 0 ? undefined : 'lazy'}
+                fetchpriority={isPageHero && idx === 0 ? 'high' : undefined}
+                decoding="async"
+              />
+            </figure>
+
+            {char.id === 'sydney-smoke' && sydneyVisuals.length > 0 && (
+              <div
+                class="ww-char-kv-tabs"
+                role="group"
+                aria-label={dict.experience.characterVisuals.keyVisualTabsLabel}
+              >
+                <button
+                  type="button"
+                  class="ww-char-kv-btn"
+                  data-char-kv
+                  data-kv-src={char.portraitSrc}
+                  data-kv-srcset={char.portraitSrcSet}
+                  data-kv-alt={data.portraitAlt}
+                  aria-pressed="true"
+                >
+                  <span>01</span>
+                </button>
+                {sydneyVisuals.map((art, aIdx) => (
+                  <button
+                    type="button"
+                    class="ww-char-kv-btn"
+                    data-char-kv
+                    data-kv-src={getResponsiveThumbSrc(art.id, 640)}
+                    data-kv-srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                    data-kv-alt={art.localized[locale].alt}
+                    aria-pressed="false"
+                    title={art.localized[locale].title}
+                  >
+                    <span>0{aIdx + 2}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           <div class="ww-character-cinema-copy">
             <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
@@ -70,6 +113,15 @@ const characters = getPublishedCharacters();
               {data.speciesLabel} / {data.universeLabel} · {data.roleTitle}
             </p>
             <p class="ww-lead" data-hero-seq="4">{data.summary}</p>
+
+            <dl class="ww-char-facts-mini" data-hero-seq="4">
+              {compactFacts.map((f) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
 
             <div
               class="ww-actions"

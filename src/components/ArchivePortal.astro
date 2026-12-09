@@ -73,6 +73,15 @@ const bookCopy = book.localized[locale];
                 <span>{dict.archivePage.enterReaderCta}</span>
                 <span aria-hidden="true">→</span>
               </a>
+              <button
+                type="button"
+                class="ww-btn ww-btn-secondary"
+                data-archive-resume
+                hidden
+              >
+                <span>{dict.experience.archiveTools.resumeCta}</span>
+                <span aria-hidden="true">→</span>
+              </button>
               <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('sydney-smoke', locale)}>
                 <span>{dict.archivePage.viewProfileCta}</span>
                 <span aria-hidden="true">→</span>
@@ -120,6 +129,48 @@ const bookCopy = book.localized[locale];
           <div id="archive-progress-fill" class="ww-archive-progress-fill"></div>
         </div>
 
+        <div class="ww-archive-tools">
+          <div class="ww-archive-tool-group">
+            <button
+              type="button"
+              id="archive-immersive-btn"
+              class="ww-archive-tool-btn"
+              aria-pressed="false"
+              data-label-enter={dict.experience.archiveTools.immersiveEnter}
+              data-label-exit={dict.experience.archiveTools.immersiveExit}
+            >
+              {dict.experience.archiveTools.immersiveEnter}
+            </button>
+            <button
+              type="button"
+              id="archive-bookmark-btn"
+              class="ww-archive-tool-btn"
+              aria-pressed="false"
+              data-label-add={dict.experience.archiveTools.bookmarkAdd}
+              data-label-remove={dict.experience.archiveTools.bookmarkRemove}
+              data-badge-text={dict.experience.archiveTools.bookmarkedBadge}
+            >
+              {dict.experience.archiveTools.bookmarkAdd}
+            </button>
+          </div>
+
+          <div
+            class="ww-archive-tool-group"
+            role="group"
+            aria-label={dict.experience.archiveTools.fontLabel}
+          >
+            <button type="button" class="ww-archive-tool-btn" data-archive-font="sm" aria-pressed="false">
+              {dict.experience.archiveTools.fontSmall}
+            </button>
+            <button type="button" class="ww-archive-tool-btn" data-archive-font="md" aria-pressed="true">
+              {dict.experience.archiveTools.fontMedium}
+            </button>
+            <button type="button" class="ww-archive-tool-btn" data-archive-font="lg" aria-pressed="false">
+              {dict.experience.archiveTools.fontLarge}
+            </button>
+          </div>
+        </div>
+
         <div class="ww-archive-reader" aria-label={dict.archivePage.chaptersHeading}>
           <nav class="ww-archive-toc" aria-label={dict.archivePage.selectChapterLabel}>
             {
@@ -134,13 +185,16 @@ const bookCopy = book.localized[locale];
                   >
                     <span class="ww-archive-chapter-code">{chapter.code}</span>
                     <span>{chCopy.title}</span>
+                    <span class="ww-archive-bookmark-tag" data-bookmark-mark={chapter.id} hidden>
+                      ★ {dict.experience.archiveTools.bookmarkedBadge}
+                    </span>
                   </button>
                 );
               })
             }
           </nav>
 
-          <div class="ww-archive-reading-canvas">
+          <div class="ww-archive-reading-canvas" data-font-scale="md">
             {
               book.chapters.map((chapter, idx) => {
                 const chCopy = chapter.localized[locale];

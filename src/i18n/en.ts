@@ -360,6 +360,54 @@ export const en: SiteDictionary = {
     copyright:
       '© 2026 WHITEWAKE. All rights reserved. Original literary and visual materials are protected by copyright.',
   },
+  experience: {
+    boot: {
+      ariaLabel: 'WHITEWAKE cinematic introduction',
+      skipLabel: 'Skip intro',
+    },
+    modes: {
+      groupLabel: 'Visual intensity',
+      cinematic: 'CINEMATIC',
+      balanced: 'BALANCED',
+      reduced: 'REDUCED',
+      soundEnable: 'Enable subtle interface audio',
+      soundDisable: 'Mute interface audio',
+      scrollCue: 'Scroll to explore',
+    },
+    navExtras: {
+      backToTop: 'Back to top',
+    },
+    characterVisuals: {
+      collectionEyebrow: 'OFFICIAL VISUAL COLLECTION',
+      collectionHeading: 'Authorized artworks and studies',
+      collectionLead: 'Inspect every portrait and study in full proportion with adaptive ambient staging.',
+      prevArt: 'Previous artwork',
+      nextArt: 'Next artwork',
+      fullscreenArt: 'Open fullscreen',
+      keyVisualTabsLabel: 'Character visual preview',
+    },
+    galleryModes: {
+      viewLabel: 'Display mode',
+      gridView: 'Editorial grid',
+      exhibitionView: 'Exhibition',
+      exhibitionLabel: 'Visual exhibition stage',
+    },
+    archiveTools: {
+      immersiveEnter: 'Immersive reading',
+      immersiveExit: 'Exit immersive mode',
+      fontLabel: 'Reading size',
+      fontSmall: 'S',
+      fontMedium: 'M',
+      fontLarge: 'L',
+      bookmarkAdd: 'Bookmark chapter',
+      bookmarkRemove: 'Bookmarked',
+      bookmarkedBadge: 'Saved',
+      resumeCta: 'Resume last position',
+    },
+    releasesExtras: {
+      showingLabel: 'entries shown',
+    },
+  },
   routeMeta: {
     home: {
       title: 'WHITEWAKE — Official Literary Universe',

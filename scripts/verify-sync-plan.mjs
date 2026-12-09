@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(REPO_ROOT, 'dist');
+const MUSIC_BUNDLE_DIR = process.env.WHITEWAKE_MUSIC_BUNDLE_DIR?.trim();
 
 const EXPECTED_HTML_ROUTES = [
   'index.html',
@@ -59,9 +60,13 @@ const FORBIDDEN_DIST_ENTRIES = [
   'src',
   'scripts',
   '.astro',
+  '.local',
+  '.worktrees',
   'WHITEWAKE_DEVELOPMENT_CHECKPOINT.md',
   'WHITEWAKE_BLENDER_WEB_INTEGRATION.md',
   'WHITEWAKE_CONTENT_PUBLISHING_GUIDE.md',
+  'whitewake_v2_rc03_1_security_hardening.md',
+  'whitewake_v2_gold_production_release.md',
 ];
 
 const errors = [];
@@ -117,7 +122,7 @@ const RC03_DERIVATIVES = [
 
 for (const rel of [...RC03_OFFICIAL_MASTERS, ...RC03_DERIVATIVES]) {
   if (!fs.existsSync(path.join(DIST_DIR, rel))) {
-    errors.push(`Missing RC03 official asset in dist/: ${rel}`);
+    errors.push(`Missing official asset in dist/: ${rel}`);
   }
 }
 
@@ -141,12 +146,50 @@ if (fs.existsSync(sitemapPath)) {
   if (sitemapLocCount !== 24) {
     errors.push(`Expected 24 <loc> entries in dist/sitemap.xml, found ${sitemapLocCount}`);
   }
-  if (xml.includes('404.html')) {
-    errors.push('dist/sitemap.xml must not index 404.html pages');
+  if (xml.includes('404.html') || xml.includes('/r/')) {
+    errors.push('dist/sitemap.xml must not index 404.html or /r/ routes');
   }
 }
 
-// Read-only comparison against legacy `main` tree to detect obsolete files to retire on future sync
+let musicRouteVerified = false;
+if (MUSIC_BUNDLE_DIR) {
+  const resolved = path.resolve(MUSIC_BUNDLE_DIR);
+  const settings = JSON.parse(fs.readFileSync(path.join(resolved, 'settings.json'), 'utf8'));
+  const routeId = settings.routeId;
+  const routeDir = path.join(DIST_DIR, 'r', routeId);
+  for (const fname of ['index.html', 'track.json', 'track.mp3', 'cover.webp']) {
+    if (!fs.existsSync(path.join(routeDir, fname))) {
+      errors.push(`Missing music route artifact in dist/r/[routeId]/${fname}`);
+    }
+  }
+  if (fs.existsSync(path.join(routeDir, 'track.review.json'))) {
+    errors.push('Private track.review.json must not exist in dist/r/[routeId]/');
+  }
+  const musicHtmlPath = path.join(routeDir, 'index.html');
+  if (fs.existsSync(musicHtmlPath)) {
+    const html = fs.readFileSync(musicHtmlPath, 'utf8');
+    if (!html.includes('noindex,nofollow,noarchive,nosnippet,noimageindex')) {
+      errors.push('Music route missing strict noindex/nofollow/noarchive/nosnippet/noimageindex meta');
+    }
+    if (!html.includes('name="referrer" content="no-referrer"')) {
+      errors.push('Music route missing strict no-referrer meta');
+    }
+  }
+  if (fs.existsSync(sitemapPath) && fs.readFileSync(sitemapPath, 'utf8').includes(routeId)) {
+    errors.push('Opaque music routeId leaked into sitemap.xml');
+  }
+  for (const rel of EXPECTED_HTML_ROUTES) {
+    const content = fs.readFileSync(path.join(DIST_DIR, rel), 'utf8');
+    if (content.includes(routeId) || content.includes('track.mp3') || content.includes('/r/')) {
+      errors.push(`Institutional page ${rel} leaked music route reference`);
+    }
+  }
+  musicRouteVerified = true;
+} else if (fs.existsSync(path.join(DIST_DIR, 'r'))) {
+  errors.push('Standard build without WHITEWAKE_MUSIC_BUNDLE_DIR must not output dist/r/');
+}
+
+// Read-only comparison against `main` tree
 let legacyMainFiles = [];
 let obsoleteOnMain = [];
 let newInDist = [];
@@ -190,12 +233,13 @@ if (errors.length > 0) {
 
 console.log('[VERIFY-SYNC-PLAN PASS — Option A Read-Only Audit]');
 console.log(` - Compiled HTML routes verified: ${EXPECTED_HTML_ROUTES.length}/27`);
+console.log(` - Exclusive music route included: ${musicRouteVerified ? 'YES (1 non-indexable route)' : 'NO (standard 27-page build)'}`);
 console.log(` - Preserved verification/SEO files: ${EXPECTED_PRESERVED_ROOT_FILES.length}/7`);
 console.log(` - Font SIL OFL-1.1 license notices: ${EXPECTED_FONT_LICENSES.length}/2`);
 console.log(' - Official artwork masters + derivatives: 13 gallery + 3 RC03 PNG masters + 65 responsive WebP');
-console.log(` - IndexNow workflow preserved: YES (.github/workflows/indexnow.yml)`);
+console.log(' - IndexNow workflow preserved: YES (.github/workflows/indexnow.yml)');
 console.log(` - Canonical sitemap URLs: ${sitemapLocCount}/24`);
 console.log(' - Forbidden source/doc/cache entries in dist/: 0');
-console.log(` - Legacy main files audited: ${legacyMainFiles.length}`);
-console.log(` - Obsolete main files to retire on future sync (${obsoleteOnMain.length}): ${obsoleteOnMain.join(', ') || 'none'}`);
-console.log(` - New static files added by V2.0 build: ${newInDist.length}`);
+console.log(` - Previous main files audited: ${legacyMainFiles.length}`);
+console.log(` - Obsolete main files to retire on sync (${obsoleteOnMain.length}): ${obsoleteOnMain.join(', ') || 'none'}`);
+console.log(` - New static files in build: ${newInDist.length}`);

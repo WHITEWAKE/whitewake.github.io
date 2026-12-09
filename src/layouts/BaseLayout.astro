@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/design-system.css';
 import '../styles/motion.css';
+import '../styles/experience.css';
 import { getDictionary } from '../i18n';
 import {
   LOCALE_META,
@@ -13,6 +14,7 @@ import {
   type RouteKey,
 } from '../lib/localization';
 import { buildStructuredDataJson } from '../lib/seo/structuredData';
+import BootSequence from '../components/BootSequence.astro';
 import LocaleBanner from '../components/LocaleBanner.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -79,8 +81,24 @@ const preloadFonts =
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline>
-      document.documentElement.classList.add('js');
+    <script is:inline define:vars={{ isHome: routeKey === 'home' }}>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var mode = null;
+        try {
+          mode = window.localStorage.getItem('ww_experience_mode');
+        } catch (e) {}
+        if (mode !== 'cinematic' && mode !== 'balanced' && mode !== 'reduced') {
+          mode = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'cinematic';
+        }
+        root.dataset.wwMode = mode;
+        var seen = false;
+        try {
+          seen = Boolean(window.sessionStorage.getItem('ww_boot_seen'));
+        } catch (e) {}
+        root.dataset.wwBoot = isHome && !seen && mode !== 'reduced' ? 'active' : 'off';
+      })();
     </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
@@ -123,7 +141,10 @@ const preloadFonts =
 
     <script type="application/ld+json" set:html={structuredData} />
   </head>
-  <body>
+  <body data-page-theme={routeKey}>
+    <div id="ww-scroll-progress" class="ww-scroll-progress" aria-hidden="true"></div>
+    <canvas id="ww-ambient-canvas" class="ww-ambient-canvas" aria-hidden="true"></canvas>
+    {routeKey === 'home' && <BootSequence locale={locale} />}
     <a class="ww-skip" href="#main">{dict.skipToContent}</a>
     <div
       data-scroll-sentinel
@@ -139,6 +160,15 @@ const preloadFonts =
     </main>
 
     <SiteFooter locale={locale} />
+    <button
+      id="ww-back-top"
+      class="ww-back-top"
+      type="button"
+      aria-label={dict.experience.navExtras.backToTop}
+      title={dict.experience.navExtras.backToTop}
+    >
+      <span aria-hidden="true">↑</span>
+    </button>
     <LocaleBanner locale={locale} routeKey={routeKey} />
     <script src="../scripts/portal.ts"></script>
   </body>

@@ -92,22 +92,31 @@ const matchedImg = featuredItem.featuredImage.match(/^\/assets\/images\/(img-\d{
         </div>
       </article>
 
-      <div class="ww-filter-bar" role="group" aria-label={dict.releasesPage.filterLabel}>
-        <button type="button" class="ww-filter-btn" data-filter-cat="all" aria-pressed="true">
-          {dict.releasesPage.filterAll}
-        </button>
-        {
-          activeCategories.map((category) => (
-            <button
-              type="button"
-              class="ww-filter-btn"
-              data-filter-cat={category.id}
-              aria-pressed="false"
-            >
-              {category.labels[locale]}
-            </button>
-          ))
-        }
+      <div class="ww-releases-toolbar">
+        <div class="ww-filter-bar" role="group" aria-label={dict.releasesPage.filterLabel}>
+          <button type="button" class="ww-filter-btn" data-filter-cat="all" aria-pressed="true">
+            {dict.releasesPage.filterAll}
+          </button>
+          {
+            activeCategories.map((category) => (
+              <button
+                type="button"
+                class="ww-filter-btn"
+                data-filter-cat={category.id}
+                aria-pressed="false"
+              >
+                {category.labels[locale]}
+              </button>
+            ))
+          }
+        </div>
+        <span
+          class="ww-meta-note"
+          data-release-count
+          data-suffix={dict.experience.releasesExtras.showingLabel}
+        >
+          {groups.length} {dict.experience.releasesExtras.showingLabel}
+        </span>
       </div>
 
       <h2 class="ww-visually-hidden">{dict.releasesPage.listHeading}</h2>

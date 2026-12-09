@@ -18,9 +18,16 @@ const sydneyLocaleData = sydney?.locales[locale];
 const sheetItems = getGalleryItems().filter((item) => ['img-03', 'img-04'].includes(item.id));
 const smokeArtwork = getGalleryItems().find((item) => item.id === 'img-06');
 const galleryStudies = getGalleryItems().filter((item) =>
-  ['img-02', 'img-08', 'img-11', 'img-12'].includes(item.id)
+  ['img-02', 'img-08', 'img-11', 'img-12', 'img-07', 'img-10'].includes(item.id)
 );
+const collectionItems = [
+  ...galleryStudies,
+  ...(smokeArtwork ? [smokeArtwork] : []),
+  ...sheetItems,
+];
 const allLightboxItems = [...sheetItems, ...(smokeArtwork ? [smokeArtwork] : []), ...galleryStudies];
+const firstCollection = collectionItems[0];
+const firstCollectionCopy = firstCollection.localized[locale];
 const relatedGroups = getGroupedReleases(locale)
   .filter((g) => g.relatedCharacters.includes('sydney-smoke'))
   .slice(0, 3);
@@ -139,6 +146,7 @@ const relatedGroups = getGroupedReleases(locale)
                   data-art-caption={`${copy.title} — ${copy.caption}`}
                   data-art-width={String(sheet.width)}
                   data-art-height={String(sheet.height)}
+                  data-art-mood={sheet.moodColor}
                   aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
                 >
                   <img
@@ -199,15 +207,122 @@ const relatedGroups = getGroupedReleases(locale)
     <div class="ww-wrap">
       <div class="ww-section-head" data-reveal="up">
         <div>
-          <p class="ww-eyebrow">{dict.sydneyPage.visualEyebrow}</p>
-          <h2 id="sydney-visual-heading">{dict.sydneyPage.visualHeading}</h2>
+          <p class="ww-eyebrow">{dict.experience.characterVisuals.collectionEyebrow}</p>
+          <h2 id="sydney-visual-heading">{dict.experience.characterVisuals.collectionHeading}</h2>
+          <p style="margin-top: 0.6rem; margin-bottom: 0;">
+            {dict.experience.characterVisuals.collectionLead}
+          </p>
         </div>
         <a class="ww-text-link" href={getLocalizedPath('gallery', locale)}>
           {dict.sydneyPage.galleryCta} →
         </a>
       </div>
 
-      <div class="ww-gallery-preview-grid">
+      {/* EXP-05: Interactive Character Visual Collection Stage */}
+      <div
+        class="ww-collection-stage"
+        data-collection-stage
+        data-reveal="up"
+        style={`--ww-stage-mood: ${firstCollection.moodColor};`}
+      >
+        <div class="ww-collection-viewport" data-collection-viewport>
+          <button
+            type="button"
+            class="ww-collection-main-btn"
+            data-collection-fullscreen
+            data-lightbox-open
+            data-art-src={firstCollection.src}
+            data-art-alt={firstCollectionCopy.alt}
+            data-art-caption={`${firstCollectionCopy.title} — ${firstCollectionCopy.caption}`}
+            data-art-width={String(firstCollection.width)}
+            data-art-height={String(firstCollection.height)}
+            data-art-mood={firstCollection.moodColor}
+            aria-label={`${dict.experience.characterVisuals.fullscreenArt}: ${firstCollectionCopy.title}`}
+          >
+            <img
+              data-collection-img
+              src={getResponsiveThumbSrc(firstCollection.id, 960)}
+              srcset={getResponsiveImageSrcSet(firstCollection.id, firstCollection.width)}
+              sizes="(max-width: 800px) 92vw, 720px"
+              alt={firstCollectionCopy.alt}
+              width={firstCollection.width}
+              height={firstCollection.height}
+              decoding="async"
+            />
+          </button>
+        </div>
+
+        <div class="ww-collection-bar">
+          <div class="ww-collection-caption-wrap">
+            <span class="ww-gallery-code" data-collection-tag>{firstCollectionCopy.tag}</span>
+            <h3 data-collection-title>{firstCollectionCopy.title}</h3>
+            <p class="ww-meta-note" style="margin: 0;" data-collection-caption>
+              {firstCollectionCopy.caption}
+            </p>
+          </div>
+
+          <div class="ww-collection-controls">
+            <span class="ww-meta-note" data-collection-counter>
+              1 / {collectionItems.length}
+            </span>
+            <button
+              type="button"
+              class="ww-lightbox-btn"
+              data-collection-prev
+              aria-label={dict.experience.characterVisuals.prevArt}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              class="ww-lightbox-btn"
+              data-collection-next
+              aria-label={dict.experience.characterVisuals.nextArt}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ww-collection-strip" role="group" aria-label={dict.sydneyPage.visualHeading}>
+          {
+            collectionItems.map((art, idx) => {
+              const copy = art.localized[locale];
+              return (
+                <button
+                  type="button"
+                  class="ww-collection-thumb"
+                  data-collection-thumb={String(idx)}
+                  data-item-src={getResponsiveThumbSrc(art.id, 960)}
+                  data-item-srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                  data-item-full={art.src}
+                  data-item-width={String(art.width)}
+                  data-item-height={String(art.height)}
+                  data-item-tag={copy.tag}
+                  data-item-title={copy.title}
+                  data-item-caption={copy.caption}
+                  data-item-alt={copy.alt}
+                  data-item-mood={art.moodColor}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  aria-label={copy.title}
+                >
+                  <img
+                    src={getResponsiveThumbSrc(art.id, 320)}
+                    alt=""
+                    width={art.width}
+                    height={art.height}
+                    style={`object-position: ${art.objectPosition};`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <div class="ww-gallery-preview-grid" style="margin-top: 2rem;">
         {
           galleryStudies.map((art, idx) => {
             const copy = art.localized[locale];
@@ -215,7 +330,7 @@ const relatedGroups = getGroupedReleases(locale)
               <figure
                 class="ww-gallery-preview-item"
                 data-reveal="up"
-                style={`--stagger: ${idx};`}
+                style={`--stagger: ${idx % 4};`}
               >
                 <button
                   type="button"
@@ -226,6 +341,7 @@ const relatedGroups = getGroupedReleases(locale)
                   data-art-caption={`${copy.title} — ${copy.caption}`}
                   data-art-width={String(art.width)}
                   data-art-height={String(art.height)}
+                  data-art-mood={art.moodColor}
                   aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
                 >
                   <img

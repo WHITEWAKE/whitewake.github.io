@@ -1,0 +1,225 @@
+---
+import './experience.css';
+
+const icons = {
+  play: 'M9 5l12 7-12 7V5z',
+  pause: 'M9 5v14M16 5v14',
+  restart: 'M5 4v16M19 5l-11 7 11 7V5z',
+  back: 'M3 11a9 9 0 1 1 2 7M3 5v6h6',
+  forward: 'M21 11a9 9 0 1 0-2 7m2-13v6h-6',
+  volume: 'M11 5 6 9H3v6h3l5 4V5zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12',
+  mute: 'M11 5 6 9H3v6h3l5 4V5zm5 4 6 6m0-6-6 6',
+  repeat: 'M19 2l3 4-3 4m3-4H7a4 4 0 0 0-4 4m2 12-3-4 3-4m-3 4h15a4 4 0 0 0 4-4',
+  full: 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',
+  shrink: 'M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5',
+  motion: 'M2 12h4l3-7 4 14 3-7h6',
+  down: 'm6 9 6 6 6-6',
+  retry: 'M20 11a8 8 0 1 0-2 6m2-12v6h-6',
+};
+const transport = [
+  { id: 'restart', label: 'Reiniciar faixa', icon: 'restart' },
+  { id: 'back', label: 'Voltar 10 segundos', icon: 'back', digits: '10' },
+  { id: 'play', label: 'Reproduzir', icon: 'play' },
+  { id: 'forward', label: 'Avançar 10 segundos', icon: 'forward', digits: '10' },
+  { id: 'repeat', label: 'Repetir faixa', icon: 'repeat', toggle: true },
+] as const;
+const modes = [
+  { id: 'now', title: 'Tocando' },
+  { id: 'lyrics', title: 'Letras' },
+  { id: 'immersive', title: 'Imersivo' },
+] as const;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>WHITEWAKE · Sala de escuta</title>
+  </head>
+  <body class="listening-body">
+    <main
+      id="music-experience"
+      class="experience"
+      data-mode="now"
+      data-motion="off"
+      data-playing="false"
+    >
+      <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        {
+          Object.entries(icons).map(([name, path]) => (
+            <symbol id={`mp-icon-${name}`} viewBox="0 0 24 24">
+              <path d={path} />
+            </symbol>
+          ))
+        }
+      </svg>
+      <div class="atmosphere" aria-hidden="true">
+        <div class="cover-atmosphere"></div>
+        <div class="halo"></div>
+        <div class="smoke-veil smoke-veil-white"></div>
+        <div class="smoke-veil smoke-veil-black"></div>
+        <canvas id="audio-towers"></canvas>
+        <div class="finale-veil"></div>
+      </div>
+
+      <header class="room-header">
+        <div class="wordmark" aria-label="WHITEWAKE">
+          <span class="brand-mark" aria-hidden="true"></span>WHITEWAKE
+        </div>
+        <nav class="view-picker" aria-label="Modo de escuta">
+          {
+            modes.map(({ id, title }) => (
+              <button type="button" data-view={id} aria-pressed={id === 'now' ? 'true' : 'false'}>
+                {title}
+              </button>
+            ))
+          }
+        </nav>
+        <div class="view-tools">
+          <button
+            class="icon-button"
+            id="motion-button"
+            type="button"
+            aria-label="Pausar movimento"
+            aria-pressed="false"
+            title="Pausar movimento"
+          >
+            <svg aria-hidden="true"><use href="#mp-icon-motion" /></svg>
+          </button>
+          <button
+            class="icon-button"
+            id="fullscreen-button"
+            type="button"
+            aria-label="Abrir tela cheia"
+            title="Abrir tela cheia"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#mp-icon-full" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="room-content">
+        <section class="track-feature" aria-labelledby="track-title">
+          <div class="cover" id="cover">
+            <img id="cover-image" alt="" width="500" height="500" hidden />
+          </div>
+          <div class="track-copy">
+            <p class="eyebrow track-soundtrack" id="track-soundtrack">WHITEWAKE — Trilha Sonora</p>
+            <h1 id="track-title">Trilha Sonora</h1>
+            <p class="track-credits" id="track-credits" hidden></p>
+            <p class="voice-pill" id="voice-indicator" hidden></p>
+          </div>
+        </section>
+
+        <section class="lyrics" aria-labelledby="lyrics-title">
+          <div class="lyrics-heading">
+            <div>
+              <p class="eyebrow" id="lyric-section" hidden></p>
+              <h2 id="lyrics-title">Letras</h2>
+              <p class="lyric-note" id="alignment-note" hidden></p>
+            </div>
+            <img id="lyric-cover-image" class="lyric-cover" alt="" width="500" height="500" hidden />
+            <button id="follow-lyrics" class="follow-button" type="button" hidden>
+              Acompanhar reprodução <svg aria-hidden="true"><use href="#mp-icon-down" /></svg>
+            </button>
+          </div>
+          <div class="lyric-scroll" id="lyric-scroll" tabindex="0" aria-label="Letras sincronizadas">
+            <ol class="lyric-lines" id="lyric-lines"></ol>
+            <div class="reading-lyrics" id="reading-lyrics" hidden></div>
+            <p class="lyric-empty" id="lyric-empty" hidden>Letras indisponíveis.</p>
+          </div>
+          <details class="lyrics-transcript" id="lyrics-transcript" hidden>
+            <summary>Ler transcrição integral</summary>
+            <div class="transcript-body" id="transcript-body"></div>
+          </details>
+        </section>
+      </div>
+
+      <div class="player">
+        <div class="player-notice">
+          <p id="player-status" role="status">Carregando faixa…</p>
+          <button id="retry-track" type="button" hidden>
+            <svg aria-hidden="true"><use href="#mp-icon-retry" /></svg> Tentar novamente
+          </button>
+        </div>
+        <div class="player-timeline">
+          <output id="elapsed" for="seek" aria-hidden="true">0:00</output>
+          <input
+            id="seek"
+            class="track-range"
+            type="range"
+            min="0"
+            max="0"
+            step="0.05"
+            value="0"
+            aria-label="Posição na faixa"
+            disabled
+          />
+          <output id="duration" for="seek" aria-hidden="true">0:00</output>
+        </div>
+        <div class="player-actions">
+          <div class="transport" role="group" aria-label="Reprodução">
+            {
+              transport.map((action) => (
+                <button
+                  type="button"
+                  class:list={[
+                    'icon-button',
+                    action.id === 'play' && 'play-button',
+                    'digits' in action && 'skip-button',
+                  ]}
+                  id={`control-${action.id}`}
+                  aria-label={action.label}
+                  title={action.label}
+                  aria-pressed={'toggle' in action ? 'false' : undefined}
+                  disabled
+                >
+                  <svg aria-hidden="true">
+                    <use href={`#mp-icon-${action.icon}`} />
+                  </svg>
+                  {'digits' in action && <span aria-hidden="true">{action.digits}</span>}
+                </button>
+              ))
+            }
+          </div>
+          <div class="volume" role="group" aria-label="Som">
+            <button
+              id="mute-button"
+              class="icon-button"
+              type="button"
+              aria-label="Silenciar"
+              aria-pressed="false"
+              title="Silenciar"
+            >
+              <svg aria-hidden="true"><use href="#mp-icon-volume" /></svg>
+            </button>
+            <input
+              id="volume"
+              class="track-range"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.85"
+              aria-label="Volume"
+            />
+          </div>
+        </div>
+        <audio id="track-audio" preload="metadata"></audio>
+        <noscript><p>Ative o JavaScript para acessar a experiência musical.</p></noscript>
+      </div>
+    </main>
+    <script>
+      import './player';
+    </script>
+  </body>
+</html>

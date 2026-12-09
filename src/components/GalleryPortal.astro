@@ -16,6 +16,8 @@ export interface Props {
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const items = getGalleryItems();
+const firstItem = items[0];
+const firstCopy = firstItem.localized[locale];
 ---
 
 <BaseLayout
@@ -39,27 +41,145 @@ const items = getGalleryItems();
 
   <section class="ww-section" style="padding-top: 2rem;" data-gallery-filter-root>
     <div class="ww-wrap">
-      <div class="ww-filter-bar" role="group" aria-label={dict.galleryPage.filterLabel}>
-        <button type="button" class="ww-filter-btn" data-gallery-cat="all" aria-pressed="true">
-          {dict.galleryPage.filterAll}
-        </button>
-        {
-          GALLERY_CATEGORIES.map((category) => (
-            <button
-              type="button"
-              class="ww-filter-btn"
-              data-gallery-cat={category.id}
-              aria-pressed="false"
-            >
-              {category.labels[locale]}
-            </button>
-          ))
-        }
+      <div class="ww-gallery-toolbar">
+        <div class="ww-filter-bar" role="group" aria-label={dict.galleryPage.filterLabel}>
+          <button type="button" class="ww-filter-btn" data-gallery-cat="all" aria-pressed="true">
+            {dict.galleryPage.filterAll}
+          </button>
+          {
+            GALLERY_CATEGORIES.map((category) => (
+              <button
+                type="button"
+                class="ww-filter-btn"
+                data-gallery-cat={category.id}
+                aria-pressed="false"
+              >
+                {category.labels[locale]}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="ww-view-toggle" role="group" aria-label={dict.experience.galleryModes.viewLabel}>
+          <button type="button" class="ww-view-btn" data-gallery-view="grid" aria-pressed="true">
+            {dict.experience.galleryModes.gridView}
+          </button>
+          <button
+            type="button"
+            class="ww-view-btn"
+            data-gallery-view="exhibition"
+            aria-pressed="false"
+          >
+            {dict.experience.galleryModes.exhibitionView}
+          </button>
+        </div>
       </div>
 
       <h2 class="ww-visually-hidden">{dict.galleryPage.heading}</h2>
 
-      <div class="ww-gallery-full-grid">
+      <div
+        class="ww-collection-stage"
+        data-collection-stage
+        data-gallery-exhibition
+        hidden
+        aria-label={dict.experience.galleryModes.exhibitionLabel}
+        style={`--ww-stage-mood: ${firstItem.moodColor}; margin-bottom: 2rem;`}
+      >
+        <div class="ww-collection-viewport" data-collection-viewport>
+          <button
+            type="button"
+            class="ww-collection-main-btn"
+            data-collection-fullscreen
+            data-lightbox-open
+            data-art-src={firstItem.src}
+            data-art-alt={firstCopy.alt}
+            data-art-caption={`${firstCopy.title} — ${firstCopy.caption}`}
+            data-art-width={String(firstItem.width)}
+            data-art-height={String(firstItem.height)}
+            data-art-mood={firstItem.moodColor}
+            aria-label={`${dict.galleryPage.enlargePrefix}: ${firstCopy.title}`}
+          >
+            <img
+              data-collection-img
+              src={getResponsiveThumbSrc(firstItem.id, 960)}
+              srcset={getResponsiveImageSrcSet(firstItem.id, firstItem.width)}
+              sizes="(max-width: 800px) 92vw, 880px"
+              alt={firstCopy.alt}
+              width={firstItem.width}
+              height={firstItem.height}
+              decoding="async"
+            />
+          </button>
+        </div>
+
+        <div class="ww-collection-bar">
+          <div class="ww-collection-caption-wrap">
+            <span class="ww-gallery-code" data-collection-tag>{firstCopy.tag}</span>
+            <h3 data-collection-title>{firstCopy.title}</h3>
+            <p class="ww-meta-note" style="margin: 0;" data-collection-caption>
+              {firstCopy.caption}
+            </p>
+          </div>
+          <div class="ww-collection-controls">
+            <span class="ww-meta-note" data-collection-counter>1 / {items.length}</span>
+            <button
+              type="button"
+              class="ww-lightbox-btn"
+              data-collection-prev
+              aria-label={dict.galleryPage.prevLabel}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              class="ww-lightbox-btn"
+              data-collection-next
+              aria-label={dict.galleryPage.nextLabel}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ww-collection-strip" role="group" aria-label={dict.galleryPage.heading}>
+          {
+            items.map((art, idx) => {
+              const copy = art.localized[locale];
+              return (
+                <button
+                  type="button"
+                  class="ww-collection-thumb"
+                  data-collection-thumb={String(idx)}
+                  data-item-src={getResponsiveThumbSrc(art.id, 960)}
+                  data-item-srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                  data-item-full={art.src}
+                  data-item-width={String(art.width)}
+                  data-item-height={String(art.height)}
+                  data-item-tag={copy.tag}
+                  data-item-title={copy.title}
+                  data-item-caption={copy.caption}
+                  data-item-alt={copy.alt}
+                  data-item-mood={art.moodColor}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  aria-label={copy.title}
+                >
+                  <img
+                    src={getResponsiveThumbSrc(art.id, 320)}
+                    alt=""
+                    width={art.width}
+                    height={art.height}
+                    style={`object-position: ${art.objectPosition};`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <div class="ww-gallery-full-grid" data-gallery-grid>
         {
           items.map((item, idx) => {
             const copy = item.localized[locale];
@@ -87,6 +207,7 @@ const items = getGalleryItems();
                   data-art-caption={`${copy.title} — ${copy.caption}`}
                   data-art-width={String(item.width)}
                   data-art-height={String(item.height)}
+                  data-art-mood={item.moodColor}
                   aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
                 >
                   <img

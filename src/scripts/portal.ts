@@ -1,7 +1,10 @@
 /**
- * WHITEWAKE Official Portal v2.0 (RC02) — Client Interactions & Motion Engine
+ * WHITEWAKE Official Portal v2.1 — Client Interactions & Motion Engine
  * Progressive enhancement only; batched DOM reads/writes; accessible fallbacks.
  */
+import { initExperienceSystem, playSubtleChime } from './ambient';
+
+initExperienceSystem();
 
 // 1. Header solid backdrop via IntersectionObserver sentinel (zero scroll listeners)
 const header = document.querySelector<HTMLElement>('.ww-header');
@@ -247,6 +250,7 @@ if (filterRoot) {
   const cards = filterRoot.querySelectorAll<HTMLElement>('[data-release-card]');
   const emptyState = filterRoot.querySelector<HTMLElement>('[data-release-empty]');
   const resetBtn = filterRoot.querySelector<HTMLButtonElement>('[data-filter-reset]');
+  const countEl = filterRoot.querySelector<HTMLElement>('[data-release-count]');
 
   const applyCategoryFilter = (category: string) => {
     buttons.forEach((btn) => {
@@ -262,6 +266,10 @@ if (filterRoot) {
         triggerFilterEnter(card);
       }
     });
+
+    if (countEl) {
+      countEl.textContent = `${visibleCount} ${countEl.dataset.suffix || ''}`.trim();
+    }
 
     if (emptyState) {
       emptyState.hidden = visibleCount > 0;
@@ -303,6 +311,151 @@ if (rosterRoot) {
   });
 }
 
+// Shared image swap helper: immediate attribute sync with synchronous decode priority
+function applyArtworkSource(
+  img: HTMLImageElement,
+  src: string,
+  srcset: string,
+  alt: string,
+  width?: string,
+  height?: string
+): void {
+  img.decoding = 'sync';
+  img.srcset = srcset;
+  img.src = src;
+  img.alt = alt;
+  if (width) img.width = Number(width);
+  if (height) img.height = Number(height);
+}
+
+function preloadImageUrl(src?: string): void {
+  if (!src) return;
+  const pre = new Image();
+  pre.decoding = 'async';
+  pre.src = src;
+}
+
+// 7b. Character Key-Visual Selector Tabs (EXP-04)
+document.querySelectorAll<HTMLElement>('[data-char-visual-stage]').forEach((stage) => {
+  const mainImg = stage.querySelector<HTMLImageElement>('[data-char-main-img]');
+  const tabs = [...stage.querySelectorAll<HTMLButtonElement>('[data-char-kv]')];
+  if (!mainImg || tabs.length === 0) return;
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextSrc = btn.dataset.kvSrc;
+      const nextSrcset = btn.dataset.kvSrcset || '';
+      const nextAlt = btn.dataset.kvAlt || mainImg.alt;
+      if (!nextSrc) return;
+
+      tabs.forEach((t) => t.setAttribute('aria-pressed', t === btn ? 'true' : 'false'));
+      applyArtworkSource(mainImg, nextSrc, nextSrcset, nextAlt);
+      playSubtleChime(540);
+    });
+  });
+});
+
+// 7c. Interactive Visual Collection & Exhibition Stages (EXP-05 & EXP-08)
+document.querySelectorAll<HTMLElement>('[data-collection-stage]').forEach((stage) => {
+  const mainImg = stage.querySelector<HTMLImageElement>('[data-collection-img]');
+  const fullBtn = stage.querySelector<HTMLButtonElement>('[data-collection-fullscreen]');
+  const tagEl = stage.querySelector<HTMLElement>('[data-collection-tag]');
+  const titleEl = stage.querySelector<HTMLElement>('[data-collection-title]');
+  const captionEl = stage.querySelector<HTMLElement>('[data-collection-caption]');
+  const counterEl = stage.querySelector<HTMLElement>('[data-collection-counter]');
+  const prevBtn = stage.querySelector<HTMLButtonElement>('[data-collection-prev]');
+  const nextBtn = stage.querySelector<HTMLButtonElement>('[data-collection-next]');
+  const viewport = stage.querySelector<HTMLElement>('[data-collection-viewport]');
+  const thumbs = [...stage.querySelectorAll<HTMLButtonElement>('[data-collection-thumb]')];
+  if (!mainImg || thumbs.length === 0) return;
+
+  let activeIdx = 0;
+
+  const selectArt = (index: number) => {
+    activeIdx = (index + thumbs.length) % thumbs.length;
+    const item = thumbs[activeIdx];
+    if (!item) return;
+
+    thumbs.forEach((t, i) => t.setAttribute('aria-pressed', i === activeIdx ? 'true' : 'false'));
+    const src = item.dataset.itemSrc || '';
+    const srcset = item.dataset.itemSrcset || '';
+    const full = item.dataset.itemFull || src;
+    const width = item.dataset.itemWidth || '';
+    const height = item.dataset.itemHeight || '';
+    const tag = item.dataset.itemTag || '';
+    const title = item.dataset.itemTitle || '';
+    const caption = item.dataset.itemCaption || '';
+    const alt = item.dataset.itemAlt || '';
+    const mood = item.dataset.itemMood || 'rgba(24, 22, 32, 0.55)';
+
+    applyArtworkSource(mainImg, src, srcset, alt, width, height);
+    preloadImageUrl(thumbs[(activeIdx + 1) % thumbs.length]?.dataset.itemSrc);
+    preloadImageUrl(thumbs[(activeIdx - 1 + thumbs.length) % thumbs.length]?.dataset.itemSrc);
+
+    stage.style.setProperty('--ww-stage-mood', mood);
+    if (tagEl) tagEl.textContent = tag;
+    if (titleEl) titleEl.textContent = title;
+    if (captionEl) captionEl.textContent = caption;
+    if (counterEl) counterEl.textContent = `${activeIdx + 1} / ${thumbs.length}`;
+
+    if (fullBtn) {
+      fullBtn.dataset.artSrc = full;
+      fullBtn.dataset.artAlt = alt;
+      fullBtn.dataset.artCaption = `${title} — ${caption}`;
+      if (width) fullBtn.dataset.artWidth = width;
+      if (height) fullBtn.dataset.artHeight = height;
+      fullBtn.dataset.artMood = mood;
+    }
+  };
+
+  thumbs.forEach((thumb, idx) => {
+    thumb.addEventListener('click', () => {
+      selectArt(idx);
+      playSubtleChime(528);
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    selectArt(activeIdx - 1);
+    playSubtleChime(494);
+  });
+  nextBtn?.addEventListener('click', () => {
+    selectArt(activeIdx + 1);
+    playSubtleChime(587);
+  });
+
+  stage.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft') {
+      ev.preventDefault();
+      selectArt(activeIdx - 1);
+    } else if (ev.key === 'ArrowRight') {
+      ev.preventDefault();
+      selectArt(activeIdx + 1);
+    }
+  });
+
+  if (viewport) {
+    let startX = 0;
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        startX = e.changedTouches[0]?.clientX ?? 0;
+      },
+      { passive: true }
+    );
+    viewport.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = (e.changedTouches[0]?.clientX ?? 0) - startX;
+        if (Math.abs(dx) > 42) {
+          selectArt(dx > 0 ? activeIdx - 1 : activeIdx + 1);
+        }
+      },
+      { passive: true }
+    );
+  }
+});
+
 // 8. Gallery Category Filter + Filtered Native <dialog> Lightbox
 const galleryRoot = document.querySelector<HTMLElement>('[data-gallery-filter-root]');
 if (galleryRoot) {
@@ -336,6 +489,23 @@ if (galleryRoot) {
   });
 
   resetBtn?.addEventListener('click', () => applyGalleryFilter('all'));
+
+  // EXP-08: Grid vs Exhibition Mode Toggle
+  const viewBtns = galleryRoot.querySelectorAll<HTMLButtonElement>('[data-gallery-view]');
+  const gridContainer = galleryRoot.querySelector<HTMLElement>('[data-gallery-grid]');
+  const exhibitionStage = galleryRoot.querySelector<HTMLElement>('[data-gallery-exhibition]');
+  if (viewBtns.length > 0 && gridContainer && exhibitionStage) {
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.galleryView;
+        const isExhibition = mode === 'exhibition';
+        viewBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        gridContainer.hidden = isExhibition;
+        exhibitionStage.hidden = !isExhibition;
+        playSubtleChime(isExhibition ? 587 : 494);
+      });
+    });
+  }
 }
 
 const lightboxDialog = document.querySelector<HTMLDialogElement>('#art-dialog');
@@ -361,6 +531,11 @@ if (lightboxDialog && typeof lightboxDialog.showModal === 'function') {
       imgEl.alt = item.dataset.artAlt || '';
       if (item.dataset.artWidth) imgEl.width = Number(item.dataset.artWidth);
       if (item.dataset.artHeight) imgEl.height = Number(item.dataset.artHeight);
+      if (item.dataset.artMood) {
+        lightboxDialog.style.setProperty('--ww-lightbox-mood', item.dataset.artMood);
+      } else {
+        lightboxDialog.style.removeProperty('--ww-lightbox-mood');
+      }
     }
     if (captionEl && item) {
       captionEl.textContent = item.dataset.artCaption || '';
@@ -417,6 +592,26 @@ if (lightboxDialog && typeof lightboxDialog.showModal === 'function') {
     }
   });
 
+  let lbTouchStartX = 0;
+  lightboxDialog.addEventListener(
+    'touchstart',
+    (e) => {
+      lbTouchStartX = e.changedTouches[0]?.clientX ?? 0;
+    },
+    { passive: true }
+  );
+  lightboxDialog.addEventListener(
+    'touchend',
+    (e) => {
+      if (activeVisibleTriggers.length <= 1) return;
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - lbTouchStartX;
+      if (Math.abs(dx) > 48) {
+        syncSlide(dx > 0 ? currentIdx - 1 : currentIdx + 1);
+      }
+    },
+    { passive: true }
+  );
+
   lightboxDialog.addEventListener('close', () => {
     lightboxDialog.removeAttribute('data-closing');
     lastFocusedTrigger?.focus();
@@ -439,6 +634,42 @@ if (archiveRoot) {
   const chapterCounter = archiveRoot.querySelector<HTMLElement>('#archive-counter');
   const progressBar = archiveRoot.querySelector<HTMLElement>('#archive-progress-fill');
   const progressWrap = archiveRoot.querySelector<HTMLElement>('[role="progressbar"]');
+  const immersiveBtn = archiveRoot.querySelector<HTMLButtonElement>('#archive-immersive-btn');
+  const bookmarkBtn = archiveRoot.querySelector<HTMLButtonElement>('#archive-bookmark-btn');
+  const fontBtns = [...archiveRoot.querySelectorAll<HTMLButtonElement>('[data-archive-font]')];
+  const readingCanvas = archiveRoot.querySelector<HTMLElement>('.ww-archive-reading-canvas');
+  const resumeBtn = archiveRoot.querySelector<HTMLButtonElement>('[data-archive-resume]');
+  const bookmarkMarks = [...archiveRoot.querySelectorAll<HTMLElement>('[data-bookmark-mark]')];
+
+  const ARCHIVE_LAST_KEY = 'ww_archive_last_chapter';
+  const ARCHIVE_FONT_KEY = 'ww_archive_font';
+  const ARCHIVE_BOOKMARKS_KEY = 'ww_archive_bookmarks';
+
+  const readBookmarks = (): string[] => {
+    try {
+      const raw = window.localStorage.getItem(ARCHIVE_BOOKMARKS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  };
+
+  let bookmarks = readBookmarks();
+
+  const syncBookmarkUi = () => {
+    const curId = panels[activeChapter]?.dataset.archiveChapter || '';
+    const isSaved = bookmarks.includes(curId);
+    if (bookmarkBtn) {
+      bookmarkBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+      bookmarkBtn.textContent = isSaved
+        ? bookmarkBtn.dataset.labelRemove || 'Saved'
+        : bookmarkBtn.dataset.labelAdd || 'Bookmark';
+    }
+    bookmarkMarks.forEach((mark) => {
+      mark.hidden = !bookmarks.includes(mark.dataset.bookmarkMark || '');
+    });
+  };
 
   let activeChapter = 0;
   let lastLibraryTrigger: HTMLElement | null = enterReaderBtns[0] || null;
@@ -471,6 +702,15 @@ if (archiveRoot) {
       const ratio = (activeChapter + 1) / panels.length;
       progressBar.style.transform = `scaleX(${ratio})`;
     }
+    const chId = panels[activeChapter]?.dataset.archiveChapter;
+    if (updateHash && chId) {
+      try {
+        window.localStorage.setItem(ARCHIVE_LAST_KEY, chId);
+      } catch {
+        // ignore
+      }
+    }
+    syncBookmarkUi();
     if (updateHash && panels[activeChapter]?.id) {
       try {
         window.history.replaceState(null, '', `#${panels[activeChapter].id}`);
@@ -479,6 +719,69 @@ if (archiveRoot) {
       }
     }
   };
+
+  // EXP-09: Immersive mode, Font Size, Bookmarks, Resume
+  immersiveBtn?.addEventListener('click', () => {
+    const next = archiveRoot.dataset.immersive !== 'true';
+    archiveRoot.dataset.immersive = String(next);
+    immersiveBtn.setAttribute('aria-pressed', String(next));
+    immersiveBtn.textContent = next
+      ? immersiveBtn.dataset.labelExit || 'Exit'
+      : immersiveBtn.dataset.labelEnter || 'Immersive';
+    playSubtleChime(next ? 587 : 494);
+  });
+
+  const applyFontScale = (scale: string) => {
+    if (!readingCanvas) return;
+    readingCanvas.dataset.fontScale = scale;
+    fontBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.archiveFont === scale ? 'true' : 'false'));
+  };
+
+  try {
+    const savedFont = window.localStorage.getItem(ARCHIVE_FONT_KEY);
+    if (savedFont === 'sm' || savedFont === 'md' || savedFont === 'lg') applyFontScale(savedFont);
+  } catch {
+    // ignore
+  }
+
+  fontBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const scale = btn.dataset.archiveFont || 'md';
+      applyFontScale(scale);
+      try {
+        window.localStorage.setItem(ARCHIVE_FONT_KEY, scale);
+      } catch {
+        // ignore
+      }
+    });
+  });
+
+  bookmarkBtn?.addEventListener('click', () => {
+    const chId = panels[activeChapter]?.dataset.archiveChapter;
+    if (!chId) return;
+    bookmarks = bookmarks.includes(chId) ? bookmarks.filter((x) => x !== chId) : [...bookmarks, chId];
+    try {
+      window.localStorage.setItem(ARCHIVE_BOOKMARKS_KEY, JSON.stringify(bookmarks));
+    } catch {
+      // ignore
+    }
+    syncBookmarkUi();
+    playSubtleChime(659);
+  });
+
+  try {
+    const lastCh = window.localStorage.getItem(ARCHIVE_LAST_KEY);
+    const lastIdx = lastCh ? panels.findIndex((p) => p.dataset.archiveChapter === lastCh) : -1;
+    if (resumeBtn && lastIdx >= 0) {
+      resumeBtn.hidden = false;
+      resumeBtn.addEventListener('click', () => {
+        lastLibraryTrigger = resumeBtn;
+        showReaderView(lastIdx, true);
+      });
+    }
+  } catch {
+    // ignore
+  }
 
   const showLibraryView = (restoreFocus = false) => {
     if (libraryView) libraryView.hidden = false;

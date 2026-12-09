@@ -1,0 +1,47 @@
+---
+import { getDictionary } from '../i18n';
+import type { Locale } from '../lib/localization';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<div
+  id="ww-boot-sequence"
+  class="ww-boot"
+  role="region"
+  aria-label={dict.experience.boot.ariaLabel}
+>
+  <div class="ww-boot-stage">
+    <div class="ww-boot-orbits" aria-hidden="true">
+      <div class="ww-boot-ring ww-boot-ring-outer"></div>
+      <div class="ww-boot-ring"></div>
+      <img
+        class="ww-boot-emblem"
+        src="/assets/images/icon.png"
+        alt=""
+        width="128"
+        height="128"
+        decoding="async"
+      />
+    </div>
+    <img
+      class="ww-boot-wordmark"
+      src="/assets/images/responsive/whitewake-wordmark-480.webp"
+      srcset="/assets/images/responsive/whitewake-wordmark-360.webp 360w, /assets/images/responsive/whitewake-wordmark-480.webp 480w, /assets/images/responsive/whitewake-wordmark-720.webp 720w"
+      sizes="260px"
+      width="720"
+      height="216"
+      alt="WHITEWAKE"
+      decoding="async"
+    />
+    <p class="ww-boot-motto">{dict.footer.tagline}</p>
+  </div>
+  <button id="ww-boot-skip" type="button" class="ww-boot-skip">
+    {dict.experience.boot.skipLabel} →
+  </button>
+</div>
