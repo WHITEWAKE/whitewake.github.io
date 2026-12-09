@@ -1,0 +1,63 @@
+name: WHITEWAKE - Source Validation CI
+
+on:
+  push:
+    branches:
+      - 'source/*'
+      - 'development/*'
+  pull_request:
+    branches:
+      - 'source/*'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Source, Build & E2E
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check (Astro / TypeScript)
+        run: npm run check
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Run integration tests (synthetic fixtures)
+        run: npm run test:integration
+
+      - name: Build institutional portal
+        run: npm run build
+
+      - name: Verify routes, sitemap, assets, and private-content exclusion
+        run: npm run verify
+
+      - name: Install Playwright Chromium browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E and responsive tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+

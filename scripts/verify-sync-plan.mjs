@@ -14,6 +14,7 @@ const FORBIDDEN_DIST_ENTRIES = [
   'package-lock.json',
   'tsconfig.json',
   'astro.config.mjs',
+  'playwright.config.mjs',
   'playwright.config.ts',
   'node_modules',
   'src',

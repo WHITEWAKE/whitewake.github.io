@@ -1,0 +1,33 @@
+{
+  "title": "Synthetic Test Track",
+  "soundtrack": "WHITEWAKE Test Fixture",
+  "audio": "track.mp3",
+  "cover": "cover.webp",
+  "alignmentStatus": "auto-aligned",
+  "duration": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "label": "Fixture",
+      "start": 0,
+      "end": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "l-1",
+      "text": "Synthetic line one",
+      "start": 0,
+      "end": 0.5,
+      "section": "sec-1"
+    },
+    {
+      "id": "l-2",
+      "text": "Synthetic line two",
+      "start": 0.5,
+      "end": 1,
+      "section": "sec-1"
+    }
+  ],
+  "transcript": []
+}
