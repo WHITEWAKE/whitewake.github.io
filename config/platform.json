@@ -1,0 +1,12 @@
+{
+  "name": "whitewake-official-website",
+  "version": "2.1.1",
+  "sourceLine": "source/v2.1.1",
+  "productionBranch": "main",
+  "schemaVersions": {
+    "character": "1.0.0",
+    "archive": "1.0.0",
+    "designTokens": "1.0.0"
+  }
+}
+
