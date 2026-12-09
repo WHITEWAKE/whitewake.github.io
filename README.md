@@ -5,15 +5,15 @@ Portal institucional oficial de **WHITEWAKE** (`https://whitewake.github.io/`), 
 ## Arquitetura Atual
 
 - **Stack:** Astro `7.4.14` (SSG), TypeScript (`astro/tsconfigs/strict`), Vite `cssMinify: false` (preservação do parallax nativo `animation-timeline: scroll()`), fontes auto-hospedadas (`Cormorant Garamond` e `Inter`, licença SIL OFL-1.1).
-- **Idiomas:** `pt-BR` (`/`), `en` (`/en/`), `ru` (`/ru/`), com `24` URLs canônicas indexáveis, `3` páginas `404` localizadas (`noindex, follow`) e `sitemap.xml` gerado deterministicamente com reciprocidade `hreflang` e `x-default`.
-- **Estrutura de Código-Fonte (`source/v2.1.1`):**
-  - `src/pages/` — entrypoints estáticos localizados (`pt-BR`, `en`, `ru`).
-  - `src/components/` — componentes modulares (`HomePortal`, `AsterraPortal`, `CharacterShowcase`, `CharacterProfilePortal`, `VolumesPortal`, `ReleasesPortal`, `GalleryPortal`, `ArchivePortal`).
-  - `src/data/` — fontes tipadas (`characters.ts`, `volumes.ts`, `gallery.ts`, `releases.ts`, `narrativeArchive.ts`, `asterraCartography.ts`).
+- **Idiomas e Rotas:** `pt-BR` (`/`), `en` (`/en/`), `ru` (`/ru/`), totalizando `30` rotas HTML institucionais (`27` URLs canônicas indexáveis incluindo `/imprensa.html`, `/en/media-center.html` e `/ru/media-center.html`, além de `3` páginas `404` com `noindex, follow`) e `sitemap.xml` gerado deterministicamente com reciprocidade `hreflang` e `x-default`.
+- **Estrutura de Código-Fonte (`source/v2.1.2`):**
+  - `src/pages/` — entrypoints estáticos localizados (`pt-BR`, `en`, `ru`), incluindo o **Official Press & Media Center** (`imprensa.astro`, `en/media-center.astro`, `ru/media-center.astro`).
+  - `src/components/` — componentes modulares (`HomePortal`, `AsterraPortal`, `CharacterShowcase`, `CharacterProfilePortal`, `VolumesPortal`, `ReleasesPortal`, `GalleryPortal`, `ArchivePortal`, `media/MediaCenterPortal`).
+  - `src/data/` — fontes tipadas (`characters.ts`, `volumes.ts`, `gallery.ts`, `releases.ts`, `narrativeArchive.ts`, `asterraCartography.ts`, `media/`).
   - `src/lib/` — contratos reutilizáveis (`contracts/character.ts`, `design-system/tokens.ts`, `archive/storage.ts`, `narrative-archive-3d/`, `localization/`, `seo/`, `site/`).
   - `src/scripts/` — módulos cliente (`core/`, `experience/`, `features/`) com carregamento específico por rota.
   - `src/styles/` — folhas modulares (`tokens.css`, `base.css`, `typography.css`, `layout.css`, `components.css`, `navigation.css`, `sections/`, `experience/`, `motion.css`, `fonts.css`).
-  - `public/` — ativos estáticos oficiais (capa oficial do Volume I, panorama de Asterra, wordmark oficial, 13 ilustrações da galeria + derivações WebP responsivas, fontes, verificações SEO e `sitemap.xml`).
+  - `public/` — ativos estáticos oficiais, **downloads públicos v1.0 de imprensa (`public/media/`)**, fontes, verificações SEO e `sitemap.xml`.
   - `config/` — metadados de plataforma (`platform.json`), registro centralizado de rotas (`routes.json`) e baseline independente de URLs públicas (`public-url-baseline.json`).
   - `scripts/` — automação de sitemap, validação de build, auditoria de conteúdo privado, recuperação cross-machine e release guard.
   - `tests/` — suíte versionada (`unit/`, `integration/`, `e2e/`, `fixtures/`).
@@ -37,7 +37,7 @@ npm run check
 # Testes unitários e de integração (sem dependência de ativos musicais privados)
 npm run test
 
-# Build estático institucional (27 rotas HTML)
+# Build estático institucional (30 rotas HTML institucionais)
 npm run build
 
 # Validação completa de rotas, ativos, sitemap determinístico e conteúdo privado
@@ -49,8 +49,9 @@ npm run test:e2e
 
 ## Estratégia de Branches e Publicação (Opção A)
 
-- **Branch de código-fonte oficial:** `source/v2.1.1` (sucessora de `source/v2.1`).
+- **Branch de código-fonte oficial:** `source/v2.1.2` (sucessora de `source/v2.1.1` e `source/v2.1`).
 - **Branch de produção (GitHub Pages):** `main` (`Deploy from a branch → main → /`).
+- **Media Center (`v1.0`):** Sincronizado do workspace independente `PRESS_MEDIA_KIT` apenas para artefatos classificados como `PUBLIC_DISTRIBUTION` (`node scripts/sync-media-kit-public.mjs`), documentado em [docs/architecture/MEDIA_CENTER_INTEGRATION.md](docs/architecture/MEDIA_CENTER_INTEGRATION.md).
 - Os comandos de compilação (`npm run build`) **nunca** realizam `push` automático.
 - A preparação de release utiliza `scripts/prepare-release.mjs` (`--dry-run` por padrão) e exige o **Release Guard** (`scripts/release-guard.mjs`) antes de qualquer atualização em `main`.
 

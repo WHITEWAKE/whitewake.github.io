@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-12-09T19:17:29.559138+00:00",
+  "wordmarkMaster": {
+    "file": "assets/masters/whitewake-wordmark.png",
+    "width": 2048,
+    "height": 682,
+    "format": "PNG",
+    "hasAlpha": true,
+    "sha256": "1401c5978dfe8c39682e30060a9640087bc9030e16fdff7964de60a31e01235a"
+  },
+  "iconMaster": {
+    "file": "assets/masters/icon.png",
+    "width": 192,
+    "height": 192,
+    "format": "PNG",
+    "hasAlpha": true,
+    "sha256": "98dc86ede9e9fb1ad33e7666aecb7079f73ab095b31651c521debc3571505763"
+  },
+  "limitations": {
+    "vectorMasterAvailable": false,
+    "note": "No original SVG/AI/EPS vector master of whitewake-wordmark is published in the official source repository. Derivatives are strictly downscaled from the 2048x682 PNG master without automated vector tracing or artificial upscaling."
+  },
+  "assets": [
+    {
+      "name": "whitewake-wordmark-master-2048w.png",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-master-2048w.png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 682,
+      "hasAlpha": true,
+      "downscaledFrom": null,
+      "origin": "Exact lossless copy of OFFICIAL_PORTAL/public/assets/images/whitewake-wordmark.png",
+      "sha256": "1401c5978dfe8c39682e30060a9640087bc9030e16fdff7964de60a31e01235a",
+      "recommendedPurpose": "Master transparent raster wordmark for print & high-resolution digital layouts"
+    },
+    {
+      "name": "whitewake-wordmark-1200w.png",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-1200w.png",
+      "format": "PNG",
+      "width": 1200,
+      "height": 400,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive Lanczos downscale from authorized master",
+      "sha256": "62bb1e54cd241cf48ba2a822ea3a821fdef5782f2ce70572c08668317e6a7ff9",
+      "recommendedPurpose": "Editorial banners, press decks, and high-resolution digital headers"
+    },
+    {
+      "name": "whitewake-wordmark-1200w.webp",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-1200w.webp",
+      "format": "WebP",
+      "width": 1200,
+      "height": 400,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive WebP derivative from authorized master",
+      "sha256": "660f53dbc64504eda6bf8c427387505b1b1419f15a51303c2c1a91086e53e864",
+      "recommendedPurpose": "Editorial banners, press decks, and high-resolution digital headers (web-optimized WebP)"
+    },
+    {
+      "name": "whitewake-wordmark-720w.png",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-720w.png",
+      "format": "PNG",
+      "width": 720,
+      "height": 240,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive Lanczos downscale from authorized master",
+      "sha256": "866e88a1f3c4d994ba7dfaf52db3dfb783e6d6b9dfbc9bac5c3c7a52dc88d75d",
+      "recommendedPurpose": "Standard web headers, social pack covers, and PDF mastheads"
+    },
+    {
+      "name": "whitewake-wordmark-720w.webp",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-720w.webp",
+      "format": "WebP",
+      "width": 720,
+      "height": 240,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive WebP derivative from authorized master",
+      "sha256": "8769e94a2d3ae79e3b0384a1f4fba7bbb9df69ae13c42436686f7fede3ae3f1e",
+      "recommendedPurpose": "Standard web headers, social pack covers, and PDF mastheads (web-optimized WebP)"
+    },
+    {
+      "name": "whitewake-wordmark-480w.png",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-480w.png",
+      "format": "PNG",
+      "width": 480,
+      "height": 160,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive Lanczos downscale from authorized master",
+      "sha256": "e200d44dc16a75b66e8ff4b1aaea8c8f7991209109f65d4f813267fa1f57f5ce",
+      "recommendedPurpose": "Compact web navigation bars and press document footers"
+    },
+    {
+      "name": "whitewake-wordmark-480w.webp",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-480w.webp",
+      "format": "WebP",
+      "width": 480,
+      "height": 160,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive WebP derivative from authorized master",
+      "sha256": "4f85b189ffa99057476edfa3e1a47154356fb5d3b5a83b4b6d9a6f0535dc18d1",
+      "recommendedPurpose": "Compact web navigation bars and press document footers (web-optimized WebP)"
+    },
+    {
+      "name": "whitewake-wordmark-240w.png",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-240w.png",
+      "format": "PNG",
+      "width": 240,
+      "height": 80,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive Lanczos downscale from authorized master",
+      "sha256": "389a91715ba3d5421eb972f33bf0988d11ca4927a8dd78918d498a9fdfe4e3a2",
+      "recommendedPurpose": "Compact attribution badges (do not render below 120px digital / 30mm print)"
+    },
+    {
+      "name": "whitewake-wordmark-240w.webp",
+      "relativePath": "assets/derivatives/logos/whitewake-wordmark-240w.webp",
+      "format": "WebP",
+      "width": 240,
+      "height": 80,
+      "hasAlpha": true,
+      "downscaledFrom": "assets/masters/whitewake-wordmark.png (2048x682)",
+      "origin": "Non-destructive WebP derivative from authorized master",
+      "sha256": "e3f26591ee3f5509a3c64347327278f6249053cafaa1c0b84a5ec4a3277d18e9",
+      "recommendedPurpose": "Compact attribution badges (do not render below 120px digital / 30mm print) (web-optimized WebP)"
+    },
+    {
+      "name": "whitewake-icon-master-192w.png",
+      "relativePath": "assets/derivatives/logos/whitewake-icon-master-192w.png",
+      "format": "PNG",
+      "width": 192,
+      "height": 192,
+      "hasAlpha": true,
+      "downscaledFrom": null,
+      "origin": "Exact lossless copy of OFFICIAL_PORTAL/public/assets/images/icon.png",
+      "sha256": "98dc86ede9e9fb1ad33e7666aecb7079f73ab095b31651c521debc3571505763",
+      "recommendedPurpose": "Official portal icon / emblem master for square avatars and favicons"
+    }
+  ],
+  "previews": [
+    {
+      "name": "whitewake-wordmark-preview-void-black.png",
+      "relativePath": "assets/previews/logos/whitewake-wordmark-preview-void-black.png",
+      "format": "PNG",
+      "width": 1400,
+      "height": 560,
+      "hasAlpha": false,
+      "backgroundHex": "#080809",
+      "origin": "Generated from assets/masters/whitewake-wordmark.png",
+      "sha256": "018ef9dd79deb92d3afe399726d08fe5ea1f8d0cd823818b3e51387de508a3c6",
+      "recommendedPurpose": "Visual inspection & brand-guide reference over void black (primary approved) (#080809)"
+    },
+    {
+      "name": "whitewake-wordmark-preview-obsidian.png",
+      "relativePath": "assets/previews/logos/whitewake-wordmark-preview-obsidian.png",
+      "format": "PNG",
+      "width": 1400,
+      "height": 560,
+      "hasAlpha": false,
+      "backgroundHex": "#121215",
+      "origin": "Generated from assets/masters/whitewake-wordmark.png",
+      "sha256": "98694f6dbd237799935da28fcbe42eba14774ce9b4bb351ed6ff11c5cc9555ad",
+      "recommendedPurpose": "Visual inspection & brand-guide reference over obsidian surface (approved) (#121215)"
+    },
+    {
+      "name": "whitewake-wordmark-preview-neutral-slate.png",
+      "relativePath": "assets/previews/logos/whitewake-wordmark-preview-neutral-slate.png",
+      "format": "PNG",
+      "width": 1400,
+      "height": 560,
+      "hasAlpha": false,
+      "backgroundHex": "#2A2B30",
+      "origin": "Generated from assets/masters/whitewake-wordmark.png",
+      "sha256": "706ccb83f0743d4e1ec114014b8a75262deea752695d31456650155111e8ce93",
+      "recommendedPurpose": "Visual inspection & brand-guide reference over neutral slate plate (minimum contrast plate) (#2A2B30)"
+    },
+    {
+      "name": "whitewake-wordmark-preview-light-contrast-reference.png",
+      "relativePath": "assets/previews/logos/whitewake-wordmark-preview-light-contrast-reference.png",
+      "format": "PNG",
+      "width": 1400,
+      "height": 560,
+      "hasAlpha": false,
+      "backgroundHex": "#F5F3EF",
+      "origin": "Generated from assets/masters/whitewake-wordmark.png",
+      "sha256": "949bbac7f2dad54abb0d60dbc4cd90e604a58967847ef5097d71a8bce780799e",
+      "recommendedPurpose": "Visual inspection & brand-guide reference over light ivory contrast test (requires dark backing plate) (#F5F3EF)"
+    }
+  ]
+}

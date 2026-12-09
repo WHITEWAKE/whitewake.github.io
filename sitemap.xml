@@ -186,4 +186,27 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/archive.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/arquivo.html" />
   </url>
+
+  <!-- Press & Media Center (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/imprensa.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/imprensa.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/media-center.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/media-center.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/imprensa.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/media-center.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/imprensa.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/media-center.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/media-center.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/imprensa.html" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/media-center.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/imprensa.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/media-center.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/media-center.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/imprensa.html" />
+  </url>
 </urlset>
