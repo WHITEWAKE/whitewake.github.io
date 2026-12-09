@@ -1,0 +1,4890 @@
+{
+  "title": "Duas Vozes, Um Nome",
+  "soundtrack": "WHITEWAKE · Original Soundtrack",
+  "audio": "track.mp3",
+  "cover": "cover.webp",
+  "alignmentStatus": "auto-aligned",
+  "duration": 399.2,
+  "sections": [
+    {
+      "id": "section-1",
+      "label": "INTRO"
+    },
+    {
+      "id": "section-29",
+      "label": "VERSO I"
+    },
+    {
+      "id": "section-68",
+      "label": "VERSO II"
+    },
+    {
+      "id": "section-118",
+      "label": "REFRÃO"
+    },
+    {
+      "id": "section-145",
+      "label": "VERSO III"
+    },
+    {
+      "id": "section-192",
+      "label": "PONTE"
+    },
+    {
+      "id": "section-234",
+      "label": "REFRÃO FINAL"
+    },
+    {
+      "id": "section-269",
+      "label": "OUTRO"
+    }
+  ],
+  "lines": [
+    {
+      "id": "line-2",
+      "kind": "verse",
+      "sourceLine": 2,
+      "text": "Eu lembro…",
+      "start": 5.600000000000002,
+      "end": 7.34,
+      "voice": "SMOKE",
+      "section": "section-1",
+      "annotations": [
+        "INTRO — SMOKE, SUSSURRANDO"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.803
+      }
+    },
+    {
+      "id": "line-3",
+      "kind": "verse",
+      "sourceLine": 3,
+      "text": "Mesmo quando dói.",
+      "start": 7.94,
+      "end": 11.84,
+      "voice": "SMOKE",
+      "section": "section-1",
+      "annotations": [
+        "INTRO — SMOKE, SUSSURRANDO"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.878
+      }
+    },
+    {
+      "id": "line-4",
+      "kind": "verse",
+      "sourceLine": 4,
+      "text": "Mesmo quando eu queria",
+      "start": 12.32,
+      "end": 14.8,
+      "voice": "SMOKE",
+      "section": "section-1",
+      "annotations": [
+        "INTRO — SMOKE, SUSSURRANDO"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.959
+      }
+    },
+    {
+      "id": "line-5",
+      "kind": "verse",
+      "sourceLine": 5,
+      "text": "não lembrar.",
+      "start": 14.8,
+      "end": 15.94,
+      "voice": "SMOKE",
+      "section": "section-1",
+      "annotations": [
+        "INTRO — SMOKE, SUSSURRANDO"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.955
+      }
+    },
+    {
+      "id": "line-8",
+      "kind": "verse",
+      "sourceLine": 8,
+      "text": "Então deixa comigo.",
+      "start": 18.540000000000003,
+      "end": 19.84,
+      "voice": "BELLINI",
+      "section": "section-1",
+      "annotations": [
+        "BELLINI — DISTANTE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.935
+      }
+    },
+    {
+      "id": "line-11",
+      "kind": "verse",
+      "sourceLine": 11,
+      "text": "Quem está aí?",
+      "start": 21.68,
+      "end": 22.66,
+      "voice": "SMOKE",
+      "section": "section-1",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.952
+      }
+    },
+    {
+      "id": "line-14",
+      "kind": "verse",
+      "sourceLine": 14,
+      "text": "Você sabe.",
+      "start": 23.62,
+      "end": 24.7,
+      "voice": "BELLINI",
+      "section": "section-1",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.869
+      }
+    },
+    {
+      "id": "line-15",
+      "kind": "verse",
+      "sourceLine": 15,
+      "text": "Sempre soube.",
+      "start": 25.46,
+      "end": 27.02,
+      "voice": "BELLINI",
+      "section": "section-1",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.925
+      }
+    },
+    {
+      "id": "line-18",
+      "kind": "verse",
+      "sourceLine": 18,
+      "text": "Não.",
+      "start": 27.94,
+      "end": 28.7,
+      "voice": "SMOKE",
+      "section": "section-1",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "disputed_resolved_by_mix_and_windowed",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-21",
+      "kind": "verse",
+      "sourceLine": 21,
+      "text": "Diga meu nome.",
+      "start": 29.720000000000002,
+      "end": 31.12,
+      "voice": "BELLINI",
+      "section": "section-1",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.878
+      }
+    },
+    {
+      "id": "line-24",
+      "kind": "verse",
+      "sourceLine": 24,
+      "text": "Bellini…",
+      "start": 32.879999999999995,
+      "end": 33.58,
+      "voice": "SMOKE",
+      "section": "section-1",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.823
+      }
+    },
+    {
+      "id": "line-27",
+      "kind": "verse",
+      "sourceLine": 27,
+      "text": "Finalmente.",
+      "start": 35.9,
+      "end": 37.3,
+      "voice": "BELLINI",
+      "section": "section-1",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "disputed_resolved_by_mix_and_windowed",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-30",
+      "kind": "verse",
+      "sourceLine": 30,
+      "text": "Eu achei que sobreviver",
+      "start": 41.98,
+      "end": 45.76,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.85
+      }
+    },
+    {
+      "id": "line-31",
+      "kind": "verse",
+      "sourceLine": 31,
+      "text": "significava continuar sendo eu.",
+      "start": 48.18,
+      "end": 53.02,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.928
+      }
+    },
+    {
+      "id": "line-32",
+      "kind": "verse",
+      "sourceLine": 32,
+      "text": "Guardar meus gestos,",
+      "start": 53.02,
+      "end": 56.42,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.849
+      }
+    },
+    {
+      "id": "line-33",
+      "kind": "verse",
+      "sourceLine": 33,
+      "text": "minha voz,",
+      "start": 56.64,
+      "end": 57.38,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.94
+      }
+    },
+    {
+      "id": "line-34",
+      "kind": "verse",
+      "sourceLine": 34,
+      "text": "meus nomes,",
+      "start": 57.78,
+      "end": 59.02,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.93
+      }
+    },
+    {
+      "id": "line-35",
+      "kind": "verse",
+      "sourceLine": 35,
+      "text": "como se tudo pudesse atravessar o fim",
+      "start": 59.02,
+      "end": 63.36,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.886
+      }
+    },
+    {
+      "id": "line-36",
+      "kind": "verse",
+      "sourceLine": 36,
+      "text": "sem mudar.",
+      "start": 63.36,
+      "end": 66.48,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.771
+      }
+    },
+    {
+      "id": "line-37",
+      "kind": "verse",
+      "sourceLine": 37,
+      "text": "Mas quando olho para minhas mãos",
+      "start": 68.82,
+      "end": 74.02000000000001,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.897
+      }
+    },
+    {
+      "id": "line-38",
+      "kind": "verse",
+      "sourceLine": 38,
+      "text": "às vezes não reconheço quem escolheu.",
+      "start": 74.64,
+      "end": 80,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.87
+      }
+    },
+    {
+      "id": "line-39",
+      "kind": "verse",
+      "sourceLine": 39,
+      "text": "Quando olho no espelho",
+      "start": 81.41999999999999,
+      "end": 84.44,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.861
+      }
+    },
+    {
+      "id": "line-40",
+      "kind": "verse",
+      "sourceLine": 40,
+      "text": "há alguém me olhando de volta.",
+      "start": 84.44,
+      "end": 87.02,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "VERSO I — SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-43",
+      "kind": "verse",
+      "sourceLine": 43,
+      "text": "Eu.",
+      "start": 87.7,
+      "end": 88.36,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-46",
+      "kind": "verse",
+      "sourceLine": 46,
+      "text": "Você.",
+      "start": 88.82,
+      "end": 89.2,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.94
+      }
+    },
+    {
+      "id": "line-49",
+      "kind": "verse",
+      "sourceLine": 49,
+      "text": "Nós.",
+      "start": null,
+      "end": null,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "LOW_CONFIDENCE",
+        "reason": "isolated_single_word",
+        "score": 0.959
+      }
+    },
+    {
+      "id": "line-52",
+      "kind": "verse",
+      "sourceLine": 52,
+      "text": "Não diga isso.",
+      "start": 90.86,
+      "end": 92.2,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.868
+      }
+    },
+    {
+      "id": "line-55",
+      "kind": "verse",
+      "sourceLine": 55,
+      "text": "Por quê?",
+      "start": 92.2,
+      "end": 93.14,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-56",
+      "kind": "verse",
+      "sourceLine": 56,
+      "text": "Porque parece verdade?",
+      "start": 93.72,
+      "end": 95.28,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.925
+      }
+    },
+    {
+      "id": "line-59",
+      "kind": "verse",
+      "sourceLine": 59,
+      "text": "Porque eu ainda estou aqui.",
+      "start": 95.84,
+      "end": 98.1,
+      "voice": "SMOKE",
+      "section": "section-29",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.939
+      }
+    },
+    {
+      "id": "line-62",
+      "kind": "verse",
+      "sourceLine": 62,
+      "text": "Eu também.",
+      "start": 99.12,
+      "end": 100.2,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-63",
+      "kind": "verse",
+      "sourceLine": 63,
+      "text": "Duas vozes.",
+      "start": 108.58,
+      "end": 110.68,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.873
+      }
+    },
+    {
+      "id": "line-64",
+      "kind": "verse",
+      "sourceLine": 64,
+      "text": "Um nome.",
+      "start": 110.88,
+      "end": 111.66,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.942
+      }
+    },
+    {
+      "id": "line-65",
+      "kind": "verse",
+      "sourceLine": 65,
+      "text": "Um corpo",
+      "start": 111.86,
+      "end": 112.52,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.949
+      }
+    },
+    {
+      "id": "line-66",
+      "kind": "verse",
+      "sourceLine": 66,
+      "text": "que não esqueceu.",
+      "start": 112.52,
+      "end": 115.08,
+      "voice": "BELLINI",
+      "section": "section-29",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.907
+      }
+    },
+    {
+      "id": "line-69",
+      "kind": "verse",
+      "sourceLine": 69,
+      "text": "Você passou a vida inteira",
+      "start": 125.03999999999999,
+      "end": 127.82,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "VERSO II — BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "contextual_secondary_exact_match",
+        "score": 0.834
+      }
+    },
+    {
+      "id": "line-70",
+      "kind": "verse",
+      "sourceLine": 70,
+      "text": "tentando carregar todos.",
+      "start": 127.82,
+      "end": 130.24,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "VERSO II — BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "contextual_secondary_exact_match",
+        "score": 0.896
+      }
+    },
+    {
+      "id": "line-71",
+      "kind": "verse",
+      "sourceLine": 71,
+      "text": "Como se cair junto deles",
+      "start": 130.24,
+      "end": 133.56,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "VERSO II — BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "contextual_secondary_exact_match",
+        "score": 0.885
+      }
+    },
+    {
+      "id": "line-72",
+      "kind": "verse",
+      "sourceLine": 72,
+      "text": "fosse mais gentil",
+      "start": 133.56,
+      "end": 135.46,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "VERSO II — BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "contextual_secondary_exact_match",
+        "score": 0.912
+      }
+    },
+    {
+      "id": "line-73",
+      "kind": "verse",
+      "sourceLine": 73,
+      "text": "do que continuar.",
+      "start": 135.46,
+      "end": 137.16,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "VERSO II — BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "contextual_secondary_exact_match",
+        "score": 0.916
+      }
+    },
+    {
+      "id": "line-74",
+      "kind": "verse",
+      "sourceLine": 74,
+      "text": "Você chama isso de amor.",
+      "start": 137.58,
+      "end": 141.44,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "VERSO II — BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-77",
+      "kind": "verse",
+      "sourceLine": 77,
+      "text": "E não é?",
+      "start": 141.66,
+      "end": 142.32,
+      "voice": "SMOKE",
+      "section": "section-68",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-80",
+      "kind": "verse",
+      "sourceLine": 80,
+      "text": "É.",
+      "start": null,
+      "end": null,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "LOW_CONFIDENCE",
+        "reason": "competing_monotonic_assignment",
+        "score": 0.847
+      }
+    },
+    {
+      "id": "line-81",
+      "kind": "verse",
+      "sourceLine": 81,
+      "text": "Mas amor também é permanecer",
+      "start": 143.18,
+      "end": 145.31,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-82",
+      "kind": "verse",
+      "sourceLine": 82,
+      "text": "quando ficar vivo",
+      "start": 145.68,
+      "end": 147.22,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.762
+      }
+    },
+    {
+      "id": "line-83",
+      "kind": "verse",
+      "sourceLine": 83,
+      "text": "parece imperdoável.",
+      "start": 147.24,
+      "end": 149,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-86",
+      "kind": "verse",
+      "sourceLine": 86,
+      "text": "Você fala como se fosse fácil.",
+      "start": 149.68,
+      "end": 152.7,
+      "voice": "SMOKE",
+      "section": "section-68",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "disputed_resolved_by_mix_and_windowed",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-89",
+      "kind": "verse",
+      "sourceLine": 89,
+      "text": "Eu nunca disse isso.",
+      "start": 152.7,
+      "end": 154.32,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.888
+      }
+    },
+    {
+      "id": "line-90",
+      "kind": "verse",
+      "sourceLine": 90,
+      "text": "Eu só aprendi",
+      "start": 154.32,
+      "end": 155.72,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.858
+      }
+    },
+    {
+      "id": "line-91",
+      "kind": "verse",
+      "sourceLine": 91,
+      "text": "a não pedir desculpas",
+      "start": 155.72,
+      "end": 157.72,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.891
+      }
+    },
+    {
+      "id": "line-92",
+      "kind": "verse",
+      "sourceLine": 92,
+      "text": "por continuar respirando.",
+      "start": 157.72,
+      "end": 160.5,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-95",
+      "kind": "verse",
+      "sourceLine": 95,
+      "text": "Às vezes eu tenho medo de você.",
+      "start": 161.06,
+      "end": 163.96,
+      "voice": "SMOKE",
+      "section": "section-68",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.856
+      }
+    },
+    {
+      "id": "line-98",
+      "kind": "verse",
+      "sourceLine": 98,
+      "text": "Eu sei.",
+      "start": 163.96,
+      "end": 165.1,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.887
+      }
+    },
+    {
+      "id": "line-101",
+      "kind": "verse",
+      "sourceLine": 101,
+      "text": "Tenho medo de abrir os olhos",
+      "start": 165.1,
+      "end": 167.56,
+      "voice": "SMOKE",
+      "section": "section-68",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.869
+      }
+    },
+    {
+      "id": "line-102",
+      "kind": "verse",
+      "sourceLine": 102,
+      "text": "e não ser mais eu.",
+      "start": 167.56,
+      "end": 169.26,
+      "voice": "SMOKE",
+      "section": "section-68",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.862
+      }
+    },
+    {
+      "id": "line-105",
+      "kind": "verse",
+      "sourceLine": 105,
+      "text": "E eu tenho medo",
+      "start": 169.26,
+      "end": 170.7,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-106",
+      "kind": "verse",
+      "sourceLine": 106,
+      "text": "de abrir os olhos",
+      "start": 170.7,
+      "end": 172.12,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.941
+      }
+    },
+    {
+      "id": "line-107",
+      "kind": "verse",
+      "sourceLine": 107,
+      "text": "e você ter desistido.",
+      "start": 172.12,
+      "end": 175.32,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.917
+      }
+    },
+    {
+      "id": "line-109",
+      "kind": "pause",
+      "sourceLine": 109,
+      "text": "",
+      "start": null,
+      "end": null,
+      "voice": "INSTRUMENTAL",
+      "section": "section-68",
+      "annotations": [
+        "PAUSA"
+      ],
+      "confidence": {
+        "status": "UNRESOLVED",
+        "reason": "no_acoustic_pause_evidence"
+      }
+    },
+    {
+      "id": "line-112",
+      "kind": "verse",
+      "sourceLine": 112,
+      "text": "Você sente medo?",
+      "start": 175.32,
+      "end": 177.06,
+      "voice": "SMOKE",
+      "section": "section-68",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.921
+      }
+    },
+    {
+      "id": "line-115",
+      "kind": "verse",
+      "sourceLine": 115,
+      "text": "De perder você?",
+      "start": 177.06,
+      "end": 178.68,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.842
+      }
+    },
+    {
+      "id": "line-116",
+      "kind": "verse",
+      "sourceLine": 116,
+      "text": "Sempre.",
+      "start": 178.68,
+      "end": 180.14,
+      "voice": "BELLINI",
+      "section": "section-68",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.822
+      }
+    },
+    {
+      "id": "line-119",
+      "kind": "verse",
+      "sourceLine": 119,
+      "text": "Se o mundo levou tudo,",
+      "start": 180.14,
+      "end": 182.48,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "REFRÃO — AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.903
+      }
+    },
+    {
+      "id": "line-120",
+      "kind": "verse",
+      "sourceLine": 120,
+      "text": "não vai levar nossos nomes.",
+      "start": 182.66,
+      "end": 184.32,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "REFRÃO — AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.937
+      }
+    },
+    {
+      "id": "line-121",
+      "kind": "verse",
+      "sourceLine": 121,
+      "text": "Se arrancou nossas casas,",
+      "start": 184.32,
+      "end": 186,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "REFRÃO — AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.878
+      }
+    },
+    {
+      "id": "line-122",
+      "kind": "verse",
+      "sourceLine": 122,
+      "text": "não vai decidir quem somos.",
+      "start": 186.04,
+      "end": 187.58,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "REFRÃO — AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.939
+      }
+    },
+    {
+      "id": "line-123",
+      "kind": "verse",
+      "sourceLine": 123,
+      "text": "Se eu cair—",
+      "start": 187.58,
+      "end": 189,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "REFRÃO — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.667
+      }
+    },
+    {
+      "id": "line-126",
+      "kind": "verse",
+      "sourceLine": 126,
+      "text": "Eu levanto.",
+      "start": null,
+      "end": null,
+      "voice": "BELLINI",
+      "section": "section-118",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "UNRESOLVED",
+        "reason": "no_supported_word_span"
+      }
+    },
+    {
+      "id": "line-129",
+      "kind": "verse",
+      "sourceLine": 129,
+      "text": "Se eu desaparecer—",
+      "start": 189.7,
+      "end": 192.94,
+      "voice": "BELLINI",
+      "section": "section-118",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.892
+      }
+    },
+    {
+      "id": "line-132",
+      "kind": "verse",
+      "sourceLine": 132,
+      "text": "Eu lembro.",
+      "start": 192.94,
+      "end": 195.02,
+      "voice": "SMOKE",
+      "section": "section-118",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.873
+      }
+    },
+    {
+      "id": "line-135",
+      "kind": "verse",
+      "sourceLine": 135,
+      "text": "E se não existir espaço",
+      "start": 195.02,
+      "end": 197.42,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.908
+      }
+    },
+    {
+      "id": "line-136",
+      "kind": "verse",
+      "sourceLine": 136,
+      "text": "para nós duas no amanhã,",
+      "start": 197.42,
+      "end": 199.9,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.878
+      }
+    },
+    {
+      "id": "line-137",
+      "kind": "verse",
+      "sourceLine": 137,
+      "text": "então faremos espaço",
+      "start": 199.9,
+      "end": 201.98,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.93
+      }
+    },
+    {
+      "id": "line-138",
+      "kind": "verse",
+      "sourceLine": 138,
+      "text": "dentro uma da outra.",
+      "start": 201.98,
+      "end": 203.7,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.914
+      }
+    },
+    {
+      "id": "line-139",
+      "kind": "verse",
+      "sourceLine": 139,
+      "text": "Não somos metade.",
+      "start": 203.7,
+      "end": 205.36,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.955
+      }
+    },
+    {
+      "id": "line-140",
+      "kind": "verse",
+      "sourceLine": 140,
+      "text": "Não somos resto.",
+      "start": 205.66,
+      "end": 207.04,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.95
+      }
+    },
+    {
+      "id": "line-141",
+      "kind": "verse",
+      "sourceLine": 141,
+      "text": "Não somos erro.",
+      "start": 207.04,
+      "end": 208.68,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-142",
+      "kind": "verse",
+      "sourceLine": 142,
+      "text": "Somos aquilo",
+      "start": 208.92,
+      "end": 210.16,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.954
+      }
+    },
+    {
+      "id": "line-143",
+      "kind": "verse",
+      "sourceLine": 143,
+      "text": "que continuou.",
+      "start": 210.52,
+      "end": 213,
+      "voice": "BOTH",
+      "section": "section-118",
+      "annotations": [
+        "AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_single_pass_strong",
+        "score": 0.79
+      }
+    },
+    {
+      "id": "line-146",
+      "kind": "verse",
+      "sourceLine": 146,
+      "text": "Eu queria voltar.",
+      "start": 215.66,
+      "end": 217.9,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "VERSO III — SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.881
+      }
+    },
+    {
+      "id": "line-149",
+      "kind": "verse",
+      "sourceLine": 149,
+      "text": "Para onde?",
+      "start": 217.94,
+      "end": 219.8,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-152",
+      "kind": "verse",
+      "sourceLine": 152,
+      "text": "Para antes.",
+      "start": 220.44,
+      "end": 221.68,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.917
+      }
+    },
+    {
+      "id": "line-153",
+      "kind": "verse",
+      "sourceLine": 153,
+      "text": "Antes das escolhas.",
+      "start": 221.98,
+      "end": 223.88,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.888
+      }
+    },
+    {
+      "id": "line-154",
+      "kind": "verse",
+      "sourceLine": 154,
+      "text": "Antes das mortes.",
+      "start": 223.98,
+      "end": 225.5,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.902
+      }
+    },
+    {
+      "id": "line-155",
+      "kind": "verse",
+      "sourceLine": 155,
+      "text": "Antes de aprender",
+      "start": 225.6,
+      "end": 227.02,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.919
+      }
+    },
+    {
+      "id": "line-156",
+      "kind": "verse",
+      "sourceLine": 156,
+      "text": "que salvar alguém",
+      "start": 227.02,
+      "end": 228.46,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.897
+      }
+    },
+    {
+      "id": "line-157",
+      "kind": "verse",
+      "sourceLine": 157,
+      "text": "às vezes significa perder outro.",
+      "start": 228.46,
+      "end": 231.2,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.851
+      }
+    },
+    {
+      "id": "line-160",
+      "kind": "verse",
+      "sourceLine": 160,
+      "text": "Esse lugar não existe mais.",
+      "start": 232.9,
+      "end": 235.28,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "contextual_secondary_exact_match",
+        "score": 0.864
+      }
+    },
+    {
+      "id": "line-163",
+      "kind": "verse",
+      "sourceLine": 163,
+      "text": "Eu sei.",
+      "start": 235.94,
+      "end": 237.14,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.879
+      }
+    },
+    {
+      "id": "line-166",
+      "kind": "verse",
+      "sourceLine": 166,
+      "text": "Então para de morrer",
+      "start": 237.14,
+      "end": 240.12,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.81
+      }
+    },
+    {
+      "id": "line-167",
+      "kind": "verse",
+      "sourceLine": 167,
+      "text": "tentando alcançá-lo.",
+      "start": 240.56,
+      "end": 242.28,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-170",
+      "kind": "verse",
+      "sourceLine": 170,
+      "text": "Você é cruel.",
+      "start": 242.28,
+      "end": 244.22,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.884
+      }
+    },
+    {
+      "id": "line-173",
+      "kind": "verse",
+      "sourceLine": 173,
+      "text": "Não.",
+      "start": 244.72,
+      "end": 244.9,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.893
+      }
+    },
+    {
+      "id": "line-174",
+      "kind": "verse",
+      "sourceLine": 174,
+      "text": "Cruel seria deixar você acreditar",
+      "start": 244.9,
+      "end": 248.44,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.871
+      }
+    },
+    {
+      "id": "line-175",
+      "kind": "verse",
+      "sourceLine": 175,
+      "text": "que ainda pode voltar.",
+      "start": 248.44,
+      "end": 250.58,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.853
+      }
+    },
+    {
+      "id": "line-178",
+      "kind": "verse",
+      "sourceLine": 178,
+      "text": "E o que sobra?",
+      "start": 251.20000000000002,
+      "end": 252.92,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.83
+      }
+    },
+    {
+      "id": "line-181",
+      "kind": "verse",
+      "sourceLine": 181,
+      "text": "Eu.",
+      "start": 253.24,
+      "end": 253.58,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.785
+      }
+    },
+    {
+      "id": "line-182",
+      "kind": "verse",
+      "sourceLine": 182,
+      "text": "Você.",
+      "start": 254.1,
+      "end": 254.68,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.913
+      }
+    },
+    {
+      "id": "line-183",
+      "kind": "verse",
+      "sourceLine": 183,
+      "text": "O próximo passo.",
+      "start": 255.16,
+      "end": 256.58,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.842
+      }
+    },
+    {
+      "id": "line-186",
+      "kind": "verse",
+      "sourceLine": 186,
+      "text": "Só isso?",
+      "start": 257.04,
+      "end": 257.8,
+      "voice": "SMOKE",
+      "section": "section-145",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.855
+      }
+    },
+    {
+      "id": "line-189",
+      "kind": "verse",
+      "sourceLine": 189,
+      "text": "Depois de tudo?",
+      "start": 257.8,
+      "end": 259.5,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.87
+      }
+    },
+    {
+      "id": "line-190",
+      "kind": "verse",
+      "sourceLine": 190,
+      "text": "Isso é muito.",
+      "start": 260.38,
+      "end": 261.58,
+      "voice": "BELLINI",
+      "section": "section-145",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_acoustic_energy_supported",
+        "score": 0.74
+      }
+    },
+    {
+      "id": "line-195",
+      "kind": "verse",
+      "sourceLine": 195,
+      "text": "Eu tenho medo",
+      "start": 262.42,
+      "end": 265.16,
+      "voice": "SMOKE",
+      "section": "section-192",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-196",
+      "kind": "verse",
+      "sourceLine": 196,
+      "text": "de me tornar você.",
+      "start": 265.16,
+      "end": 267.88,
+      "voice": "SMOKE",
+      "section": "section-192",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-199",
+      "kind": "verse",
+      "sourceLine": 199,
+      "text": "Eu tenho medo",
+      "start": 268.4,
+      "end": 270.36,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-200",
+      "kind": "verse",
+      "sourceLine": 200,
+      "text": "de você nunca entender quem eu sou.",
+      "start": 270.36,
+      "end": 275.62,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.865
+      }
+    },
+    {
+      "id": "line-203",
+      "kind": "verse",
+      "sourceLine": 203,
+      "text": "Você parece tão fria.",
+      "start": 275.62,
+      "end": 278.48,
+      "voice": "SMOKE",
+      "section": "section-192",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.91
+      }
+    },
+    {
+      "id": "line-206",
+      "kind": "verse",
+      "sourceLine": 206,
+      "text": "Porque alguém precisa segurar a lâmina",
+      "start": 278.48,
+      "end": 282.04,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.843
+      }
+    },
+    {
+      "id": "line-207",
+      "kind": "verse",
+      "sourceLine": 207,
+      "text": "quando suas mãos tremem.",
+      "start": 282.18,
+      "end": 284.48,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-210",
+      "kind": "verse",
+      "sourceLine": 210,
+      "text": "Você não sente?",
+      "start": 284.48,
+      "end": 286.06,
+      "voice": "SMOKE",
+      "section": "section-192",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.804
+      }
+    },
+    {
+      "id": "line-213",
+      "kind": "verse",
+      "sourceLine": 213,
+      "text": "Eu sinto tudo.",
+      "start": 286.42,
+      "end": 287.6,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.908
+      }
+    },
+    {
+      "id": "line-214",
+      "kind": "verse",
+      "sourceLine": 214,
+      "text": "Só não deixo tudo",
+      "start": 287.6,
+      "end": 289.36,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.865
+      }
+    },
+    {
+      "id": "line-215",
+      "kind": "verse",
+      "sourceLine": 215,
+      "text": "decidir por mim.",
+      "start": 289.36,
+      "end": 291.14,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.935
+      }
+    },
+    {
+      "id": "line-218",
+      "kind": "verse",
+      "sourceLine": 218,
+      "text": "Então por que você nunca chora?",
+      "start": 291.14,
+      "end": 294.72,
+      "voice": "SMOKE",
+      "section": "section-192",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-221",
+      "kind": "verse",
+      "sourceLine": 221,
+      "text": "Porque você já chora",
+      "start": 294.78,
+      "end": 297.34,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.899
+      }
+    },
+    {
+      "id": "line-222",
+      "kind": "verse",
+      "sourceLine": 222,
+      "text": "por nós duas.",
+      "start": 297.58,
+      "end": 298.82,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-225",
+      "kind": "verse",
+      "sourceLine": 225,
+      "text": "E quem chora por você?",
+      "start": 298.86,
+      "end": 302.44,
+      "voice": "SMOKE",
+      "section": "section-192",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.889
+      }
+    },
+    {
+      "id": "line-227",
+      "kind": "pause",
+      "sourceLine": 227,
+      "text": "",
+      "start": null,
+      "end": null,
+      "voice": "INSTRUMENTAL",
+      "section": "section-192",
+      "annotations": [
+        "LONGA PAUSA"
+      ],
+      "confidence": {
+        "status": "UNRESOLVED",
+        "reason": "no_acoustic_pause_evidence"
+      }
+    },
+    {
+      "id": "line-230",
+      "kind": "verse",
+      "sourceLine": 230,
+      "text": "Você.",
+      "start": 302.44,
+      "end": 307.3,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI — BAIXO"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-231",
+      "kind": "verse",
+      "sourceLine": 231,
+      "text": "Quando finalmente me enxergar.",
+      "start": 307.3,
+      "end": 308.92,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI — BAIXO"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.69
+      }
+    },
+    {
+      "id": "line-232",
+      "kind": "verse",
+      "sourceLine": 232,
+      "text": "Quando finalmente me enxergar.",
+      "start": null,
+      "end": null,
+      "voice": "BELLINI",
+      "section": "section-192",
+      "annotations": [
+        "BELLINI — BAIXO"
+      ],
+      "confidence": {
+        "status": "UNRESOLVED",
+        "reason": "no_supported_word_span"
+      }
+    },
+    {
+      "id": "line-235",
+      "kind": "verse",
+      "sourceLine": 235,
+      "text": "Se eu me perder—",
+      "start": 310.6,
+      "end": 312.54,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.92
+      }
+    },
+    {
+      "id": "line-236",
+      "kind": "verse",
+      "sourceLine": 236,
+      "text": "Eu digo seu nome.",
+      "start": 313.38,
+      "end": 316.28,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.878
+      }
+    },
+    {
+      "id": "line-237",
+      "kind": "verse",
+      "sourceLine": 237,
+      "text": "Se você esquecer—",
+      "start": 316.28,
+      "end": 319.38,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.852
+      }
+    },
+    {
+      "id": "line-238",
+      "kind": "verse",
+      "sourceLine": 238,
+      "text": "Eu conto nossa história.",
+      "start": 320.2,
+      "end": 323.14,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.848
+      }
+    },
+    {
+      "id": "line-239",
+      "kind": "verse",
+      "sourceLine": 239,
+      "text": "Se o mundo pedir",
+      "start": 323.14,
+      "end": 325.28000000000003,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.838
+      }
+    },
+    {
+      "id": "line-240",
+      "kind": "verse",
+      "sourceLine": 240,
+      "text": "mais uma parte de nós,",
+      "start": 325.86,
+      "end": 328,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.888
+      }
+    },
+    {
+      "id": "line-241",
+      "kind": "verse",
+      "sourceLine": 241,
+      "text": "dessa vez",
+      "start": 328,
+      "end": 328.92,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.797
+      }
+    },
+    {
+      "id": "line-242",
+      "kind": "verse",
+      "sourceLine": 242,
+      "text": "não entregaremos em silêncio.",
+      "start": 328.92,
+      "end": 331.42,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.861
+      }
+    },
+    {
+      "id": "line-243",
+      "kind": "verse",
+      "sourceLine": 243,
+      "text": "Eu fui a garota",
+      "start": 331.84,
+      "end": 333.76,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.889
+      }
+    },
+    {
+      "id": "line-244",
+      "kind": "verse",
+      "sourceLine": 244,
+      "text": "que quis salvar todos.",
+      "start": 333.84,
+      "end": 335.86,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-245",
+      "kind": "verse",
+      "sourceLine": 245,
+      "text": "Eu fui a mulher",
+      "start": 335.86,
+      "end": 336.94,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.893
+      }
+    },
+    {
+      "id": "line-246",
+      "kind": "verse",
+      "sourceLine": 246,
+      "text": "que aprendeu a sobreviver.",
+      "start": 336.94,
+      "end": 339.68,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.903
+      }
+    },
+    {
+      "id": "line-247",
+      "kind": "verse",
+      "sourceLine": 247,
+      "text": "E nenhuma de nós",
+      "start": 339.68,
+      "end": 341.54,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.853
+      }
+    },
+    {
+      "id": "line-248",
+      "kind": "verse",
+      "sourceLine": 248,
+      "text": "chegou inteira até aqui.",
+      "start": 341.54,
+      "end": 344.5,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.848
+      }
+    },
+    {
+      "id": "line-249",
+      "kind": "verse",
+      "sourceLine": 249,
+      "text": "Mas chegamos.",
+      "start": 344.6,
+      "end": 347.26,
+      "voice": "BOTH",
+      "section": "section-234",
+      "annotations": [
+        "REFRÃO FINAL — AS DUAS"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-252",
+      "kind": "verse",
+      "sourceLine": 252,
+      "text": "Bellini…",
+      "start": 348.5,
+      "end": 349.46,
+      "voice": "SMOKE",
+      "section": "section-234",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.744
+      }
+    },
+    {
+      "id": "line-255",
+      "kind": "verse",
+      "sourceLine": 255,
+      "text": "Smoke…",
+      "start": 350,
+      "end": 351.08,
+      "voice": "BELLINI",
+      "section": "section-234",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.815
+      }
+    },
+    {
+      "id": "line-258",
+      "kind": "verse",
+      "sourceLine": 258,
+      "text": "Você vai ficar?",
+      "start": 352.12,
+      "end": 353.46,
+      "voice": "SMOKE",
+      "section": "section-234",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.811
+      }
+    },
+    {
+      "id": "line-261",
+      "kind": "verse",
+      "sourceLine": 261,
+      "text": "Enquanto houver lugar em você.",
+      "start": 354.5,
+      "end": 356.38,
+      "voice": "BELLINI",
+      "section": "section-234",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "disputed_resolved_by_mix_and_windowed",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-264",
+      "kind": "verse",
+      "sourceLine": 264,
+      "text": "E se não houver?",
+      "start": 356.38,
+      "end": 357.92,
+      "voice": "SMOKE",
+      "section": "section-234",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.9
+      }
+    },
+    {
+      "id": "line-267",
+      "kind": "verse",
+      "sourceLine": 267,
+      "text": "Então eu faço.",
+      "start": 358.5,
+      "end": 360.34,
+      "voice": "BELLINI",
+      "section": "section-234",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.842
+      }
+    },
+    {
+      "id": "line-270",
+      "kind": "verse",
+      "sourceLine": 270,
+      "text": "Eya nai…",
+      "start": 360.34,
+      "end": 362.66,
+      "voice": "BOTH",
+      "section": "section-269",
+      "annotations": [
+        "OUTRO — AS DUAS + CORO"
+      ],
+      "choir": true,
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-271",
+      "kind": "verse",
+      "sourceLine": 271,
+      "text": "Uma acorda.",
+      "start": 362.66,
+      "end": 364.14,
+      "voice": "BOTH",
+      "section": "section-269",
+      "annotations": [
+        "OUTRO — AS DUAS + CORO"
+      ],
+      "choir": true,
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-272",
+      "kind": "verse",
+      "sourceLine": 272,
+      "text": "A outra permanece.",
+      "start": 364.4,
+      "end": 366.46,
+      "voice": "BOTH",
+      "section": "section-269",
+      "annotations": [
+        "OUTRO — AS DUAS + CORO"
+      ],
+      "choir": true,
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-273",
+      "kind": "verse",
+      "sourceLine": 273,
+      "text": "Eya nai…",
+      "start": 367.56,
+      "end": 369.46,
+      "voice": "BOTH",
+      "section": "section-269",
+      "annotations": [
+        "OUTRO — AS DUAS + CORO"
+      ],
+      "choir": true,
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "windowed_dual_pass_agree",
+        "score": 0.86
+      }
+    },
+    {
+      "id": "line-274",
+      "kind": "verse",
+      "sourceLine": 274,
+      "text": "Uma lembra.",
+      "start": 369.46,
+      "end": 370.98,
+      "voice": "BOTH",
+      "section": "section-269",
+      "annotations": [
+        "OUTRO — AS DUAS + CORO"
+      ],
+      "choir": true,
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "exact_recognized_words",
+        "score": 0.928
+      }
+    },
+    {
+      "id": "line-275",
+      "kind": "verse",
+      "sourceLine": 275,
+      "text": "A outra suporta.",
+      "start": 370.98,
+      "end": 372.56,
+      "voice": "BOTH",
+      "section": "section-269",
+      "annotations": [
+        "OUTRO — AS DUAS + CORO"
+      ],
+      "choir": true,
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "disputed_resolved_by_mix_and_windowed",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-278",
+      "kind": "verse",
+      "sourceLine": 278,
+      "text": "Talvez eu não precise",
+      "start": 373.92,
+      "end": 376.58,
+      "voice": "SMOKE",
+      "section": "section-269",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.843
+      }
+    },
+    {
+      "id": "line-279",
+      "kind": "verse",
+      "sourceLine": 279,
+      "text": "voltar a ser quem eu era.",
+      "start": 376.58,
+      "end": 380.36,
+      "voice": "SMOKE",
+      "section": "section-269",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-282",
+      "kind": "verse",
+      "sourceLine": 282,
+      "text": "Não.",
+      "start": 380.36,
+      "end": 381.16,
+      "voice": "BELLINI",
+      "section": "section-269",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "auxiliary_windowed_corroborated",
+        "score": 0.8
+      }
+    },
+    {
+      "id": "line-285",
+      "kind": "verse",
+      "sourceLine": 285,
+      "text": "Talvez eu só precise",
+      "start": 381.16,
+      "end": 382.92,
+      "voice": "SMOKE",
+      "section": "section-269",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "disputed_resolved_by_mix_and_windowed",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-286",
+      "kind": "verse",
+      "sourceLine": 286,
+      "text": "descobrir quem somos agora.",
+      "start": 382.92,
+      "end": 385.42,
+      "voice": "SMOKE",
+      "section": "section-269",
+      "annotations": [
+        "SMOKE"
+      ],
+      "confidence": {
+        "status": "HIGH_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.927
+      }
+    },
+    {
+      "id": "line-289",
+      "kind": "verse",
+      "sourceLine": 289,
+      "text": "Agora você entendeu.",
+      "start": 385.42,
+      "end": 388.62,
+      "voice": "BELLINI",
+      "section": "section-269",
+      "annotations": [
+        "BELLINI"
+      ],
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "disputed_resolved_by_mix_and_windowed",
+        "score": 0.89
+      }
+    },
+    {
+      "id": "line-292",
+      "kind": "verse",
+      "sourceLine": 292,
+      "text": "Nós ainda estamos aqui.",
+      "start": 391.08,
+      "end": 393.78,
+      "voice": "BOTH",
+      "section": "section-269",
+      "annotations": [
+        "AS DUAS — SUSSURRANDO"
+      ],
+      "finale": true,
+      "confidence": {
+        "status": "MEDIUM_CONFIDENCE",
+        "reason": "asr_boundaries_agree",
+        "score": 0.821
+      }
+    }
+  ],
+  "transcript": [
+    {
+      "kind": "section",
+      "text": "[INTRO — SMOKE, SUSSURRANDO]",
+      "sourceLine": 1,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu lembro…",
+      "sourceLine": 2,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Mesmo quando dói.",
+      "sourceLine": 3,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Mesmo quando eu queria",
+      "sourceLine": 4,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "não lembrar.",
+      "sourceLine": 5,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 6,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI — DISTANTE]",
+      "sourceLine": 7,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Então deixa comigo.",
+      "sourceLine": 8,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 9,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 10,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Quem está aí?",
+      "sourceLine": 11,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 12,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 13,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Você sabe.",
+      "sourceLine": 14,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Sempre soube.",
+      "sourceLine": 15,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 16,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 17,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Não.",
+      "sourceLine": 18,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 19,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 20,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Diga meu nome.",
+      "sourceLine": 21,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 22,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 23,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Bellini…",
+      "sourceLine": 24,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 25,
+      "voice": "SMOKE",
+      "section": "section-1"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 26,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "verse",
+      "text": "Finalmente.",
+      "sourceLine": 27,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 28,
+      "voice": "BELLINI",
+      "section": "section-1"
+    },
+    {
+      "kind": "section",
+      "text": "[VERSO I — SMOKE]",
+      "sourceLine": 29,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu achei que sobreviver",
+      "sourceLine": 30,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "significava continuar sendo eu.",
+      "sourceLine": 31,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Guardar meus gestos,",
+      "sourceLine": 32,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "minha voz,",
+      "sourceLine": 33,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "meus nomes,",
+      "sourceLine": 34,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "como se tudo pudesse atravessar o fim",
+      "sourceLine": 35,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "sem mudar.",
+      "sourceLine": 36,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Mas quando olho para minhas mãos",
+      "sourceLine": 37,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "às vezes não reconheço quem escolheu.",
+      "sourceLine": 38,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Quando olho no espelho",
+      "sourceLine": 39,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "há alguém me olhando de volta.",
+      "sourceLine": 40,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 41,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 42,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu.",
+      "sourceLine": 43,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 44,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 45,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Você.",
+      "sourceLine": 46,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 47,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 48,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Nós.",
+      "sourceLine": 49,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 50,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 51,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Não diga isso.",
+      "sourceLine": 52,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 53,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 54,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Por quê?",
+      "sourceLine": 55,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Porque parece verdade?",
+      "sourceLine": 56,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 57,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 58,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Porque eu ainda estou aqui.",
+      "sourceLine": 59,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 60,
+      "voice": "SMOKE",
+      "section": "section-29"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 61,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu também.",
+      "sourceLine": 62,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Duas vozes.",
+      "sourceLine": 63,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Um nome.",
+      "sourceLine": 64,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "Um corpo",
+      "sourceLine": 65,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "verse",
+      "text": "que não esqueceu.",
+      "sourceLine": 66,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 67,
+      "voice": "BELLINI",
+      "section": "section-29"
+    },
+    {
+      "kind": "section",
+      "text": "[VERSO II — BELLINI]",
+      "sourceLine": 68,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Você passou a vida inteira",
+      "sourceLine": 69,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "tentando carregar todos.",
+      "sourceLine": 70,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Como se cair junto deles",
+      "sourceLine": 71,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "fosse mais gentil",
+      "sourceLine": 72,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "do que continuar.",
+      "sourceLine": 73,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Você chama isso de amor.",
+      "sourceLine": 74,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 75,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 76,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "E não é?",
+      "sourceLine": 77,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 78,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 79,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "É.",
+      "sourceLine": 80,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Mas amor também é permanecer",
+      "sourceLine": 81,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "quando ficar vivo",
+      "sourceLine": 82,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "parece imperdoável.",
+      "sourceLine": 83,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 84,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 85,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Você fala como se fosse fácil.",
+      "sourceLine": 86,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 87,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 88,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu nunca disse isso.",
+      "sourceLine": 89,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu só aprendi",
+      "sourceLine": 90,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "a não pedir desculpas",
+      "sourceLine": 91,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "por continuar respirando.",
+      "sourceLine": 92,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 93,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 94,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Às vezes eu tenho medo de você.",
+      "sourceLine": 95,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 96,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 97,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu sei.",
+      "sourceLine": 98,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 99,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 100,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Tenho medo de abrir os olhos",
+      "sourceLine": 101,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "e não ser mais eu.",
+      "sourceLine": 102,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 103,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 104,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "E eu tenho medo",
+      "sourceLine": 105,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "de abrir os olhos",
+      "sourceLine": 106,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "e você ter desistido.",
+      "sourceLine": 107,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 108,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[PAUSA]",
+      "sourceLine": 109,
+      "voice": "INSTRUMENTAL",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 110,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 111,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Você sente medo?",
+      "sourceLine": 112,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 113,
+      "voice": "SMOKE",
+      "section": "section-68"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 114,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "De perder você?",
+      "sourceLine": 115,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "verse",
+      "text": "Sempre.",
+      "sourceLine": 116,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 117,
+      "voice": "BELLINI",
+      "section": "section-68"
+    },
+    {
+      "kind": "section",
+      "text": "[REFRÃO — AS DUAS]",
+      "sourceLine": 118,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Se o mundo levou tudo,",
+      "sourceLine": 119,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "não vai levar nossos nomes.",
+      "sourceLine": 120,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Se arrancou nossas casas,",
+      "sourceLine": 121,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "não vai decidir quem somos.",
+      "sourceLine": 122,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Se eu cair—",
+      "sourceLine": 123,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 124,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 125,
+      "voice": "BELLINI",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu levanto.",
+      "sourceLine": 126,
+      "voice": "BELLINI",
+      "section": "section-118"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 127,
+      "voice": "BELLINI",
+      "section": "section-118"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 128,
+      "voice": "BELLINI",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Se eu desaparecer—",
+      "sourceLine": 129,
+      "voice": "BELLINI",
+      "section": "section-118"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 130,
+      "voice": "BELLINI",
+      "section": "section-118"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 131,
+      "voice": "SMOKE",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu lembro.",
+      "sourceLine": 132,
+      "voice": "SMOKE",
+      "section": "section-118"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 133,
+      "voice": "SMOKE",
+      "section": "section-118"
+    },
+    {
+      "kind": "direction",
+      "text": "[AS DUAS]",
+      "sourceLine": 134,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "E se não existir espaço",
+      "sourceLine": 135,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "para nós duas no amanhã,",
+      "sourceLine": 136,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "então faremos espaço",
+      "sourceLine": 137,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "dentro uma da outra.",
+      "sourceLine": 138,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Não somos metade.",
+      "sourceLine": 139,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Não somos resto.",
+      "sourceLine": 140,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Não somos erro.",
+      "sourceLine": 141,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "Somos aquilo",
+      "sourceLine": 142,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "verse",
+      "text": "que continuou.",
+      "sourceLine": 143,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 144,
+      "voice": "BOTH",
+      "section": "section-118"
+    },
+    {
+      "kind": "section",
+      "text": "[VERSO III — SMOKE]",
+      "sourceLine": 145,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu queria voltar.",
+      "sourceLine": 146,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 147,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 148,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Para onde?",
+      "sourceLine": 149,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 150,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 151,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Para antes.",
+      "sourceLine": 152,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Antes das escolhas.",
+      "sourceLine": 153,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Antes das mortes.",
+      "sourceLine": 154,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Antes de aprender",
+      "sourceLine": 155,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "que salvar alguém",
+      "sourceLine": 156,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "às vezes significa perder outro.",
+      "sourceLine": 157,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 158,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 159,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Esse lugar não existe mais.",
+      "sourceLine": 160,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 161,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 162,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu sei.",
+      "sourceLine": 163,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 164,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 165,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Então para de morrer",
+      "sourceLine": 166,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "tentando alcançá-lo.",
+      "sourceLine": 167,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 168,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 169,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Você é cruel.",
+      "sourceLine": 170,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 171,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 172,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Não.",
+      "sourceLine": 173,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Cruel seria deixar você acreditar",
+      "sourceLine": 174,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "que ainda pode voltar.",
+      "sourceLine": 175,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 176,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 177,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "E o que sobra?",
+      "sourceLine": 178,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 179,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 180,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu.",
+      "sourceLine": 181,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Você.",
+      "sourceLine": 182,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "O próximo passo.",
+      "sourceLine": 183,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 184,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 185,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Só isso?",
+      "sourceLine": 186,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 187,
+      "voice": "SMOKE",
+      "section": "section-145"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 188,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Depois de tudo?",
+      "sourceLine": 189,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "verse",
+      "text": "Isso é muito.",
+      "sourceLine": 190,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 191,
+      "voice": "BELLINI",
+      "section": "section-145"
+    },
+    {
+      "kind": "section",
+      "text": "[PONTE — ALTERNANDO]",
+      "sourceLine": 192,
+      "voice": "",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 193,
+      "voice": "",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 194,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu tenho medo",
+      "sourceLine": 195,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "de me tornar você.",
+      "sourceLine": 196,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 197,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 198,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu tenho medo",
+      "sourceLine": 199,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "de você nunca entender quem eu sou.",
+      "sourceLine": 200,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 201,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 202,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Você parece tão fria.",
+      "sourceLine": 203,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 204,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 205,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Porque alguém precisa segurar a lâmina",
+      "sourceLine": 206,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "quando suas mãos tremem.",
+      "sourceLine": 207,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 208,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 209,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Você não sente?",
+      "sourceLine": 210,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 211,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 212,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu sinto tudo.",
+      "sourceLine": 213,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Só não deixo tudo",
+      "sourceLine": 214,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "decidir por mim.",
+      "sourceLine": 215,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 216,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 217,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Então por que você nunca chora?",
+      "sourceLine": 218,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 219,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 220,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Porque você já chora",
+      "sourceLine": 221,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "por nós duas.",
+      "sourceLine": 222,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 223,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 224,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "E quem chora por você?",
+      "sourceLine": 225,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 226,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[LONGA PAUSA]",
+      "sourceLine": 227,
+      "voice": "INSTRUMENTAL",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 228,
+      "voice": "SMOKE",
+      "section": "section-192"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI — BAIXO]",
+      "sourceLine": 229,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Você.",
+      "sourceLine": 230,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Quando finalmente me enxergar.",
+      "sourceLine": 231,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "verse",
+      "text": "Quando finalmente me enxergar.",
+      "sourceLine": 232,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 233,
+      "voice": "BELLINI",
+      "section": "section-192"
+    },
+    {
+      "kind": "section",
+      "text": "[REFRÃO FINAL — AS DUAS]",
+      "sourceLine": 234,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Se eu me perder—",
+      "sourceLine": 235,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu digo seu nome.",
+      "sourceLine": 236,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Se você esquecer—",
+      "sourceLine": 237,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu conto nossa história.",
+      "sourceLine": 238,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Se o mundo pedir",
+      "sourceLine": 239,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "mais uma parte de nós,",
+      "sourceLine": 240,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "dessa vez",
+      "sourceLine": 241,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "não entregaremos em silêncio.",
+      "sourceLine": 242,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu fui a garota",
+      "sourceLine": 243,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "que quis salvar todos.",
+      "sourceLine": 244,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Eu fui a mulher",
+      "sourceLine": 245,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "que aprendeu a sobreviver.",
+      "sourceLine": 246,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "E nenhuma de nós",
+      "sourceLine": 247,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "chegou inteira até aqui.",
+      "sourceLine": 248,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Mas chegamos.",
+      "sourceLine": 249,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 250,
+      "voice": "BOTH",
+      "section": "section-234"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 251,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Bellini…",
+      "sourceLine": 252,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 253,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 254,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Smoke…",
+      "sourceLine": 255,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 256,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 257,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Você vai ficar?",
+      "sourceLine": 258,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 259,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 260,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Enquanto houver lugar em você.",
+      "sourceLine": 261,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 262,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 263,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "E se não houver?",
+      "sourceLine": 264,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 265,
+      "voice": "SMOKE",
+      "section": "section-234"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 266,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "verse",
+      "text": "Então eu faço.",
+      "sourceLine": 267,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 268,
+      "voice": "BELLINI",
+      "section": "section-234"
+    },
+    {
+      "kind": "section",
+      "text": "[OUTRO — AS DUAS + CORO]",
+      "sourceLine": 269,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Eya nai…",
+      "sourceLine": 270,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Uma acorda.",
+      "sourceLine": 271,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "A outra permanece.",
+      "sourceLine": 272,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Eya nai…",
+      "sourceLine": 273,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Uma lembra.",
+      "sourceLine": 274,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "A outra suporta.",
+      "sourceLine": 275,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 276,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 277,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Talvez eu não precise",
+      "sourceLine": 278,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "voltar a ser quem eu era.",
+      "sourceLine": 279,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 280,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 281,
+      "voice": "BELLINI",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Não.",
+      "sourceLine": 282,
+      "voice": "BELLINI",
+      "section": "section-269"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 283,
+      "voice": "BELLINI",
+      "section": "section-269"
+    },
+    {
+      "kind": "direction",
+      "text": "[SMOKE]",
+      "sourceLine": 284,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Talvez eu só precise",
+      "sourceLine": 285,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "descobrir quem somos agora.",
+      "sourceLine": 286,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 287,
+      "voice": "SMOKE",
+      "section": "section-269"
+    },
+    {
+      "kind": "direction",
+      "text": "[BELLINI]",
+      "sourceLine": 288,
+      "voice": "BELLINI",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Agora você entendeu.",
+      "sourceLine": 289,
+      "voice": "BELLINI",
+      "section": "section-269"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 290,
+      "voice": "BELLINI",
+      "section": "section-269"
+    },
+    {
+      "kind": "direction",
+      "text": "[AS DUAS — SUSSURRANDO]",
+      "sourceLine": 291,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "verse",
+      "text": "Nós ainda estamos aqui.",
+      "sourceLine": 292,
+      "voice": "BOTH",
+      "section": "section-269"
+    },
+    {
+      "kind": "blank",
+      "text": "",
+      "sourceLine": 293,
+      "voice": "BOTH",
+      "section": "section-269"
+    }
+  ]
+}

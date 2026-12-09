@@ -2,9 +2,26 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <script>(function(){const isHome = false;
+
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var mode = null;
+        try {
+          mode = window.localStorage.getItem('ww_experience_mode');
+        } catch (e) {}
+        if (mode !== 'cinematic' && mode !== 'balanced' && mode !== 'reduced') {
+          mode = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'cinematic';
+        }
+        root.dataset.wwMode = mode;
+        var seen = false;
+        try {
+          seen = Boolean(window.sessionStorage.getItem('ww_boot_seen'));
+        } catch (e) {}
+        root.dataset.wwBoot = isHome && !seen && mode !== 'reduced' ? 'active' : 'off';
+      })();
+    })();</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Sydney Smoke — WHITEWAKE</title>
     <meta name="description" content="Sydney Smoke é a protagonista Elyren de WHITEWAKE. Conheça sua identidade, estudos visuais e a manifestação de fumaça branca.">
@@ -31,8 +48,11 @@
     <link rel="icon" href="/assets/images/icon.png" type="image/png">
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whitewake.github.io/#organization","name":"WHITEWAKE","url":"https://whitewake.github.io/","logo":"https://whitewake.github.io/assets/images/whitewake-wordmark.png","sameAs":["https://github.com/WHITEWAKE","https://whitewake.notion.site/WHITEWAKE-OFFICIAL-ARCHIVE-42426126ca5681f69dcbeb5d3a07afa1","https://medium.com/@whitewakeofficial","https://www.pinterest.com/whitewakeofficial/"],"email":"whitewakeofficial@gmail.com"},{"@type":"WebSite","@id":"https://whitewake.github.io/#website","url":"https://whitewake.github.io/","name":"WHITEWAKE","publisher":{"@id":"https://whitewake.github.io/#organization"},"inLanguage":["pt-BR","en","ru"]},{"@type":"WebPage","@id":"https://whitewake.github.io/sydney-smoke.html#page","url":"https://whitewake.github.io/sydney-smoke.html","name":"Sydney Smoke — WHITEWAKE","description":"Sydney Smoke é a protagonista Elyren de WHITEWAKE. Conheça sua identidade, estudos visuais e a manifestação de fumaça branca.","inLanguage":"pt-BR","isPartOf":{"@id":"https://whitewake.github.io/#website"}},{"@type":"Thing","@id":"https://whitewake.github.io/sydney-smoke.html#character","name":"Sydney Smoke","description":"Personagem ficcional protagonista de WHITEWAKE.","image":"https://whitewake.github.io/assets/images/sydney.webp","url":"https://whitewake.github.io/sydney-smoke.html","sameAs":"https://whitewake.notion.site/Sydney-Smoke-42426126ca5681d8a67bdd7ef92f8a81"}]}</script><link rel="stylesheet" href="/assets/_astro/BaseLayout.8iwZFPUg.css"></head>
-  <body>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whitewake.github.io/#organization","name":"WHITEWAKE","url":"https://whitewake.github.io/","logo":"https://whitewake.github.io/assets/images/whitewake-wordmark.png","sameAs":["https://github.com/WHITEWAKE","https://whitewake.notion.site/WHITEWAKE-OFFICIAL-ARCHIVE-42426126ca5681f69dcbeb5d3a07afa1","https://medium.com/@whitewakeofficial","https://www.pinterest.com/whitewakeofficial/"],"email":"whitewakeofficial@gmail.com"},{"@type":"WebSite","@id":"https://whitewake.github.io/#website","url":"https://whitewake.github.io/","name":"WHITEWAKE","publisher":{"@id":"https://whitewake.github.io/#organization"},"inLanguage":["pt-BR","en","ru"]},{"@type":"WebPage","@id":"https://whitewake.github.io/sydney-smoke.html#page","url":"https://whitewake.github.io/sydney-smoke.html","name":"Sydney Smoke — WHITEWAKE","description":"Sydney Smoke é a protagonista Elyren de WHITEWAKE. Conheça sua identidade, estudos visuais e a manifestação de fumaça branca.","inLanguage":"pt-BR","isPartOf":{"@id":"https://whitewake.github.io/#website"}},{"@type":"Thing","@id":"https://whitewake.github.io/sydney-smoke.html#character","name":"Sydney Smoke","description":"Personagem ficcional protagonista de WHITEWAKE.","image":"https://whitewake.github.io/assets/images/sydney.webp","url":"https://whitewake.github.io/sydney-smoke.html","sameAs":"https://whitewake.notion.site/Sydney-Smoke-42426126ca5681d8a67bdd7ef92f8a81"}]}</script><link rel="stylesheet" href="/assets/_astro/BaseLayout.DQxNrN2f.css"></head>
+  <body data-page-theme="sydney-smoke">
+    <div id="ww-scroll-progress" class="ww-scroll-progress" aria-hidden="true"></div>
+    <canvas id="ww-ambient-canvas" class="ww-ambient-canvas" aria-hidden="true"></canvas>
+    
     <a class="ww-skip" href="#main">Pular para o conteúdo</a>
     <div data-scroll-sentinel aria-hidden="true" style="position:absolute;top:0;height:1px;width:1px;pointer-events:none;">
     </div>
@@ -62,6 +82,26 @@
     </nav>
 
     <div class="ww-header-end">
+      <div class="ww-exp-controls">
+        <div class="ww-mode-group" role="group" aria-label="Intensidade visual">
+          <button type="button" class="ww-mode-btn" data-exp-mode="cinematic" aria-pressed="true">
+            CINEMATIC
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="balanced" aria-pressed="false">
+            BALANCED
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="reduced" aria-pressed="false">
+            REDUCED
+          </button>
+        </div>
+
+        <button type="button" class="ww-sound-btn" data-sound-toggle data-label-on="Ativar som sutil de interface" data-label-off="Silenciar som de interface" aria-pressed="false" aria-label="Ativar som sutil de interface" title="Ativar som sutil de interface">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label="Selecionar idioma">
         <a class="ww-lang-link" href="/sydney-smoke.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT — Português (Brasil)" aria-current="true" data-locale-switch="pt-BR">
               PT
@@ -115,6 +155,25 @@
     </nav>
 
     <div class="ww-drawer-footer">
+      <div class="ww-drawer-controls">
+        <div class="ww-mode-group" role="group" aria-label="Intensidade visual">
+          <button type="button" class="ww-mode-btn" data-exp-mode="cinematic" aria-pressed="true">
+            CINEMATIC
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="balanced" aria-pressed="false">
+            BALANCED
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="reduced" aria-pressed="false">
+            REDUCED
+          </button>
+        </div>
+        <button type="button" class="ww-sound-btn" data-sound-toggle data-label-on="Ativar som sutil de interface" data-label-off="Silenciar som de interface" aria-pressed="false" aria-label="Ativar som sutil de interface" title="Ativar som sutil de interface">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label="Selecionar idioma">
         <a class="ww-lang-link" href="/sydney-smoke.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT — Português (Brasil)" aria-current="true" data-locale-switch="pt-BR">
               PT
@@ -226,7 +285,7 @@
 
       <div class="ww-sheets-exhibit">
         <figure class="ww-sheet-plate" data-reveal="up" style="--stagger: 0;">
-                <button type="button" class="ww-sheet-media" data-lightbox-open data-art-src="/assets/images/img-03.webp" data-art-alt="Folha de estudo oficial detalhando o rosto, os olhos dracônicos vermelho-âmbar e as pequenas orelhas pontiagudas de Sydney Smoke" data-art-caption="Estudo de Traços Elyren — Olhos dracônicos vermelho-âmbar e orelhas pontiagudas em detalhe" data-art-width="1254" data-art-height="1254" aria-label="Ampliar obra: Estudo de Traços Elyren">
+                <button type="button" class="ww-sheet-media" data-lightbox-open data-art-src="/assets/images/img-03.webp" data-art-alt="Folha de estudo oficial detalhando o rosto, os olhos dracônicos vermelho-âmbar e as pequenas orelhas pontiagudas de Sydney Smoke" data-art-caption="Estudo de Traços Elyren — Olhos dracônicos vermelho-âmbar e orelhas pontiagudas em detalhe" data-art-width="1254" data-art-height="1254" data-art-mood="rgba(46, 48, 64, 0.52)" aria-label="Ampliar obra: Estudo de Traços Elyren">
                   <img src="/assets/images/responsive/img-03-640.webp" srcset="/assets/images/responsive/img-03-320.webp 320w, /assets/images/responsive/img-03-480.webp 480w, /assets/images/responsive/img-03-640.webp 640w, /assets/images/responsive/img-03-960.webp 960w, /assets/images/img-03.webp 1254w" sizes="(max-width: 800px) calc(100vw - 2rem), 580px" alt="Folha de estudo oficial detalhando o rosto, os olhos dracônicos vermelho-âmbar e as pequenas orelhas pontiagudas de Sydney Smoke" width="1254" height="1254" loading="lazy" decoding="async">
                   <span class="ww-zoom-cue" aria-hidden="true">↗</span>
                 </button>
@@ -236,7 +295,7 @@
                   <p style="margin-bottom: 0; font-size: 0.9rem;">Olhos dracônicos vermelho-âmbar e orelhas pontiagudas em detalhe</p>
                 </figcaption>
               </figure><figure class="ww-sheet-plate" data-reveal="up" style="--stagger: 1;">
-                <button type="button" class="ww-sheet-media" data-lightbox-open data-art-src="/assets/images/img-04.webp" data-art-alt="Folha oficial de referência de personagem mostrando Sydney Smoke em vistas frontal, lateral e posterior" data-art-caption="Folha de Referência — Três Vistas — Referência completa do traje branco e dourado com emblemas" data-art-width="1535" data-art-height="1024" aria-label="Ampliar obra: Folha de Referência — Três Vistas">
+                <button type="button" class="ww-sheet-media" data-lightbox-open data-art-src="/assets/images/img-04.webp" data-art-alt="Folha oficial de referência de personagem mostrando Sydney Smoke em vistas frontal, lateral e posterior" data-art-caption="Folha de Referência — Três Vistas — Referência completa do traje branco e dourado com emblemas" data-art-width="1535" data-art-height="1024" data-art-mood="rgba(72, 64, 52, 0.5)" aria-label="Ampliar obra: Folha de Referência — Três Vistas">
                   <img src="/assets/images/responsive/img-04-640.webp" srcset="/assets/images/responsive/img-04-320.webp 320w, /assets/images/responsive/img-04-480.webp 480w, /assets/images/responsive/img-04-640.webp 640w, /assets/images/responsive/img-04-960.webp 960w, /assets/images/img-04.webp 1535w" sizes="(max-width: 800px) calc(100vw - 2rem), 580px" alt="Folha oficial de referência de personagem mostrando Sydney Smoke em vistas frontal, lateral e posterior" width="1535" height="1024" loading="lazy" decoding="async">
                   <span class="ww-zoom-cue" aria-hidden="true">↗</span>
                 </button>
@@ -268,17 +327,73 @@
     <div class="ww-wrap">
       <div class="ww-section-head" data-reveal="up">
         <div>
-          <p class="ww-eyebrow">ESTUDOS SELECIONADOS</p>
-          <h2 id="sydney-visual-heading">Retratos e composições recentes</h2>
+          <p class="ww-eyebrow">COLEÇÃO VISUAL OFICIAL</p>
+          <h2 id="sydney-visual-heading">Ilustrações e estudos autorizados</h2>
+          <p style="margin-top: 0.6rem; margin-bottom: 0;">
+            Explore em detalhe cada retrato e composição preservando proporções e atmosfera originais.
+          </p>
         </div>
         <a class="ww-text-link" href="/galeria.html">
           Ver toda a galeria →
         </a>
       </div>
 
-      <div class="ww-gallery-preview-grid">
+      
+      <div class="ww-collection-stage" data-collection-stage data-reveal="up" style="--ww-stage-mood: rgba(84, 70, 54, 0.54);">
+        <div class="ww-collection-viewport" data-collection-viewport>
+          <button type="button" class="ww-collection-main-btn" data-collection-fullscreen data-lightbox-open data-art-src="/assets/images/img-02.webp" data-art-alt="Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados" data-art-caption="Traje Cerimonial — Retrato vertical de Sydney Smoke em uniforme branco, preto e dourado" data-art-width="1087" data-art-height="1447" data-art-mood="rgba(84, 70, 54, 0.54)" aria-label="Abrir em tela cheia: Traje Cerimonial">
+            <img data-collection-img src="/assets/images/responsive/img-02-960.webp" srcset="/assets/images/responsive/img-02-320.webp 320w, /assets/images/responsive/img-02-480.webp 480w, /assets/images/responsive/img-02-640.webp 640w, /assets/images/responsive/img-02-960.webp 960w, /assets/images/img-02.webp 1087w" sizes="(max-width: 800px) 92vw, 720px" alt="Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados" width="1087" height="1447" decoding="async">
+          </button>
+        </div>
+
+        <div class="ww-collection-bar">
+          <div class="ww-collection-caption-wrap">
+            <span class="ww-gallery-code" data-collection-tag>02 / RETRATO</span>
+            <h3 data-collection-title>Traje Cerimonial</h3>
+            <p class="ww-meta-note" style="margin: 0;" data-collection-caption>
+              Retrato vertical de Sydney Smoke em uniforme branco, preto e dourado
+            </p>
+          </div>
+
+          <div class="ww-collection-controls">
+            <span class="ww-meta-note" data-collection-counter>
+              1 / 9
+            </span>
+            <button type="button" class="ww-lightbox-btn" data-collection-prev aria-label="Ilustração anterior">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button type="button" class="ww-lightbox-btn" data-collection-next aria-label="Próxima ilustração">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ww-collection-strip" role="group" aria-label="Retratos e composições recentes">
+          <button type="button" class="ww-collection-thumb" data-collection-thumb="0" data-item-src="/assets/images/responsive/img-02-960.webp" data-item-srcset="/assets/images/responsive/img-02-320.webp 320w, /assets/images/responsive/img-02-480.webp 480w, /assets/images/responsive/img-02-640.webp 640w, /assets/images/responsive/img-02-960.webp 960w, /assets/images/img-02.webp 1087w" data-item-full="/assets/images/img-02.webp" data-item-width="1087" data-item-height="1447" data-item-tag="02 / RETRATO" data-item-title="Traje Cerimonial" data-item-caption="Retrato vertical de Sydney Smoke em uniforme branco, preto e dourado" data-item-alt="Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados" data-item-mood="rgba(84, 70, 54, 0.54)" aria-pressed="true" aria-label="Traje Cerimonial">
+                  <img src="/assets/images/responsive/img-02-320.webp" alt="" width="1087" height="1447" style="object-position: 50% 15%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="1" data-item-src="/assets/images/responsive/img-07-960.webp" data-item-srcset="/assets/images/responsive/img-07-320.webp 320w, /assets/images/responsive/img-07-480.webp 480w, /assets/images/responsive/img-07-640.webp 640w, /assets/images/responsive/img-07-960.webp 960w, /assets/images/img-07.webp 1087w" data-item-full="/assets/images/img-07.webp" data-item-width="1087" data-item-height="1447" data-item-tag="07 / FIGURINO URBANO" data-item-title="Jaqueta Preta e Âmbar" data-item-caption="Sydney Smoke em vestimenta urbana sentada em degraus externos" data-item-alt="Ilustração oficial de Sydney Smoke usando jaqueta preta com detalhes amarelos sentada ao ar livre diante de edifícios modernos" data-item-mood="rgba(82, 62, 38, 0.54)" aria-pressed="false" aria-label="Jaqueta Preta e Âmbar">
+                  <img src="/assets/images/responsive/img-07-320.webp" alt="" width="1087" height="1447" style="object-position: 50% 14%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="2" data-item-src="/assets/images/responsive/img-08-960.webp" data-item-srcset="/assets/images/responsive/img-08-320.webp 320w, /assets/images/responsive/img-08-480.webp 480w, /assets/images/responsive/img-08-640.webp 640w, /assets/images/responsive/img-08-960.webp 960w, /assets/images/img-08.webp 1087w" data-item-full="/assets/images/img-08.webp" data-item-width="1087" data-item-height="1447" data-item-tag="08 / FIGURINO" data-item-title="Traje Branco e Dourado na Escadaria" data-item-caption="Sydney Smoke de olhos fechados em saguão iluminado" data-item-alt="Ilustração oficial de Sydney Smoke vestindo traje branco e dourado parada em uma escadaria iluminada" data-item-mood="rgba(92, 78, 54, 0.52)" aria-pressed="false" aria-label="Traje Branco e Dourado na Escadaria">
+                  <img src="/assets/images/responsive/img-08-320.webp" alt="" width="1087" height="1447" style="object-position: 50% 14%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="3" data-item-src="/assets/images/responsive/img-10-960.webp" data-item-srcset="/assets/images/responsive/img-10-320.webp 320w, /assets/images/responsive/img-10-480.webp 480w, /assets/images/responsive/img-10-640.webp 640w, /assets/images/responsive/img-10-960.webp 960w, /assets/images/img-10.webp 1087w" data-item-full="/assets/images/img-10.webp" data-item-width="1087" data-item-height="1446" data-item-tag="10 / FIGURINO" data-item-title="Traje Azul-Petróleo e Laranja" data-item-caption="Sydney Smoke olhando por cima do ombro em passarela envidraçada" data-item-alt="Ilustração oficial de Sydney Smoke em passarela moderna envidraçada usando jaqueta azul-petróleo com detalhes em laranja" data-item-mood="rgba(38, 64, 72, 0.56)" aria-pressed="false" aria-label="Traje Azul-Petróleo e Laranja">
+                  <img src="/assets/images/responsive/img-10-320.webp" alt="" width="1087" height="1446" style="object-position: 50% 14%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="4" data-item-src="/assets/images/responsive/img-11-960.webp" data-item-srcset="/assets/images/responsive/img-11-320.webp 320w, /assets/images/responsive/img-11-480.webp 480w, /assets/images/responsive/img-11-640.webp 640w, /assets/images/responsive/img-11-960.webp 960w, /assets/images/img-11.webp 1086w" data-item-full="/assets/images/img-11.webp" data-item-width="1086" data-item-height="1448" data-item-tag="11 / RETRATO" data-item-title="Retrato em Saguão Monumental" data-item-caption="Sydney Smoke em traje branco e dourado diante de arcadas" data-item-alt="Retrato oficial de Sydney Smoke vestindo uniforme cerimonial branco, preto e dourado em interior monumental" data-item-mood="rgba(76, 62, 48, 0.54)" aria-pressed="false" aria-label="Retrato em Saguão Monumental">
+                  <img src="/assets/images/responsive/img-11-320.webp" alt="" width="1086" height="1448" style="object-position: 50% 15%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="5" data-item-src="/assets/images/responsive/img-12-960.webp" data-item-srcset="/assets/images/responsive/img-12-320.webp 320w, /assets/images/responsive/img-12-480.webp 480w, /assets/images/responsive/img-12-640.webp 640w, /assets/images/responsive/img-12-960.webp 960w, /assets/images/img-12.webp 1087w" data-item-full="/assets/images/img-12.webp" data-item-width="1087" data-item-height="1446" data-item-tag="12 / NOTURNO" data-item-title="Traços de Fumaça ao Crepúsculo" data-item-caption="Sydney Smoke em jaqueta branca e violeta cercada por fumaça branca" data-item-alt="Ilustração oficial de Sydney Smoke ao anoitecer usando jaqueta branca e roxa enquanto fios de fumaça branca se dispersam à sua volta" data-item-mood="rgba(58, 42, 82, 0.6)" aria-pressed="false" aria-label="Traços de Fumaça ao Crepúsculo">
+                  <img src="/assets/images/responsive/img-12-320.webp" alt="" width="1087" height="1446" style="object-position: 50% 14%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="6" data-item-src="/assets/images/responsive/img-06-960.webp" data-item-srcset="/assets/images/responsive/img-06-320.webp 320w, /assets/images/responsive/img-06-480.webp 480w, /assets/images/responsive/img-06-640.webp 640w, /assets/images/responsive/img-06-960.webp 960w, /assets/images/img-06.webp 1024w" data-item-full="/assets/images/img-06.webp" data-item-width="1024" data-item-height="1536" data-item-tag="06 / MANIFESTAÇÃO" data-item-title="Manifestação da Fumaça Branca" data-item-caption="Fios densos de fumaça branca emanando da mão direita elevada" data-item-alt="Ilustração oficial de Sydney Smoke evocando fios de fumaça branca na mão direita em traje branco e preto com trança dourada" data-item-mood="rgba(56, 54, 74, 0.58)" aria-pressed="false" aria-label="Manifestação da Fumaça Branca">
+                  <img src="/assets/images/responsive/img-06-320.webp" alt="" width="1024" height="1536" style="object-position: 50% 14%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="7" data-item-src="/assets/images/responsive/img-03-960.webp" data-item-srcset="/assets/images/responsive/img-03-320.webp 320w, /assets/images/responsive/img-03-480.webp 480w, /assets/images/responsive/img-03-640.webp 640w, /assets/images/responsive/img-03-960.webp 960w, /assets/images/img-03.webp 1254w" data-item-full="/assets/images/img-03.webp" data-item-width="1254" data-item-height="1254" data-item-tag="03 / ANATOMIA" data-item-title="Estudo de Traços Elyren" data-item-caption="Olhos dracônicos vermelho-âmbar e orelhas pontiagudas em detalhe" data-item-alt="Folha de estudo oficial detalhando o rosto, os olhos dracônicos vermelho-âmbar e as pequenas orelhas pontiagudas de Sydney Smoke" data-item-mood="rgba(46, 48, 64, 0.52)" aria-pressed="false" aria-label="Estudo de Traços Elyren">
+                  <img src="/assets/images/responsive/img-03-320.webp" alt="" width="1254" height="1254" style="object-position: 50% 50%;" loading="lazy" decoding="async">
+                </button><button type="button" class="ww-collection-thumb" data-collection-thumb="8" data-item-src="/assets/images/responsive/img-04-960.webp" data-item-srcset="/assets/images/responsive/img-04-320.webp 320w, /assets/images/responsive/img-04-480.webp 480w, /assets/images/responsive/img-04-640.webp 640w, /assets/images/responsive/img-04-960.webp 960w, /assets/images/img-04.webp 1535w" data-item-full="/assets/images/img-04.webp" data-item-width="1535" data-item-height="1024" data-item-tag="04 / REFERÊNCIA" data-item-title="Folha de Referência — Três Vistas" data-item-caption="Referência completa do traje branco e dourado com emblemas" data-item-alt="Folha oficial de referência de personagem mostrando Sydney Smoke em vistas frontal, lateral e posterior" data-item-mood="rgba(72, 64, 52, 0.5)" aria-pressed="false" aria-label="Folha de Referência — Três Vistas">
+                  <img src="/assets/images/responsive/img-04-320.webp" alt="" width="1535" height="1024" style="object-position: 50% 50%;" loading="lazy" decoding="async">
+                </button>
+        </div>
+      </div>
+
+      <div class="ww-gallery-preview-grid" style="margin-top: 2rem;">
         <figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 0;">
-                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-02.webp" data-art-alt="Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados" data-art-caption="Traje Cerimonial — Retrato vertical de Sydney Smoke em uniforme branco, preto e dourado" data-art-width="1087" data-art-height="1447" aria-label="Ampliar obra: Traje Cerimonial">
+                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-02.webp" data-art-alt="Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados" data-art-caption="Traje Cerimonial — Retrato vertical de Sydney Smoke em uniforme branco, preto e dourado" data-art-width="1087" data-art-height="1447" data-art-mood="rgba(84, 70, 54, 0.54)" aria-label="Ampliar obra: Traje Cerimonial">
                   <img src="/assets/images/responsive/img-02-640.webp" srcset="/assets/images/responsive/img-02-320.webp 320w, /assets/images/responsive/img-02-480.webp 480w, /assets/images/responsive/img-02-640.webp 640w, /assets/images/responsive/img-02-960.webp 960w, /assets/images/img-02.webp 1087w" sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px" alt="Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados" width="1087" height="1447" style="object-position: 50% 15%;" loading="lazy" decoding="async">
                   <span class="ww-zoom-cue" aria-hidden="true">↗</span>
                 </button>
@@ -287,7 +402,16 @@
                   <span class="ww-gallery-code">02 / RETRATO</span>
                 </figcaption>
               </figure><figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 1;">
-                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-08.webp" data-art-alt="Ilustração oficial de Sydney Smoke vestindo traje branco e dourado parada em uma escadaria iluminada" data-art-caption="Traje Branco e Dourado na Escadaria — Sydney Smoke de olhos fechados em saguão iluminado" data-art-width="1087" data-art-height="1447" aria-label="Ampliar obra: Traje Branco e Dourado na Escadaria">
+                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-07.webp" data-art-alt="Ilustração oficial de Sydney Smoke usando jaqueta preta com detalhes amarelos sentada ao ar livre diante de edifícios modernos" data-art-caption="Jaqueta Preta e Âmbar — Sydney Smoke em vestimenta urbana sentada em degraus externos" data-art-width="1087" data-art-height="1447" data-art-mood="rgba(82, 62, 38, 0.54)" aria-label="Ampliar obra: Jaqueta Preta e Âmbar">
+                  <img src="/assets/images/responsive/img-07-640.webp" srcset="/assets/images/responsive/img-07-320.webp 320w, /assets/images/responsive/img-07-480.webp 480w, /assets/images/responsive/img-07-640.webp 640w, /assets/images/responsive/img-07-960.webp 960w, /assets/images/img-07.webp 1087w" sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px" alt="Ilustração oficial de Sydney Smoke usando jaqueta preta com detalhes amarelos sentada ao ar livre diante de edifícios modernos" width="1087" height="1447" style="object-position: 50% 14%;" loading="lazy" decoding="async">
+                  <span class="ww-zoom-cue" aria-hidden="true">↗</span>
+                </button>
+                <figcaption>
+                  <span>Jaqueta Preta e Âmbar</span>
+                  <span class="ww-gallery-code">07 / FIGURINO URBANO</span>
+                </figcaption>
+              </figure><figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 2;">
+                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-08.webp" data-art-alt="Ilustração oficial de Sydney Smoke vestindo traje branco e dourado parada em uma escadaria iluminada" data-art-caption="Traje Branco e Dourado na Escadaria — Sydney Smoke de olhos fechados em saguão iluminado" data-art-width="1087" data-art-height="1447" data-art-mood="rgba(92, 78, 54, 0.52)" aria-label="Ampliar obra: Traje Branco e Dourado na Escadaria">
                   <img src="/assets/images/responsive/img-08-640.webp" srcset="/assets/images/responsive/img-08-320.webp 320w, /assets/images/responsive/img-08-480.webp 480w, /assets/images/responsive/img-08-640.webp 640w, /assets/images/responsive/img-08-960.webp 960w, /assets/images/img-08.webp 1087w" sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px" alt="Ilustração oficial de Sydney Smoke vestindo traje branco e dourado parada em uma escadaria iluminada" width="1087" height="1447" style="object-position: 50% 14%;" loading="lazy" decoding="async">
                   <span class="ww-zoom-cue" aria-hidden="true">↗</span>
                 </button>
@@ -295,8 +419,17 @@
                   <span>Traje Branco e Dourado na Escadaria</span>
                   <span class="ww-gallery-code">08 / FIGURINO</span>
                 </figcaption>
-              </figure><figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 2;">
-                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-11.webp" data-art-alt="Retrato oficial de Sydney Smoke vestindo uniforme cerimonial branco, preto e dourado em interior monumental" data-art-caption="Retrato em Saguão Monumental — Sydney Smoke em traje branco e dourado diante de arcadas" data-art-width="1086" data-art-height="1448" aria-label="Ampliar obra: Retrato em Saguão Monumental">
+              </figure><figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 3;">
+                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-10.webp" data-art-alt="Ilustração oficial de Sydney Smoke em passarela moderna envidraçada usando jaqueta azul-petróleo com detalhes em laranja" data-art-caption="Traje Azul-Petróleo e Laranja — Sydney Smoke olhando por cima do ombro em passarela envidraçada" data-art-width="1087" data-art-height="1446" data-art-mood="rgba(38, 64, 72, 0.56)" aria-label="Ampliar obra: Traje Azul-Petróleo e Laranja">
+                  <img src="/assets/images/responsive/img-10-640.webp" srcset="/assets/images/responsive/img-10-320.webp 320w, /assets/images/responsive/img-10-480.webp 480w, /assets/images/responsive/img-10-640.webp 640w, /assets/images/responsive/img-10-960.webp 960w, /assets/images/img-10.webp 1087w" sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px" alt="Ilustração oficial de Sydney Smoke em passarela moderna envidraçada usando jaqueta azul-petróleo com detalhes em laranja" width="1087" height="1446" style="object-position: 50% 14%;" loading="lazy" decoding="async">
+                  <span class="ww-zoom-cue" aria-hidden="true">↗</span>
+                </button>
+                <figcaption>
+                  <span>Traje Azul-Petróleo e Laranja</span>
+                  <span class="ww-gallery-code">10 / FIGURINO</span>
+                </figcaption>
+              </figure><figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 0;">
+                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-11.webp" data-art-alt="Retrato oficial de Sydney Smoke vestindo uniforme cerimonial branco, preto e dourado em interior monumental" data-art-caption="Retrato em Saguão Monumental — Sydney Smoke em traje branco e dourado diante de arcadas" data-art-width="1086" data-art-height="1448" data-art-mood="rgba(76, 62, 48, 0.54)" aria-label="Ampliar obra: Retrato em Saguão Monumental">
                   <img src="/assets/images/responsive/img-11-640.webp" srcset="/assets/images/responsive/img-11-320.webp 320w, /assets/images/responsive/img-11-480.webp 480w, /assets/images/responsive/img-11-640.webp 640w, /assets/images/responsive/img-11-960.webp 960w, /assets/images/img-11.webp 1086w" sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px" alt="Retrato oficial de Sydney Smoke vestindo uniforme cerimonial branco, preto e dourado em interior monumental" width="1086" height="1448" style="object-position: 50% 15%;" loading="lazy" decoding="async">
                   <span class="ww-zoom-cue" aria-hidden="true">↗</span>
                 </button>
@@ -304,8 +437,8 @@
                   <span>Retrato em Saguão Monumental</span>
                   <span class="ww-gallery-code">11 / RETRATO</span>
                 </figcaption>
-              </figure><figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 3;">
-                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-12.webp" data-art-alt="Ilustração oficial de Sydney Smoke ao anoitecer usando jaqueta branca e roxa enquanto fios de fumaça branca se dispersam à sua volta" data-art-caption="Traços de Fumaça ao Crepúsculo — Sydney Smoke em jaqueta branca e violeta cercada por fumaça branca" data-art-width="1087" data-art-height="1446" aria-label="Ampliar obra: Traços de Fumaça ao Crepúsculo">
+              </figure><figure class="ww-gallery-preview-item" data-reveal="up" style="--stagger: 1;">
+                <button type="button" class="ww-gallery-card-media" data-lightbox-open data-art-src="/assets/images/img-12.webp" data-art-alt="Ilustração oficial de Sydney Smoke ao anoitecer usando jaqueta branca e roxa enquanto fios de fumaça branca se dispersam à sua volta" data-art-caption="Traços de Fumaça ao Crepúsculo — Sydney Smoke em jaqueta branca e violeta cercada por fumaça branca" data-art-width="1087" data-art-height="1446" data-art-mood="rgba(58, 42, 82, 0.6)" aria-label="Ampliar obra: Traços de Fumaça ao Crepúsculo">
                   <img src="/assets/images/responsive/img-12-640.webp" srcset="/assets/images/responsive/img-12-320.webp 320w, /assets/images/responsive/img-12-480.webp 480w, /assets/images/responsive/img-12-640.webp 640w, /assets/images/responsive/img-12-960.webp 960w, /assets/images/img-12.webp 1087w" sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px" alt="Ilustração oficial de Sydney Smoke ao anoitecer usando jaqueta branca e roxa enquanto fios de fumaça branca se dispersam à sua volta" width="1087" height="1446" style="object-position: 50% 14%;" loading="lazy" decoding="async">
                   <span class="ww-zoom-cue" aria-hidden="true">↗</span>
                 </button>
@@ -417,7 +550,7 @@
 
   <dialog id="art-dialog" class="ww-lightbox" aria-label="Visualização ampliada de obra oficial">
     <div class="ww-lightbox-bar">
-      <span id="lightbox-counter" class="ww-meta-note">1 / 7</span>
+      <span id="lightbox-counter" class="ww-meta-note">1 / 9</span>
       <div class="ww-lightbox-controls">
         <button type="button" id="lightbox-prev" class="ww-lightbox-btn" aria-label="Ilustração anterior">
           <span aria-hidden="true">←</span>
@@ -474,6 +607,9 @@
     <div class="ww-copyright">© 2026 WHITEWAKE. Todos os direitos reservados. Os materiais literários e visuais originais são protegidos por direitos autorais.</div>
   </div>
 </footer>
+    <button id="ww-back-top" class="ww-back-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+      <span aria-hidden="true">↑</span>
+    </button>
     <aside class="ww-locale-banner" hidden data-locale-banner data-current-locale="pt-BR" data-url-pt="/sydney-smoke.html" data-url-en="/en/sydney-smoke.html" data-url-ru="/ru/sydney-smoke.html" data-prompt-pt="Esta página também está disponível em português do Brasil." data-prompt-en="This page is also available in English." data-prompt-ru="Эта страница также доступна на русском языке." data-action-pt="Ler em Português" data-action-en="Switch to English" data-action-ru="Перейти на русский" aria-label="Selecionar idioma">
   <div class="ww-locale-banner-inner">
     <p data-banner-text></p>
@@ -495,6 +631,6 @@
     </div>
   </div>
 </aside>
-    <script type="module" src="/assets/_astro/BaseLayout.astro_astro_type_script_index_0_lang.Dh30YUnP.js"></script>
+    <script type="module" src="/assets/_astro/BaseLayout.astro_astro_type_script_index_0_lang.B3tIaJ69.js"></script>
   </body>
 </html>

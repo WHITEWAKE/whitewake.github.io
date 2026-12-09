@@ -2,9 +2,26 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <script>(function(){const isHome = false;
+
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var mode = null;
+        try {
+          mode = window.localStorage.getItem('ww_experience_mode');
+        } catch (e) {}
+        if (mode !== 'cinematic' && mode !== 'balanced' && mode !== 'reduced') {
+          mode = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'cinematic';
+        }
+        root.dataset.wwMode = mode;
+        var seen = false;
+        try {
+          seen = Boolean(window.sessionStorage.getItem('ww_boot_seen'));
+        } catch (e) {}
+        root.dataset.wwBoot = isHome && !seen && mode !== 'reduced' ? 'active' : 'off';
+      })();
+    })();</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Персонажи — WHITEWAKE</title>
     <meta name="description" content="Познакомьтесь с Sydney Smoke и персонажами вселенной WHITEWAKE в Asterra.">
@@ -31,8 +48,11 @@
     <link rel="icon" href="/assets/images/icon.png" type="image/png">
     <link rel="preload" href="/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whitewake.github.io/#organization","name":"WHITEWAKE","url":"https://whitewake.github.io/","logo":"https://whitewake.github.io/assets/images/whitewake-wordmark.png","sameAs":["https://github.com/WHITEWAKE","https://whitewake.notion.site/WHITEWAKE-OFFICIAL-ARCHIVE-42426126ca5681f69dcbeb5d3a07afa1","https://medium.com/@whitewakeofficial","https://www.pinterest.com/whitewakeofficial/"],"email":"whitewakeofficial@gmail.com"},{"@type":"WebSite","@id":"https://whitewake.github.io/#website","url":"https://whitewake.github.io/","name":"WHITEWAKE","publisher":{"@id":"https://whitewake.github.io/#organization"},"inLanguage":["pt-BR","en","ru"]},{"@type":"WebPage","@id":"https://whitewake.github.io/ru/characters.html#page","url":"https://whitewake.github.io/ru/characters.html","name":"Персонажи — WHITEWAKE","description":"Познакомьтесь с Sydney Smoke и персонажами вселенной WHITEWAKE в Asterra.","inLanguage":"ru","isPartOf":{"@id":"https://whitewake.github.io/#website"}},{"@type":"Thing","@id":"https://whitewake.github.io/sydney-smoke.html#character","name":"Sydney Smoke","description":"Вымышленная протагонистка вселенной WHITEWAKE.","image":"https://whitewake.github.io/assets/images/sydney.webp","url":"https://whitewake.github.io/ru/sydney-smoke.html","sameAs":"https://whitewake.notion.site/Sydney-Smoke-42426126ca5681d8a67bdd7ef92f8a81"}]}</script><link rel="stylesheet" href="/assets/_astro/BaseLayout.8iwZFPUg.css"></head>
-  <body>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whitewake.github.io/#organization","name":"WHITEWAKE","url":"https://whitewake.github.io/","logo":"https://whitewake.github.io/assets/images/whitewake-wordmark.png","sameAs":["https://github.com/WHITEWAKE","https://whitewake.notion.site/WHITEWAKE-OFFICIAL-ARCHIVE-42426126ca5681f69dcbeb5d3a07afa1","https://medium.com/@whitewakeofficial","https://www.pinterest.com/whitewakeofficial/"],"email":"whitewakeofficial@gmail.com"},{"@type":"WebSite","@id":"https://whitewake.github.io/#website","url":"https://whitewake.github.io/","name":"WHITEWAKE","publisher":{"@id":"https://whitewake.github.io/#organization"},"inLanguage":["pt-BR","en","ru"]},{"@type":"WebPage","@id":"https://whitewake.github.io/ru/characters.html#page","url":"https://whitewake.github.io/ru/characters.html","name":"Персонажи — WHITEWAKE","description":"Познакомьтесь с Sydney Smoke и персонажами вселенной WHITEWAKE в Asterra.","inLanguage":"ru","isPartOf":{"@id":"https://whitewake.github.io/#website"}},{"@type":"Thing","@id":"https://whitewake.github.io/sydney-smoke.html#character","name":"Sydney Smoke","description":"Вымышленная протагонистка вселенной WHITEWAKE.","image":"https://whitewake.github.io/assets/images/sydney.webp","url":"https://whitewake.github.io/ru/sydney-smoke.html","sameAs":"https://whitewake.notion.site/Sydney-Smoke-42426126ca5681d8a67bdd7ef92f8a81"}]}</script><link rel="stylesheet" href="/assets/_astro/BaseLayout.DQxNrN2f.css"></head>
+  <body data-page-theme="characters">
+    <div id="ww-scroll-progress" class="ww-scroll-progress" aria-hidden="true"></div>
+    <canvas id="ww-ambient-canvas" class="ww-ambient-canvas" aria-hidden="true"></canvas>
+    
     <a class="ww-skip" href="#main">Перейти к содержанию</a>
     <div data-scroll-sentinel aria-hidden="true" style="position:absolute;top:0;height:1px;width:1px;pointer-events:none;">
     </div>
@@ -62,6 +82,26 @@
     </nav>
 
     <div class="ww-header-end">
+      <div class="ww-exp-controls">
+        <div class="ww-mode-group" role="group" aria-label="Визуальная интенсивность">
+          <button type="button" class="ww-mode-btn" data-exp-mode="cinematic" aria-pressed="true">
+            CINEMATIC
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="balanced" aria-pressed="false">
+            BALANCED
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="reduced" aria-pressed="false">
+            REDUCED
+          </button>
+        </div>
+
+        <button type="button" class="ww-sound-btn" data-sound-toggle data-label-on="Включить деликатный звук интерфейса" data-label-off="Выключить звук интерфейса" aria-pressed="false" aria-label="Включить деликатный звук интерфейса" title="Включить деликатный звук интерфейса">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label="Выбор языка">
         <a class="ww-lang-link" href="/personagens.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT — Português (Brasil)" data-locale-switch="pt-BR">
               PT
@@ -115,6 +155,25 @@
     </nav>
 
     <div class="ww-drawer-footer">
+      <div class="ww-drawer-controls">
+        <div class="ww-mode-group" role="group" aria-label="Визуальная интенсивность">
+          <button type="button" class="ww-mode-btn" data-exp-mode="cinematic" aria-pressed="true">
+            CINEMATIC
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="balanced" aria-pressed="false">
+            BALANCED
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="reduced" aria-pressed="false">
+            REDUCED
+          </button>
+        </div>
+        <button type="button" class="ww-sound-btn" data-sound-toggle data-label-on="Включить деликатный звук интерфейса" data-label-off="Выключить звук интерфейса" aria-pressed="false" aria-label="Включить деликатный звук интерфейса" title="Включить деликатный звук интерфейса">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label="Выбор языка">
         <a class="ww-lang-link" href="/personagens.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT — Português (Brasil)" data-locale-switch="pt-BR">
               PT
@@ -136,13 +195,30 @@
       
   <section class="ww-character-stage-hero" aria-label="Персонажи">
     <div class="ww-wrap">
-      <div class="ww-character-showcase" data-character-roster>
+      <div class="ww-character-showcase ww-char-stage-wrap" data-character-roster>
   
 
-  <article id="sydney-smoke" class="ww-character-cinema" data-char-panel="sydney-smoke">
-          <figure class="ww-character-cinema-art ww-parallax-media">
-            <img src="/assets/images/sydney.webp" alt="Официальный портрет Sydney Smoke в белом, чёрном и золотом костюме" width="1087" height="1447" srcset="/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/sydney.webp 1087w" sizes="(max-width: 800px) calc(100vw - 2rem), 500px" fetchpriority="high" decoding="async">
-          </figure>
+  <article id="sydney-smoke" class="ww-character-cinema" data-char-panel="sydney-smoke" data-char-visual-stage>
+          <div class="ww-char-art-frame">
+            <figure class="ww-character-cinema-art ww-char-halo ww-parallax-media">
+              <img data-char-main-img src="/assets/images/sydney.webp" alt="Официальный портрет Sydney Smoke в белом, чёрном и золотом костюме" width="1087" height="1447" srcset="/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/sydney.webp 1087w" sizes="(max-width: 800px) calc(100vw - 2rem), 500px" fetchpriority="high" decoding="async">
+            </figure>
+
+            <div class="ww-char-kv-tabs" role="group" aria-label="Выбор иллюстрации персонажа">
+                <button type="button" class="ww-char-kv-btn" data-char-kv data-kv-src="/assets/images/sydney.webp" data-kv-srcset="/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/sydney.webp 1087w" data-kv-alt="Официальный портрет Sydney Smoke в белом, чёрном и золотом костюме" aria-pressed="true">
+                  <span>01</span>
+                </button>
+                <button type="button" class="ww-char-kv-btn" data-char-kv data-kv-src="/assets/images/responsive/img-02-640.webp" data-kv-srcset="/assets/images/responsive/img-02-320.webp 320w, /assets/images/responsive/img-02-480.webp 480w, /assets/images/responsive/img-02-640.webp 640w, /assets/images/responsive/img-02-960.webp 960w, /assets/images/img-02.webp 1087w" data-kv-alt="Официальный портрет Sydney Smoke с серебристо-белыми волосами, красно-янтарными глазами и золотой отделкой костюма" aria-pressed="false" title="Церемониальный костюм">
+                    <span>02</span>
+                  </button><button type="button" class="ww-char-kv-btn" data-char-kv data-kv-src="/assets/images/responsive/img-06-640.webp" data-kv-srcset="/assets/images/responsive/img-06-320.webp 320w, /assets/images/responsive/img-06-480.webp 480w, /assets/images/responsive/img-06-640.webp 640w, /assets/images/responsive/img-06-960.webp 960w, /assets/images/img-06.webp 1024w" data-kv-alt="Официальная иллюстрация Sydney Smoke, вызывающей белый дым поднятой правой рукой" aria-pressed="false" title="Проявление белого дыма">
+                    <span>03</span>
+                  </button><button type="button" class="ww-char-kv-btn" data-char-kv data-kv-src="/assets/images/responsive/img-08-640.webp" data-kv-srcset="/assets/images/responsive/img-08-320.webp 320w, /assets/images/responsive/img-08-480.webp 480w, /assets/images/responsive/img-08-640.webp 640w, /assets/images/responsive/img-08-960.webp 960w, /assets/images/img-08.webp 1087w" data-kv-alt="Официальная иллюстрация Sydney Smoke в белом с золотом костюме на освещённой лестнице" aria-pressed="false" title="Белый с золотом костюм на лестнице">
+                    <span>04</span>
+                  </button><button type="button" class="ww-char-kv-btn" data-char-kv data-kv-src="/assets/images/responsive/img-12-640.webp" data-kv-srcset="/assets/images/responsive/img-12-320.webp 320w, /assets/images/responsive/img-12-480.webp 480w, /assets/images/responsive/img-12-640.webp 640w, /assets/images/responsive/img-12-960.webp 960w, /assets/images/img-12.webp 1087w" data-kv-alt="Официальная вечерняя иллюстрация Sydney Smoke в бело-фиолетовой куртке, окружённой струями белого дыма" aria-pressed="false" title="Нити дыма в сумерках">
+                    <span>05</span>
+                  </button>
+              </div>
+          </div>
 
           <div class="ww-character-cinema-copy">
             <nav class="ww-breadcrumbs" aria-label="Навигационная цепочка">
@@ -157,6 +233,22 @@
               Elyren / Asterra · Главная героиня WHITEWAKE
             </p>
             <p class="ww-lead" data-hero-seq="4">Главная героиня WHITEWAKE, Sydney Smoke принадлежит к виду Elyren; её путь пролегает сквозь тайны памяти, идентичности и существования. Проявление белого дыма — одна из её самых примечательных черт.</p>
+
+            <dl class="ww-char-facts-mini" data-hero-seq="4">
+              <div>
+                  <dt>Рост</dt>
+                  <dd>1,59 м</dd>
+                </div><div>
+                  <dt>Вес</dt>
+                  <dd>61 кг</dd>
+                </div><div>
+                  <dt>Вид</dt>
+                  <dd>Elyren</dd>
+                </div><div>
+                  <dt>Способность</dt>
+                  <dd>Проявление белого дыма</dd>
+                </div>
+            </dl>
 
             <div class="ww-actions" data-hero-seq="5" style="justify-content: flex-start; margin-top: 1.75rem;">
               <a class="ww-btn ww-btn-primary" href="/ru/sydney-smoke.html">
@@ -221,6 +313,9 @@
     <div class="ww-copyright">© 2026 WHITEWAKE. Все права защищены. Оригинальные литературные и визуальные материалы охраняются авторским правом.</div>
   </div>
 </footer>
+    <button id="ww-back-top" class="ww-back-top" type="button" aria-label="Наверх" title="Наверх">
+      <span aria-hidden="true">↑</span>
+    </button>
     <aside class="ww-locale-banner" hidden data-locale-banner data-current-locale="ru" data-url-pt="/personagens.html" data-url-en="/en/characters.html" data-url-ru="/ru/characters.html" data-prompt-pt="Esta página também está disponível em português do Brasil." data-prompt-en="This page is also available in English." data-prompt-ru="Эта страница также доступна на русском языке." data-action-pt="Ler em Português" data-action-en="Switch to English" data-action-ru="Перейти на русский" aria-label="Выбор языка">
   <div class="ww-locale-banner-inner">
     <p data-banner-text></p>
@@ -242,6 +337,6 @@
     </div>
   </div>
 </aside>
-    <script type="module" src="/assets/_astro/BaseLayout.astro_astro_type_script_index_0_lang.Dh30YUnP.js"></script>
+    <script type="module" src="/assets/_astro/BaseLayout.astro_astro_type_script_index_0_lang.B3tIaJ69.js"></script>
   </body>
 </html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'">
+    <meta name="color-scheme" content="dark">
+    <title>WHITEWAKE · Sala de escuta</title>
+  <link rel="stylesheet" href="/assets/_astro/MusicExperience.BK1l0tgM.css"></head>
+  <body class="listening-body">
+    <main id="music-experience" class="experience" data-mode="now" data-motion="off" data-playing="false">
+      <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="mp-icon-play" viewBox="0 0 24 24">
+              <path d="M9 5l12 7-12 7V5z"></path>
+            </symbol><symbol id="mp-icon-pause" viewBox="0 0 24 24">
+              <path d="M9 5v14M16 5v14"></path>
+            </symbol><symbol id="mp-icon-restart" viewBox="0 0 24 24">
+              <path d="M5 4v16M19 5l-11 7 11 7V5z"></path>
+            </symbol><symbol id="mp-icon-back" viewBox="0 0 24 24">
+              <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"></path>
+            </symbol><symbol id="mp-icon-forward" viewBox="0 0 24 24">
+              <path d="M21 11a9 9 0 1 0-2 7m2-13v6h-6"></path>
+            </symbol><symbol id="mp-icon-volume" viewBox="0 0 24 24">
+              <path d="M11 5 6 9H3v6h3l5 4V5zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"></path>
+            </symbol><symbol id="mp-icon-mute" viewBox="0 0 24 24">
+              <path d="M11 5 6 9H3v6h3l5 4V5zm5 4 6 6m0-6-6 6"></path>
+            </symbol><symbol id="mp-icon-repeat" viewBox="0 0 24 24">
+              <path d="M19 2l3 4-3 4m3-4H7a4 4 0 0 0-4 4m2 12-3-4 3-4m-3 4h15a4 4 0 0 0 4-4"></path>
+            </symbol><symbol id="mp-icon-full" viewBox="0 0 24 24">
+              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"></path>
+            </symbol><symbol id="mp-icon-shrink" viewBox="0 0 24 24">
+              <path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"></path>
+            </symbol><symbol id="mp-icon-motion" viewBox="0 0 24 24">
+              <path d="M2 12h4l3-7 4 14 3-7h6"></path>
+            </symbol><symbol id="mp-icon-down" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6"></path>
+            </symbol><symbol id="mp-icon-retry" viewBox="0 0 24 24">
+              <path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"></path>
+            </symbol>
+      </svg>
+      <div class="atmosphere" aria-hidden="true">
+        <div class="cover-atmosphere"></div>
+        <div class="halo"></div>
+        <div class="smoke-veil smoke-veil-white"></div>
+        <div class="smoke-veil smoke-veil-black"></div>
+        <canvas id="audio-towers"></canvas>
+        <div class="finale-veil"></div>
+      </div>
+
+      <header class="room-header">
+        <div class="wordmark" aria-label="WHITEWAKE">
+          <span class="brand-mark" aria-hidden="true"></span>WHITEWAKE
+        </div>
+        <nav class="view-picker" aria-label="Modo de escuta">
+          <button type="button" data-view="now" aria-pressed="true">
+                Tocando
+              </button><button type="button" data-view="lyrics" aria-pressed="false">
+                Letras
+              </button><button type="button" data-view="immersive" aria-pressed="false">
+                Imersivo
+              </button>
+        </nav>
+        <div class="view-tools">
+          <button class="icon-button" id="motion-button" type="button" aria-label="Pausar movimento" aria-pressed="false" title="Pausar movimento">
+            <svg aria-hidden="true"><use href="#mp-icon-motion"></use></svg>
+          </button>
+          <button class="icon-button" id="fullscreen-button" type="button" aria-label="Abrir tela cheia" title="Abrir tela cheia" hidden>
+            <svg aria-hidden="true"><use href="#mp-icon-full"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="room-content">
+        <section class="track-feature" aria-labelledby="track-title">
+          <div class="cover" id="cover">
+            <img id="cover-image" alt="" width="500" height="500" hidden>
+          </div>
+          <div class="track-copy">
+            <p class="eyebrow track-soundtrack" id="track-soundtrack">WHITEWAKE — Trilha Sonora</p>
+            <h1 id="track-title">Trilha Sonora</h1>
+            <p class="track-credits" id="track-credits" hidden></p>
+            <p class="voice-pill" id="voice-indicator" hidden></p>
+          </div>
+        </section>
+
+        <section class="lyrics" aria-labelledby="lyrics-title">
+          <div class="lyrics-heading">
+            <div>
+              <p class="eyebrow" id="lyric-section" hidden></p>
+              <h2 id="lyrics-title">Letras</h2>
+              <p class="lyric-note" id="alignment-note" hidden></p>
+            </div>
+            <img id="lyric-cover-image" class="lyric-cover" alt="" width="500" height="500" hidden>
+            <button id="follow-lyrics" class="follow-button" type="button" hidden>
+              Acompanhar reprodução <svg aria-hidden="true"><use href="#mp-icon-down"></use></svg>
+            </button>
+          </div>
+          <div class="lyric-scroll" id="lyric-scroll" tabindex="0" aria-label="Letras sincronizadas">
+            <ol class="lyric-lines" id="lyric-lines"></ol>
+            <div class="reading-lyrics" id="reading-lyrics" hidden></div>
+            <p class="lyric-empty" id="lyric-empty" hidden>Letras indisponíveis.</p>
+          </div>
+          <details class="lyrics-transcript" id="lyrics-transcript" hidden>
+            <summary>Ler transcrição integral</summary>
+            <div class="transcript-body" id="transcript-body"></div>
+          </details>
+        </section>
+      </div>
+
+      <div class="player">
+        <div class="player-notice">
+          <p id="player-status" role="status">Carregando faixa…</p>
+          <button id="retry-track" type="button" hidden>
+            <svg aria-hidden="true"><use href="#mp-icon-retry"></use></svg> Tentar novamente
+          </button>
+        </div>
+        <div class="player-timeline">
+          <output id="elapsed" for="seek" aria-hidden="true">0:00</output>
+          <input id="seek" class="track-range" type="range" min="0" max="0" step="0.05" value="0" aria-label="Posição na faixa" disabled>
+          <output id="duration" for="seek" aria-hidden="true">0:00</output>
+        </div>
+        <div class="player-actions">
+          <div class="transport" role="group" aria-label="Reprodução">
+            <button type="button" class="icon-button" id="control-restart" aria-label="Reiniciar faixa" title="Reiniciar faixa" disabled>
+                  <svg aria-hidden="true">
+                    <use href="#mp-icon-restart"></use>
+                  </svg>
+                  
+                </button><button type="button" class="icon-button skip-button" id="control-back" aria-label="Voltar 10 segundos" title="Voltar 10 segundos" disabled>
+                  <svg aria-hidden="true">
+                    <use href="#mp-icon-back"></use>
+                  </svg>
+                  <span aria-hidden="true">10</span>
+                </button><button type="button" class="icon-button play-button" id="control-play" aria-label="Reproduzir" title="Reproduzir" disabled>
+                  <svg aria-hidden="true">
+                    <use href="#mp-icon-play"></use>
+                  </svg>
+                  
+                </button><button type="button" class="icon-button skip-button" id="control-forward" aria-label="Avançar 10 segundos" title="Avançar 10 segundos" disabled>
+                  <svg aria-hidden="true">
+                    <use href="#mp-icon-forward"></use>
+                  </svg>
+                  <span aria-hidden="true">10</span>
+                </button><button type="button" class="icon-button" id="control-repeat" aria-label="Repetir faixa" title="Repetir faixa" aria-pressed="false" disabled>
+                  <svg aria-hidden="true">
+                    <use href="#mp-icon-repeat"></use>
+                  </svg>
+                  
+                </button>
+          </div>
+          <div class="volume" role="group" aria-label="Som">
+            <button id="mute-button" class="icon-button" type="button" aria-label="Silenciar" aria-pressed="false" title="Silenciar">
+              <svg aria-hidden="true"><use href="#mp-icon-volume"></use></svg>
+            </button>
+            <input id="volume" class="track-range" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
+          </div>
+        </div>
+        <audio id="track-audio" preload="metadata"></audio>
+        <noscript><p>Ative o JavaScript para acessar a experiência musical.</p></noscript>
+      </div>
+    </main>
+    <script type="module" src="/assets/_astro/MusicExperience.astro_astro_type_script_index_0_lang.e61Fkrgv.js"></script>
+  </body>
+</html>

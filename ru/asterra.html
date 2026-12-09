@@ -2,9 +2,26 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8">
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <script>(function(){const isHome = false;
+
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var mode = null;
+        try {
+          mode = window.localStorage.getItem('ww_experience_mode');
+        } catch (e) {}
+        if (mode !== 'cinematic' && mode !== 'balanced' && mode !== 'reduced') {
+          mode = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'cinematic';
+        }
+        root.dataset.wwMode = mode;
+        var seen = false;
+        try {
+          seen = Boolean(window.sessionStorage.getItem('ww_boot_seen'));
+        } catch (e) {}
+        root.dataset.wwBoot = isHome && !seen && mode !== 'reduced' ? 'active' : 'off';
+      })();
+    })();</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Asterra — Мир WHITEWAKE</title>
     <meta name="description" content="Откройте Asterra — мир под двумя лунами, где разворачивается WHITEWAKE.">
@@ -31,8 +48,11 @@
     <link rel="icon" href="/assets/images/icon.png" type="image/png">
     <link rel="preload" href="/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whitewake.github.io/#organization","name":"WHITEWAKE","url":"https://whitewake.github.io/","logo":"https://whitewake.github.io/assets/images/whitewake-wordmark.png","sameAs":["https://github.com/WHITEWAKE","https://whitewake.notion.site/WHITEWAKE-OFFICIAL-ARCHIVE-42426126ca5681f69dcbeb5d3a07afa1","https://medium.com/@whitewakeofficial","https://www.pinterest.com/whitewakeofficial/"],"email":"whitewakeofficial@gmail.com"},{"@type":"WebSite","@id":"https://whitewake.github.io/#website","url":"https://whitewake.github.io/","name":"WHITEWAKE","publisher":{"@id":"https://whitewake.github.io/#organization"},"inLanguage":["pt-BR","en","ru"]},{"@type":"WebPage","@id":"https://whitewake.github.io/ru/asterra.html#page","url":"https://whitewake.github.io/ru/asterra.html","name":"Asterra — Мир WHITEWAKE","description":"Откройте Asterra — мир под двумя лунами, где разворачивается WHITEWAKE.","inLanguage":"ru","isPartOf":{"@id":"https://whitewake.github.io/#website"}}]}</script><link rel="stylesheet" href="/assets/_astro/BaseLayout.8iwZFPUg.css"></head>
-  <body>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whitewake.github.io/#organization","name":"WHITEWAKE","url":"https://whitewake.github.io/","logo":"https://whitewake.github.io/assets/images/whitewake-wordmark.png","sameAs":["https://github.com/WHITEWAKE","https://whitewake.notion.site/WHITEWAKE-OFFICIAL-ARCHIVE-42426126ca5681f69dcbeb5d3a07afa1","https://medium.com/@whitewakeofficial","https://www.pinterest.com/whitewakeofficial/"],"email":"whitewakeofficial@gmail.com"},{"@type":"WebSite","@id":"https://whitewake.github.io/#website","url":"https://whitewake.github.io/","name":"WHITEWAKE","publisher":{"@id":"https://whitewake.github.io/#organization"},"inLanguage":["pt-BR","en","ru"]},{"@type":"WebPage","@id":"https://whitewake.github.io/ru/asterra.html#page","url":"https://whitewake.github.io/ru/asterra.html","name":"Asterra — Мир WHITEWAKE","description":"Откройте Asterra — мир под двумя лунами, где разворачивается WHITEWAKE.","inLanguage":"ru","isPartOf":{"@id":"https://whitewake.github.io/#website"}}]}</script><link rel="stylesheet" href="/assets/_astro/BaseLayout.DQxNrN2f.css"></head>
+  <body data-page-theme="asterra">
+    <div id="ww-scroll-progress" class="ww-scroll-progress" aria-hidden="true"></div>
+    <canvas id="ww-ambient-canvas" class="ww-ambient-canvas" aria-hidden="true"></canvas>
+    
     <a class="ww-skip" href="#main">Перейти к содержанию</a>
     <div data-scroll-sentinel aria-hidden="true" style="position:absolute;top:0;height:1px;width:1px;pointer-events:none;">
     </div>
@@ -62,6 +82,26 @@
     </nav>
 
     <div class="ww-header-end">
+      <div class="ww-exp-controls">
+        <div class="ww-mode-group" role="group" aria-label="Визуальная интенсивность">
+          <button type="button" class="ww-mode-btn" data-exp-mode="cinematic" aria-pressed="true">
+            CINEMATIC
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="balanced" aria-pressed="false">
+            BALANCED
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="reduced" aria-pressed="false">
+            REDUCED
+          </button>
+        </div>
+
+        <button type="button" class="ww-sound-btn" data-sound-toggle data-label-on="Включить деликатный звук интерфейса" data-label-off="Выключить звук интерфейса" aria-pressed="false" aria-label="Включить деликатный звук интерфейса" title="Включить деликатный звук интерфейса">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label="Выбор языка">
         <a class="ww-lang-link" href="/asterra.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT — Português (Brasil)" data-locale-switch="pt-BR">
               PT
@@ -115,6 +155,25 @@
     </nav>
 
     <div class="ww-drawer-footer">
+      <div class="ww-drawer-controls">
+        <div class="ww-mode-group" role="group" aria-label="Визуальная интенсивность">
+          <button type="button" class="ww-mode-btn" data-exp-mode="cinematic" aria-pressed="true">
+            CINEMATIC
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="balanced" aria-pressed="false">
+            BALANCED
+          </button>
+          <button type="button" class="ww-mode-btn" data-exp-mode="reduced" aria-pressed="false">
+            REDUCED
+          </button>
+        </div>
+        <button type="button" class="ww-sound-btn" data-sound-toggle data-label-on="Включить деликатный звук интерфейса" data-label-off="Выключить звук интерфейса" aria-pressed="false" aria-label="Включить деликатный звук интерфейса" title="Включить деликатный звук интерфейса">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="ww-lang-list" role="group" aria-label="Выбор языка">
         <a class="ww-lang-link" href="/asterra.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT — Português (Brasil)" data-locale-switch="pt-BR">
               PT
@@ -306,6 +365,9 @@
     <div class="ww-copyright">© 2026 WHITEWAKE. Все права защищены. Оригинальные литературные и визуальные материалы охраняются авторским правом.</div>
   </div>
 </footer>
+    <button id="ww-back-top" class="ww-back-top" type="button" aria-label="Наверх" title="Наверх">
+      <span aria-hidden="true">↑</span>
+    </button>
     <aside class="ww-locale-banner" hidden data-locale-banner data-current-locale="ru" data-url-pt="/asterra.html" data-url-en="/en/asterra.html" data-url-ru="/ru/asterra.html" data-prompt-pt="Esta página também está disponível em português do Brasil." data-prompt-en="This page is also available in English." data-prompt-ru="Эта страница также доступна на русском языке." data-action-pt="Ler em Português" data-action-en="Switch to English" data-action-ru="Перейти на русский" aria-label="Выбор языка">
   <div class="ww-locale-banner-inner">
     <p data-banner-text></p>
@@ -327,6 +389,6 @@
     </div>
   </div>
 </aside>
-    <script type="module" src="/assets/_astro/BaseLayout.astro_astro_type_script_index_0_lang.Dh30YUnP.js"></script>
+    <script type="module" src="/assets/_astro/BaseLayout.astro_astro_type_script_index_0_lang.B3tIaJ69.js"></script>
   </body>
 </html>
