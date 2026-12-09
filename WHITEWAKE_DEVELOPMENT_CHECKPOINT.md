@@ -5,7 +5,7 @@
 - **Branch de desenvolvimento:** `redesign/v2.0`
 - **Commit de origem (`main` preservada):** `574ea7489ebe89c09e2a5ce33a488137e8801c78` (`574ea74 Fix mobile layout stability and CLS v1.2`)
 - **Trava de produção:** Branch `main` intacta em `574ea74`; branch de desenvolvimento `redesign/v2.0` e tags `whitewake-v2.0-rc01`, `whitewake-v2.0-rc02` e `whitewake-v2.0-rc03` sincronizadas no GitHub sem merge, push ou deploy em `main`/GitHub Pages.
-- **Stack verificado:** Node `v24.19.0` · npm `11.17.0` · Astro `5.18.2` · TypeScript `5.9.3` · `@astrojs/check 0.9.12` · `@fontsource/cormorant-garamond 5.3.0` (`OFL-1.1`) · `@fontsource/inter 5.3.0` (`OFL-1.1`)
+- **Stack verificado (GOLD / RC03.1):** Node `v24.19.0` · npm `11.17.0` · Astro `7.4.14` · Vite `8.4.1` · Sharp `0.35.6` · Zod `4.6.7` · `get-tsconfig@5.0.0-beta.6` · TypeScript `5.9.3` · `@astrojs/check 0.9.12` · `@fontsource/cormorant-garamond 5.3.0` (`OFL-1.1`) · `@fontsource/inter 5.3.0` (`OFL-1.1`)
 
 ---
 
@@ -55,4 +55,15 @@
 | RC03 (Capa VOL-ART-01) | `feat: integrate authorized Volume I cover` | `cf777ee` | Capa oficial Volume I + `3` WebPs (`400w–960w`) em Home e Volumes com ampliação em `<dialog>` |
 | RC03 (Editorial & Termos RU) | `content: finalize Sydney Smoke physical profile and Russian terminology` | `d5b25ea` | Dados físicos `1,59 m` / `61 kg`, grafia canônica em russo e inventário `pendingAssets.ts` |
 | RC03 (Homologação Final) | `test: validate RC03 official asset integration` | `0a5bbdf` | Polimento mobile/lightbox, `verify-sync-plan.mjs`, checkpoint, QA (`243` checks) e Lighthouse RC03 |
-| RC03 (Sincronização Remota) | `docs: record RC03 remote synchronization in checkpoint` | *(HEAD deste commit)* | Publicação remota de `redesign/v2.0`, criação/envio de `whitewake-v2.0-rc03` (`0a5bbdf`) e registro de auditoria |
+| RC03 (Sincronização Remota) | `docs: record RC03 remote synchronization in checkpoint` | `6efebd6` | Publicação remota de `redesign/v2.0`, criação/envio de `whitewake-v2.0-rc03` (`0a5bbdf`) e registro de auditoria |
+| RC03.1 (Hardening) | `security: migrate Astro and resolve vulnerable dependencies` | `7f31bf6` | Migração para `astro@7.4.14`, `passthroughImageService()`, `cssMinify: false` e lockfile sem vulnerabilidades |
+
+---
+
+## RC03.1 — Hardening e Aprovação Integral do Autor
+
+- Atualização homologada para Astro `7.4.14`, Vite `8.4.1`, Sharp `0.35.6` e Zod `4.6.7` (`SEC-01` a `SEC-05` resolvidos; `npm audit` e `npm audit --omit=dev` com zero vulnerabilidades conhecidas).
+- **SEC-06 (`public/pinterest-d12e9.html`):** Mantido inalterado por decisão expressa do autor como **`ACCEPTED RESIDUAL RISK`** (presença estática de referências externas sem comprometimento comprovado; arquivo não executado em auditorias).
+- **SEC-07 (`get-tsconfig@5.0.0-beta.6`):** Aceita por decisão do autor conforme fixação oficial do manifesto de `astro@7.4.14`, preservando o `package-lock.json` homologado sem overrides.
+- **Performance e CSS:** Mantido `vite.build.cssMinify: false` para preservar `animation-timeline: scroll()` no parallax (`70.339` bytes brutos / `12.053` bytes em gzip).
+- **Homologação Visual Integral:** Aprovada pelo autor (`10/10 — APPROVED`) em todas as áreas públicas nos três idiomas, autorizando a consolidação GOLD (`source/v2.0`) e a publicação controlada da **FASE 06** no GitHub Pages (`main`). Consulte [whitewake_v2_rc03_1_security_hardening.md](whitewake_v2_rc03_1_security_hardening.md).
