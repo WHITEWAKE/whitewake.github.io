@@ -357,6 +357,7 @@ export const en: SiteDictionary = {
     pinterest: 'Official Pinterest',
     github: 'GitHub',
     contact: 'Institutional contact',
+    mediaCenter: 'Media Center',
     copyright:
       '© 2026 WHITEWAKE. All rights reserved. Original literary and visual materials are protected by copyright.',
   },
@@ -442,6 +443,11 @@ export const en: SiteDictionary = {
     archive: {
       title: 'Narrative Archive — WHITEWAKE',
       description: 'Literary archive gathering the individual character books of WHITEWAKE.',
+    },
+    'media-center': {
+      title: 'Official Press & Media Center — WHITEWAKE',
+      description:
+        'Official WHITEWAKE Press & Media Center: multilingual PDF dossiers, Fact Sheet, Brand Guidelines, logo downloads, Sydney Smoke profile, Asterra, Volume I materials, press releases, and V1.0 packages.',
     },
     '404': {
       title: '404 — Not everything remains — WHITEWAKE',

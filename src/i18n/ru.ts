@@ -359,6 +359,7 @@ export const ru: SiteDictionary = {
     pinterest: 'Официальный Pinterest',
     github: 'GitHub',
     contact: 'Контакт для связи',
+    mediaCenter: 'Пресс-центр',
     copyright:
       '© 2026 WHITEWAKE. Все права защищены. Оригинальные литературные и визуальные материалы охраняются авторским правом.',
   },
@@ -445,6 +446,11 @@ export const ru: SiteDictionary = {
     archive: {
       title: 'Narrative Archive — WHITEWAKE',
       description: 'Литературная библиотека с индивидуальными архивами персонажей WHITEWAKE.',
+    },
+    'media-center': {
+      title: 'Официальный Пресс-центр — WHITEWAKE',
+      description:
+        'Официальный пресс-центр WHITEWAKE: PDF-досье, Fact Sheet, руководство по бренду, логотипы, профиль Sydney Smoke, Asterra, Том I, пресс-релизы и архивы V1.0.',
     },
     '404': {
       title: '404 — Не всё остаётся прежним — WHITEWAKE',

@@ -11,6 +11,7 @@ export type RouteKey =
   | 'releases'
   | 'gallery'
   | 'archive'
+  | 'media-center'
   | '404';
 
 export const LOCALES: readonly Locale[] = routesConfig.locales as readonly Locale[];

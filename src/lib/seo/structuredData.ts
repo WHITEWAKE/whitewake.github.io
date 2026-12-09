@@ -17,6 +17,7 @@ export interface StructuredDataInput {
   characterImageUrl?: string;
   characterProfileUrl?: string;
   characters?: readonly CharacterEntry[];
+  pageType?: 'WebPage' | 'CollectionPage';
 }
 
 export function buildCharacterThingNode(
@@ -105,7 +106,7 @@ export function buildStructuredDataJson(input: StructuredDataInput): string {
       inLanguage: ['pt-BR', 'en', 'ru'],
     },
     {
-      '@type': 'WebPage',
+      '@type': input.pageType ?? 'WebPage',
       '@id': `${input.pageUrl}#page`,
       url: input.pageUrl,
       name: input.title,

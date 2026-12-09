@@ -63,6 +63,11 @@
       "en": "/en/archive.html",
       "ru": "/ru/archive.html"
     },
+    "media-center": {
+      "pt-BR": "/imprensa.html",
+      "en": "/en/media-center.html",
+      "ru": "/ru/media-center.html"
+    },
     "404": {
       "pt-BR": "/404.html",
       "en": "/en/404.html",
@@ -77,7 +82,8 @@
     "volumes": "Volumes (PT-BR, EN, RU)",
     "releases": "Releases (PT-BR, EN, RU)",
     "gallery": "Gallery (PT-BR, EN, RU)",
-    "archive": "Narrative Archive (PT-BR, EN, RU)"
+    "archive": "Narrative Archive (PT-BR, EN, RU)",
+    "media-center": "Press & Media Center (PT-BR, EN, RU)"
   },
   "nonIndexableRouteKeys": ["404"],
   "operationalRootFiles": [

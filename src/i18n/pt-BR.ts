@@ -249,6 +249,7 @@ export interface SiteDictionary {
     pinterest: string;
     github: string;
     contact: string;
+    mediaCenter: string;
     copyright: string;
   };
   experience: {
@@ -660,6 +661,7 @@ export const ptBR: SiteDictionary = {
     pinterest: 'Pinterest Oficial',
     github: 'GitHub',
     contact: 'Contato institucional',
+    mediaCenter: 'Imprensa',
     copyright:
       '© 2026 WHITEWAKE. Todos os direitos reservados. Os materiais literários e visuais originais são protegidos por direitos autorais.',
   },
@@ -748,6 +750,11 @@ export const ptBR: SiteDictionary = {
       title: 'Narrative Archive — WHITEWAKE',
       description:
         'Biblioteca narrativa com os arquivos individuais dos personagens de WHITEWAKE.',
+    },
+    'media-center': {
+      title: 'Imprensa & Media Center Oficial — WHITEWAKE',
+      description:
+        'Central oficial de imprensa da franquia WHITEWAKE: dossiers em PDF, Fact Sheet, diretrizes visuais, logotipos, perfil de Sydney Smoke, Asterra, Volume I, comunicados e pacotes de distribuição.',
     },
     '404': {
       title: '404 — Nem tudo permanece — WHITEWAKE',
