@@ -313,7 +313,7 @@ const portraitAlt = isSydneyProfile ? dict.sydneyPage.portraitAlt : characterLoc
                   <button
                     type="button"
                     class="ww-collection-thumb"
-                    data-collection-thumb
+                    data-collection-thumb={String(idx)}
                     data-item-src={getResponsiveThumbSrc(art.id, 960)}
                     data-item-srcset={getResponsiveImageSrcSet(art.id, art.width)}
                     data-item-full={art.src}
@@ -325,10 +325,11 @@ const portraitAlt = isSydneyProfile ? dict.sydneyPage.portraitAlt : characterLoc
                     data-item-alt={copy.alt}
                     data-item-mood={art.moodColor}
                     aria-pressed={idx === 0 ? 'true' : 'false'}
+                    aria-label={copy.title}
                   >
                     <img
                       src={getResponsiveThumbSrc(art.id, 320)}
-                      alt={copy.alt}
+                      alt=""
                       width={art.width}
                       height={art.height}
                       style={`object-position: ${art.objectPosition};`}
@@ -341,14 +342,18 @@ const portraitAlt = isSydneyProfile ? dict.sydneyPage.portraitAlt : characterLoc
             </div>
           </div>
 
-          <div class="ww-gallery-grid" style="margin-top: 2rem;">
+          <div class="ww-gallery-preview-grid" style="margin-top: 2rem;">
             {galleryStudies.map((art, idx) => {
               const copy = art.localized[locale];
               return (
-                <figure class="ww-gallery-item" data-reveal="up" style={`--stagger: ${idx};`}>
+                <figure
+                  class="ww-gallery-preview-item"
+                  data-reveal="up"
+                  style={`--stagger: ${idx % 4};`}
+                >
                   <button
                     type="button"
-                    class="ww-gallery-thumb"
+                    class="ww-gallery-card-media"
                     data-lightbox-open
                     data-art-src={art.src}
                     data-art-alt={copy.alt}
