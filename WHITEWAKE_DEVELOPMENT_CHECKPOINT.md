@@ -83,3 +83,28 @@
 - **Tags Oficiais Publicadas:** `whitewake-v1.2-final`, `whitewake-v2.0-rc01`, `whitewake-v2.0-rc02`, `whitewake-v2.0-rc03`, `whitewake-v2.0-gold` (`01d52ae`), `whitewake-v2.0` (`bef79d2`).
 - **Relatório Completo:** Consulte [whitewake_v2_gold_production_release.md](whitewake_v2_gold_production_release.md).
 - **Próxima Etapa Institucional:** `WHITEWAKE — OFFICIAL PRESS & MEDIA KIT` (em conversa dedicada) e execução da auditoria externa **SEO Audit 02 (V2.0)** sobre as `24` URLs canônicas no Google Search Console e Bing Webmaster Tools.
+
+---
+
+## FASE 07 — Lançamento Oficial em Produção (`WHITEWAKE V2.1 — Complete Anime Franchise Experience`)
+
+- **Branch oficial de código-fonte (V2.1):** `source/v2.1` (`3bc6e4d9d791ac555fae54930ee075c03650375e`, com marco `whitewake-v2.1-gold` em `ad4f34d74d49163b9869a68feb0f16153c88f611`).
+- **Branch de produção (GitHub Pages `/`):** `main` (`abadf1a9ba49586568fe829450d125576706bd50`, tag `whitewake-v2.1`).
+- **Backup definitivo pré-V2.1 (V2.0):** Git bundle local verificado fora do repositório contendo a árvore completa da V2.0 (`bef79d27cb6b2d2e95b10abbbb24c1200222e8f1`, SHA-256 `489ac9be362b46aab8f516c731369ca31e0f4aa16228c1bd27e611b8a8c64c54`).
+- **Dependências & Segurança:** Mantidos `astro@7.4.14`, `vite@8.4.1`, `vite.build.cssMinify: false`, `get-tsconfig@5.0.0-beta.6` (SEC-07) e `public/pinterest-d12e9.html` inalterado (SEC-06 `ACCEPTED RESIDUAL RISK`); `npm ci` (`268` pacotes), `npm audit` e `npm audit --omit=dev` com `0` vulnerabilidades.
+- **Funcionalidades Implementadas (`EXP-01` a `EXP-12`):**
+  - `EXP-01`: Cinematic Boot Sequence (`1x` por sessão via `sessionStorage`, ignorável, não bloqueante e desativada em `prefers-reduced-motion` ou modo `REDUCED`).
+  - `EXP-02`: Dynamic Hero Experience com camadas de profundidade, arcos orbitais, poeira estelar e composição dedicada no mobile preservando as duas luas e identidade de Sydney Smoke.
+  - `EXP-03` & `EXP-11`: Navegação cinematográfica global, indicador de progresso de leitura, retorno suave ao topo e Sistema Ambiental Unificado (`CINEMATIC` / `BALANCED` / `REDUCED`) com áudio opcional desativado por padrão e suspenso fora de foco.
+  - `EXP-04` & `EXP-05`: Seletor interativo de retratos em Personagens (`Sydney Smoke` travada em `1,59 m` / `61 kg`, sem chifres, sem personagens não autorizados) e palco interativo de Coleção Visual com fundo cromático adaptativo, teclado e gestos.
+  - `EXP-06` a `EXP-10`: Asterra ambiental sem mapas inventados; Volumes com inclinação em perspectiva e ampliação do Volume I sem metadados comerciais inventados; Galeria com modos Grade e Exposição; Narrative Archive 2D com modo imersivo, ajuste tipográfico (`P`/`M`/`G`), marcadores locais e retomada (contratos 3D intactos sem `three`); Lançamentos com filtros dinâmicos e contador em tempo real.
+  - `EXP-12`: Motor da sala de escuta exclusiva integrado sob `WHITEWAKE_MUSIC_BUNDLE_DIR` fora do código público (`noindex,nofollow,noarchive,nosnippet,noimageindex`, `no-referrer`, Web Audio API FFT reativo, dual-voice, fallback para trechos não temporizados e exclusão total do `sitemap.xml` e IndexNow).
+- **GitHub Pages & IndexNow (Produção V2.1):** Workflow `pages build and deployment` (`48208093144`) e `WHITEWAKE - IndexNow` (`48208171130`) concluídos com `success`.
+- **Homologação Real em Produção (`https://whitewake.github.io/`):**
+  - `27/27` rotas institucionais HTTP `200`, sonda inexistente HTTP `404`, `24/24` URLs canônicas HTTPS em `sitemap.xml`, `robots.txt` e `5/5` arquivos de verificação/infraestrutura HTTP `200` (`HEAD`).
+  - Navegador em produção (`desktop` e `mobile`): `0` erros de console/rede/favicon e `0` overflows horizontais; rota exclusiva validada com capa oficial (`500×500`), HTTP `206` Byte-Range em áudio, canvas FFT ativo e `MediaSession`.
+  - Lighthouse em produção (`8` rotas representativas, mobile + desktop — dados laboratoriais): `100` Acessibilidade, `100` Best Practices e `100` SEO em todas as medições; Desktop Performance `98–100` (`LCP 421–663 ms`) e Mobile Performance `92–99` (`LCP 1402–1891 ms`, `CLS 0`).
+- **Procedimento de Rollback V2.1 -> V2.0 (sem `--force`):**
+  1. Em clone isolado da branch `main`, restaurar o conteúdo estático do commit `bef79d27cb6b2d2e95b10abbbb24c1200222e8f1` (`whitewake-v2.0`) via `git checkout whitewake-v2.0 -- .` preservando `.github/workflows/indexnow.yml` e `README.md`.
+  2. Executar `git commit -m "revert: restore WHITEWAKE V2.0 baseline"` e `git push origin main`.
+  3. Validar conclusão dos workflows `pages build and deployment` e restauração das `27` páginas em `https://whitewake.github.io/`.
