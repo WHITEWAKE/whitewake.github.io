@@ -40,7 +40,8 @@ async function buildExclusiveMusicIntegration(bundleDir) {
         });
       },
       'astro:build:done': async ({ dir }) => {
-        const manifestRaw = await readFile(path.join(resolvedDir, 'track.json'), 'utf8');
+        const manifestPath = path.join(resolvedDir, 'track.json');
+        const manifestRaw = await readFile(manifestPath, 'utf8');
         const manifest = JSON.parse(manifestRaw);
         const audioName = validateMediaName(manifest.audio || 'track.mp3');
         const coverName = manifest.cover ? validateMediaName(manifest.cover) : undefined;
@@ -48,7 +49,7 @@ async function buildExclusiveMusicIntegration(bundleDir) {
         const targetDir = new URL(routePattern.slice(1) + '/', dir);
         await mkdir(targetDir, { recursive: true });
         await rename(new URL(routePattern.slice(1) + '.html', dir), new URL('index.html', targetDir));
-        await writeFile(new URL('track.json', targetDir), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+        await copyFile(manifestPath, new URL('track.json', targetDir));
         await copyFile(path.join(resolvedDir, audioName), new URL(audioName, targetDir));
         if (coverName) {
           await copyFile(path.join(resolvedDir, coverName), new URL(coverName, targetDir));
