@@ -1,4 +1,11 @@
-import { OFFICIAL_URLS, getCanonicalUrl, type Locale } from '../localization';
+import {
+  getCharacterById,
+  getPublishedCharacters,
+  type CharacterEntry,
+} from '../../data/characters';
+import type { ArchiveBookEntry } from '../../data/narrativeArchive';
+import type { VolumeEntry } from '../../data/volumes';
+import { OFFICIAL_URLS, type Locale } from '../localization';
 
 export interface StructuredDataInput {
   locale: Locale;
@@ -6,8 +13,71 @@ export interface StructuredDataInput {
   title: string;
   description: string;
   includeCharacter?: boolean;
+  characterId?: string;
   characterImageUrl?: string;
   characterProfileUrl?: string;
+  characters?: readonly CharacterEntry[];
+}
+
+export function buildCharacterThingNode(
+  character: CharacterEntry,
+  locale: Locale,
+  overrides?: { imageUrl?: string; profileUrl?: string }
+): Record<string, unknown> | null {
+  if (character.status !== 'published' || !character.permissions.allowInStructuredData) {
+    return null;
+  }
+  const localeData = character.locales[locale];
+  const profileUrl =
+    overrides?.profileUrl ?? `${OFFICIAL_URLS.site}${character.profileRoutes[locale]}`;
+  const sameAs =
+    character.seo.sameAs.length === 1 ? character.seo.sameAs[0] : [...character.seo.sameAs];
+
+  return {
+    '@type': 'Thing',
+    '@id': character.seo.entityId,
+    name: localeData.name,
+    description: character.seo.schemaDescription[locale],
+    image: overrides?.imageUrl ?? `${OFFICIAL_URLS.site}${character.portraitSrc}`,
+    url: profileUrl,
+    sameAs,
+  };
+}
+
+export function buildVolumeCreativeWorkNode(
+  volume: VolumeEntry,
+  locale: Locale,
+  pageUrl: string
+): Record<string, unknown> | null {
+  if (volume.status !== 'public') return null;
+  const copy = volume.localized[locale];
+  return {
+    '@type': 'Book',
+    '@id': `${OFFICIAL_URLS.site}/volumes.html#${volume.id}`,
+    name: copy.title,
+    description: copy.description,
+    inLanguage: locale,
+    url: pageUrl,
+    ...(volume.coverAsset ? { image: `${OFFICIAL_URLS.site}${volume.coverAsset}` } : {}),
+  };
+}
+
+export function buildArchiveCreativeWorkNode(
+  book: ArchiveBookEntry,
+  locale: Locale,
+  pageUrl: string
+): Record<string, unknown> | null {
+  if (book.status !== 'unlocked' || book.editorialStatus !== 'published') return null;
+  const copy = book.localized[locale];
+  return {
+    '@type': 'CreativeWork',
+    '@id': `${OFFICIAL_URLS.site}/arquivo.html#${book.id}`,
+    name: copy.folioTitle,
+    description: copy.synopsis,
+    inLanguage: locale,
+    url: pageUrl,
+    image: `${OFFICIAL_URLS.site}${book.coverAsset}`,
+  };
 }
 
 export function buildStructuredDataJson(input: StructuredDataInput): string {
@@ -45,24 +115,19 @@ export function buildStructuredDataJson(input: StructuredDataInput): string {
     },
   ];
 
-  if (input.includeCharacter) {
-    const profileUrl =
-      input.characterProfileUrl ?? getCanonicalUrl('sydney-smoke', input.locale);
+  if (input.includeCharacter || input.characterId) {
+    const pool = input.characters ?? getPublishedCharacters();
+    const targetCharacter = input.characterId
+      ? getCharacterById(input.characterId, pool)
+      : pool.find((c) => c.status === 'published' && c.permissions.allowInStructuredData);
 
-    graph.push({
-      '@type': 'Thing',
-      '@id': `${OFFICIAL_URLS.site}/sydney-smoke.html#character`,
-      name: 'Sydney Smoke',
-      description:
-        input.locale === 'pt-BR'
-          ? 'Personagem ficcional protagonista de WHITEWAKE.'
-          : input.locale === 'ru'
-            ? 'Вымышленная протагонистка вселенной WHITEWAKE.'
-            : 'Fictional protagonist of WHITEWAKE.',
-      image: input.characterImageUrl ?? `${OFFICIAL_URLS.site}/assets/images/sydney.webp`,
-      url: profileUrl,
-      sameAs: OFFICIAL_URLS.sydneyEncyclopedia,
-    });
+    if (targetCharacter) {
+      const node = buildCharacterThingNode(targetCharacter, input.locale, {
+        imageUrl: input.characterImageUrl,
+        profileUrl: input.characterProfileUrl,
+      });
+      if (node) graph.push(node);
+    }
   }
 
   return JSON.stringify({

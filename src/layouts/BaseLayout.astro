@@ -26,6 +26,7 @@ export interface Props {
   description?: string;
   ogImage?: string;
   includeCharacterJsonLd?: boolean;
+  characterId?: string;
   characterProfileUrl?: string;
   noIndex?: boolean;
 }
@@ -37,6 +38,7 @@ const {
   description: customDesc,
   ogImage = `${OFFICIAL_URLS.site}/assets/images/banner.webp`,
   includeCharacterJsonLd = false,
+  characterId,
   characterProfileUrl,
   noIndex = false,
 } = Astro.props;
@@ -53,6 +55,7 @@ const structuredData = buildStructuredDataJson({
   title,
   description,
   includeCharacter: includeCharacterJsonLd,
+  characterId,
   characterProfileUrl,
 });
 
