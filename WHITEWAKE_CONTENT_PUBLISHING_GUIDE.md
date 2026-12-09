@@ -63,3 +63,35 @@ node scripts/verify-sync-plan.mjs
 ```
 Somente se `astro check` reportar `0 errors` e `verify-sync-plan.mjs` aprovar todas as rotas, arquivos de verificação, `sitemap.xml` e ausência de arquivos de desenvolvimento em `dist/`, o pacote estará apto para revisão de publicação pelo autor.
 
+---
+
+## 4. Arquitetura de Branches, Publicação (Opção A) e Rollback
+
+### 4.1 Estrutura Oficial de Branches
+- `source/v2.0`: código-fonte oficial Astro + TypeScript homologado (branch de manutenção futura).
+- `main`: site estático compilado efetivamente servido pelo GitHub Pages (`Deploy from a branch → main → /`).
+- `redesign/v2.0`: histórico completo da reconstrução V2.0 (preservado).
+- Materiais privados ou em desenvolvimento não autorizado devem permanecer exclusivamente em diretório local fora do repositório público.
+
+### 4.2 Fluxo de Build e Atualização Futura
+1. Trabalhar e validar alterações públicas em `source/v2.0`:
+   ```powershell
+   npm ci
+   npm audit --omit=dev
+   npm run check
+   npm run build
+   node scripts/verify-sync-plan.mjs
+   ```
+2. Fazer commit e push das alterações de código-fonte exclusivamente em `source/v2.0` (isso **não** dispara publicação no GitHub Pages).
+3. Clonar `main` em um diretório temporário separado e copiar apenas o conteúdo de `dist/` gerado pelo build aprovado, preservando `.git/`, `.github/workflows/indexnow.yml` e `README.md`, e removendo eventuais ativos estáticos aposentados.
+4. Auditar `git status`, `git diff` e conteúdo estático no clone de `main` antes do push (garantindo ausência de `node_modules/`, `src/`, `package*.json`, credenciais ou conteúdo reservado).
+5. Executar `git commit` e `git push origin main` (sem `--force`) e confirmar conclusão com sucesso dos workflows `pages build and deployment` e `WHITEWAKE - IndexNow`, seguida de validação HTTP em `https://whitewake.github.io/`.
+
+### 4.3 Estratégia de Backup e Procedimento de Rollback (Sem Force Push)
+- Preservar marcos imutáveis por tags Git anotadas (`whitewake-v1.2-final` em `574ea7489ebe89c09e2a5ce33a488137e8801c78`, `whitewake-v2.0-gold` no código-fonte, `whitewake-v2.0` na produção publicada) e Git bundles locais em diretório persistente fora do repositório.
+- Caso ocorra indisponibilidade crítica, regressão funcional grave ou risco de segurança em produção, **nunca** usar `git push --force`:
+  1. Clonar `main` em diretório limpo.
+  2. Restaurar a árvore do commit ou tag anterior íntegra via novo commit de reversão (`git rm -rf .` seguido de `git checkout <COMMIT_ALVO> -- .`, preservando `.github/` e arquivos operacionais necessários).
+  3. Executar `git commit -m "revert: rollback production to <TAG_ALVO>"` e `git push origin main`.
+  4. Validar o restabelecimento do GitHub Pages em `https://whitewake.github.io/`.
+

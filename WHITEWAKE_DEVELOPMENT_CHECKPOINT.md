@@ -2,9 +2,11 @@
 ## Development Checkpoint & Incremental Versioning Ledger
 
 - **Repositório oficial:** `https://github.com/WHITEWAKE/whitewake.github.io.git`
-- **Branch de desenvolvimento:** `redesign/v2.0`
-- **Commit de origem (`main` preservada):** `574ea7489ebe89c09e2a5ce33a488137e8801c78` (`574ea74 Fix mobile layout stability and CLS v1.2`)
-- **Trava de produção:** Branch `main` intacta em `574ea74`; branch de desenvolvimento `redesign/v2.0` e tags `whitewake-v2.0-rc01`, `whitewake-v2.0-rc02` e `whitewake-v2.0-rc03` sincronizadas no GitHub sem merge, push ou deploy em `main`/GitHub Pages.
+- **Branch oficial de código-fonte (GOLD):** `source/v2.0`
+- **Branch histórica de reconstrução:** `redesign/v2.0`
+- **Branch de produção (GitHub Pages `/`):** `main` (`bef79d27cb6b2d2e95b10abbbb24c1200222e8f1`, tag `whitewake-v2.0`)
+- **Commit de origem preservado (V1.2):** `574ea7489ebe89c09e2a5ce33a488137e8801c78` (`whitewake-v1.2-final`)
+- **Status de produção:** **WHITEWAKE V2.0 OFFICIALLY RELEASED** em `https://whitewake.github.io/` (Estratégia Opção A — separação integral entre `source/v2.0` e `main`).
 - **Stack verificado (GOLD / RC03.1):** Node `v24.19.0` · npm `11.17.0` · Astro `7.4.14` · Vite `8.4.1` · Sharp `0.35.6` · Zod `4.6.7` · `get-tsconfig@5.0.0-beta.6` · TypeScript `5.9.3` · `@astrojs/check 0.9.12` · `@fontsource/cormorant-garamond 5.3.0` (`OFL-1.1`) · `@fontsource/inter 5.3.0` (`OFL-1.1`)
 
 ---
@@ -57,13 +59,27 @@
 | RC03 (Homologação Final) | `test: validate RC03 official asset integration` | `0a5bbdf` | Polimento mobile/lightbox, `verify-sync-plan.mjs`, checkpoint, QA (`243` checks) e Lighthouse RC03 |
 | RC03 (Sincronização Remota) | `docs: record RC03 remote synchronization in checkpoint` | `6efebd6` | Publicação remota de `redesign/v2.0`, criação/envio de `whitewake-v2.0-rc03` (`0a5bbdf`) e registro de auditoria |
 | RC03.1 (Hardening) | `security: migrate Astro and resolve vulnerable dependencies` | `7f31bf6` | Migração para `astro@7.4.14`, `passthroughImageService()`, `cssMinify: false` e lockfile sem vulnerabilidades |
+| GOLD (Consolidação Pública) | `chore(gold): consolidate RC03.1 hardening and public security decisions` | `01d52ae` | Tag `whitewake-v2.0-gold` e criação de `source/v2.0` após auditoria limpa |
 
 ---
 
 ## RC03.1 — Hardening e Aprovação Integral do Autor
 
-- Atualização homologada para Astro `7.4.14`, Vite `8.4.1`, Sharp `0.35.6` e Zod `4.6.7` (`SEC-01` a `SEC-05` resolvidos; `npm audit` e `npm audit --omit=dev` com zero vulnerabilidades conhecidas).
+- Atualização homologada para Astro `7.4.14`, Vite `8.4.1`, Sharp `0.35.6` e Zod `4.6.7` (`SEC-01` a `SEC-05` resolvidos; `npm audit`, `npm audit --json` e `npm audit --omit=dev` com zero vulnerabilidades conhecidas).
 - **SEC-06 (`public/pinterest-d12e9.html`):** Mantido inalterado por decisão expressa do autor como **`ACCEPTED RESIDUAL RISK`** (presença estática de referências externas sem comprometimento comprovado; arquivo não executado em auditorias).
 - **SEC-07 (`get-tsconfig@5.0.0-beta.6`):** Aceita por decisão do autor conforme fixação oficial do manifesto de `astro@7.4.14`, preservando o `package-lock.json` homologado sem overrides.
-- **Performance e CSS:** Mantido `vite.build.cssMinify: false` para preservar `animation-timeline: scroll()` no parallax (`70.339` bytes brutos / `12.053` bytes em gzip).
+- **Performance e CSS:** Mantido `vite.build.cssMinify: false` para preservar `animation-timeline: scroll()` no parallax (`70.339` bytes brutos / `12.057` bytes em gzip).
 - **Homologação Visual Integral:** Aprovada pelo autor (`10/10 — APPROVED`) em todas as áreas públicas nos três idiomas, autorizando a consolidação GOLD (`source/v2.0`) e a publicação controlada da **FASE 06** no GitHub Pages (`main`). Consulte [whitewake_v2_rc03_1_security_hardening.md](whitewake_v2_rc03_1_security_hardening.md).
+
+---
+
+## FASE 06 — Publicação Oficial em Produção (`WHITEWAKE V2.0`)
+
+- **Backup definitivo da V1.2:** Tag `whitewake-v1.2-final` (`654393a03065909ab03a07474f6dd4da2d009d25` → `574ea7489ebe89c09e2a5ce33a488137e8801c78`) publicada em `origin`; Git bundles persistentes criados e verificados fora do repositório (`C:\WHITEWAKE_BACKUPS\phase06-v2.0-gold-2026-12-08\git-v1.2\`).
+- **Build GOLD reproduzível:** Clone isolado de `source/v2.0` (`01d52ae297896f9c79d51c751659cad43c32c1b2`), `npm ci` (`268` pacotes sem alterar lockfile), `npm audit` (`0` alertas), `npm run check` (`66` arquivos, `0` erros), `npm run build` (`27` páginas em `3,31 s`), `verify-sync-plan.mjs` aprovado e `160/160` arquivos estáticos idênticos por SHA-256 à RC03.1 aprovada.
+- **Deploy em `main` (Opção A):** Sincronização estática em clone separado de `main` (`bef79d27cb6b2d2e95b10abbbb24c1200222e8f1`), mantendo `.github/workflows/indexnow.yml` e `README.md`, aposentando apenas `assets/css/site.css` e `assets/js/site.js`. Push normal sem `--force`.
+- **GitHub Pages & IndexNow:** Workflow `pages build and deployment` (`48195852609`) e `WHITEWAKE - IndexNow` (`48195918032`) concluídos com `success`.
+- **Validação em Produção (`https://whitewake.github.io/`):** `27/27` páginas HTTP `200`, probe inexistente HTTP `404`, `24/24` URLs canônicas em `sitemap.xml`, `7/7` arquivos SEO/verificação ativos, `20/20` capturas reais desktop/mobile sem overflow nem erros de console, e Lighthouse produção (`100` Acessibilidade/Best Practices/SEO em todas as 9 páginas prioritárias, Desktop Performance `99–100`, Mobile Performance `86–100`, CLS `0` mobile).
+- **Tags Oficiais Publicadas:** `whitewake-v1.2-final`, `whitewake-v2.0-rc01`, `whitewake-v2.0-rc02`, `whitewake-v2.0-rc03`, `whitewake-v2.0-gold` (`01d52ae`), `whitewake-v2.0` (`bef79d2`).
+- **Relatório Completo:** Consulte [whitewake_v2_gold_production_release.md](whitewake_v2_gold_production_release.md).
+- **Próxima Etapa Institucional:** `WHITEWAKE — OFFICIAL PRESS & MEDIA KIT` (em conversa dedicada) e execução da auditoria externa **SEO Audit 02 (V2.0)** sobre as `24` URLs canônicas no Google Search Console e Bing Webmaster Tools.
