@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Buttons & Editorial Links (HERO-01.05 & Section 26.6 Interactions)
+   ========================================================================== */
+
+.ww-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-block-size: 46px;
+  padding: 0.72rem 1.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--ww-border-gold);
+  transition:
+    background-color 240ms var(--ww-ease),
+    color 240ms var(--ww-ease),
+    border-color 240ms var(--ww-ease),
+    box-shadow 240ms var(--ww-ease),
+    transform 240ms var(--ww-ease);
+  text-align: center;
+}
+
+.ww-btn span[aria-hidden='true'] {
+  transition: transform 240ms var(--ww-ease);
+}
+
+.ww-btn:hover span[aria-hidden='true'],
+.ww-btn:focus-visible span[aria-hidden='true'] {
+  transform: translateX(3px);
+}
+
+.ww-btn-primary {
+  background-color: var(--ww-accent-gold);
+  border-color: var(--ww-accent-gold);
+  color: var(--ww-bg-void);
+}
+
+.ww-btn-primary:hover,
+.ww-btn-primary:focus-visible {
+  background-color: var(--ww-accent-gold-hover);
+  border-color: var(--ww-accent-gold-hover);
+  box-shadow: 0 8px 26px rgba(191, 160, 106, 0.22);
+  transform: translateY(-1px);
+}
+
+.ww-btn-secondary {
+  background-color: rgba(14, 14, 17, 0.84);
+  color: var(--ww-fg-ivory);
+  border-color: var(--ww-border-gold);
+}
+
+.ww-btn-secondary:hover,
+.ww-btn-secondary:focus-visible {
+  background-color: var(--ww-bg-surface);
+  border-color: var(--ww-accent-gold-hover);
+  color: var(--ww-fg-ivory);
+  transform: translateY(-1px);
+}
+
+.ww-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 40px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--ww-accent-gold);
+  border-bottom: 1px solid rgba(191, 160, 106, 0.42);
+  padding-bottom: 0.15rem;
+  transition: color 220ms var(--ww-ease), border-color 220ms var(--ww-ease), gap 220ms var(--ww-ease);
+}
+
+.ww-text-link:hover,
+.ww-text-link:focus-visible {
+  color: var(--ww-fg-ivory);
+  border-color: var(--ww-fg-ivory);
+  gap: 0.65rem;
+}
+
+
+/* ==========================================================================
+   Page Intro, Filters & Empty States
+   ========================================================================== */
+
+.ww-page-intro {
+  padding-block: clamp(2rem, 3.8vw, 3.1rem) clamp(1.35rem, 2.4vw, 2rem);
+  border-bottom: 1px solid var(--ww-border-subtle);
+}
+
+.ww-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--ww-fg-silver);
+  margin-bottom: 0.9rem;
+}
+
+.ww-breadcrumbs a:hover {
+  color: var(--ww-accent-gold-hover);
+}
+
+.ww-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.ww-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 0.4rem 0.95rem;
+  background-color: var(--ww-bg-obsidian);
+  border: 1px solid var(--ww-border-subtle);
+  color: var(--ww-fg-silver);
+  font-size: 0.8rem;
+  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+
+.ww-filter-btn:hover {
+  color: var(--ww-fg-ivory);
+  border-color: var(--ww-border-strong);
+}
+
+.ww-filter-btn[aria-pressed='true'] {
+  background-color: var(--ww-bg-surface);
+  border-color: var(--ww-accent-gold);
+  color: var(--ww-accent-gold-hover);
+}
+
+.ww-empty-state {
+  border-top: 1px solid var(--ww-border-subtle);
+  padding: 2.5rem 1.75rem;
+  text-align: center;
+}
+
+.ww-empty-state[hidden] {
+  display: none;
+}
+
+.ww-empty-state p {
+  margin-inline: auto;
+}
+

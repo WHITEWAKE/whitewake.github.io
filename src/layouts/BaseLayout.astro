@@ -1,8 +1,5 @@
 ---
-import '../styles/fonts.css';
-import '../styles/design-system.css';
-import '../styles/motion.css';
-import '../styles/experience.css';
+import '../styles/index.css';
 import { getDictionary } from '../i18n';
 import {
   LOCALE_META,
@@ -173,6 +170,6 @@ const preloadFonts =
       <span aria-hidden="true">↑</span>
     </button>
     <LocaleBanner locale={locale} routeKey={routeKey} />
-    <script src="../scripts/portal.ts"></script>
+    <script src="../scripts/core/bootstrap.ts"></script>
   </body>
 </html>

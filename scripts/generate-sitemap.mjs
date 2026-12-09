@@ -162,3 +162,4 @@ if (process.argv[1]?.endsWith('generate-sitemap.mjs')) {
     console.log(`[SITEMAP GENERATED] Wrote ${publicSitemapPath} (${getRegistrySnapshot().counts.canonicalUrls} canonical URLs).`);
   }
 }
+

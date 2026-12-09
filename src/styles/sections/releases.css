@@ -1,0 +1,123 @@
+/* ==========================================================================
+   HOME-08 & REL-01: Grouped Editorial Releases
+   ========================================================================== */
+
+.ww-release-lead-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4.5vw, 3.5rem);
+  align-items: center;
+  border-top: 1px solid var(--ww-border-gold);
+  border-bottom: 1px solid var(--ww-border-subtle);
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: 2.5rem;
+}
+
+.ww-release-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ww-release-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-bottom: 1px solid var(--ww-border-subtle);
+  background-color: var(--ww-bg-obsidian);
+  min-inline-size: 0;
+  transition: transform 280ms var(--ww-ease), background-color 280ms var(--ww-ease);
+}
+
+.ww-release-card:hover {
+  background-color: var(--ww-bg-surface);
+  transform: translateY(-2px);
+}
+
+.ww-release-card[hidden] {
+  display: none;
+}
+
+.ww-release-thumb {
+  aspect-ratio: 16 / 10;
+  background-color: var(--ww-bg-surface);
+  overflow: clip;
+}
+
+.ww-release-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ww-ease), filter 320ms ease;
+}
+
+.ww-release-card:hover .ww-release-thumb img,
+.ww-release-lead-panel:hover .ww-release-thumb img {
+  transform: scale(1.035);
+}
+
+.ww-release-body {
+  padding: 1.25rem 1.35rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-inline-size: 0;
+}
+
+.ww-release-card h3,
+.ww-release-card h2.ww-card-title {
+  font-family: var(--ww-font-serif);
+  font-weight: 500;
+  font-size: clamp(1.24rem, 1.8vw, 1.48rem);
+  line-height: 1.24;
+  color: var(--ww-fg-ivory);
+  margin-bottom: 0.15rem;
+}
+
+.ww-release-original {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ww-fg-silver);
+  margin-bottom: 0.2rem;
+}
+
+.ww-release-card p {
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.ww-release-foot {
+  padding: 0.85rem 1.35rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+  border-top: 1px solid var(--ww-border-subtle);
+}
+
+.ww-release-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ww-variant-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: 32px;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ww-border-subtle);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ww-fg-silver);
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.ww-variant-link:hover,
+.ww-variant-link:focus-visible {
+  border-color: var(--ww-accent-gold);
+  color: var(--ww-accent-gold-hover);
+}
+

@@ -1,0 +1,111 @@
+/* ==========================================================================
+   HOME-05 & AST-01: Asterra Panoramic Environment & Exploration
+   ========================================================================== */
+
+.ww-asterra-panorama {
+  position: relative;
+  overflow: clip;
+  min-block-size: clamp(440px, 37vw, 660px);
+  display: grid;
+  align-items: end;
+  border-bottom: 1px solid var(--ww-border-subtle);
+  background-color: var(--ww-bg-void);
+}
+
+.ww-asterra-panorama-media {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.ww-asterra-panorama-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 24%;
+}
+
+.ww-asterra-panorama-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(8, 8, 9, 0.92) 0%,
+      rgba(8, 8, 9, 0.56) 34%,
+      rgba(8, 8, 9, 0.12) 62%,
+      rgba(8, 8, 9, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 80% at 14% 88%,
+      rgba(8, 8, 9, 0.78) 0%,
+      rgba(8, 8, 9, 0.36) 48%,
+      transparent 76%
+    );
+  pointer-events: none;
+}
+
+.ww-asterra-panorama-content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(2.5rem, 5.5vw, 4.25rem);
+}
+
+.ww-asterra-hero {
+  position: relative;
+  min-block-size: clamp(480px, 42vw, 720px);
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  border-bottom: 1px solid var(--ww-border-subtle);
+  background-color: var(--ww-bg-void);
+}
+
+.ww-asterra-hero h1 {
+  font-size: clamp(3.3rem, 8.2vw, 7.4rem);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.ww-asterra-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  margin-bottom: 3rem;
+}
+
+.ww-asterra-feature {
+  border-top: 1px solid var(--ww-border-gold);
+  padding-top: 1.35rem;
+}
+
+.ww-asterra-feature h3 {
+  margin-bottom: 0.65rem;
+}
+
+.ww-asterra-horizon-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2.25rem;
+  border-top: 1px solid var(--ww-border-subtle);
+  padding-top: 2rem;
+}
+
+.ww-asterra-horizon-item {
+  border-inline-start: 1px solid var(--ww-border-subtle);
+  padding-inline-start: 1rem;
+}
+
+.ww-asterra-horizon-item h4 {
+  font-family: var(--ww-font-serif);
+  font-weight: 500;
+  font-size: 1.18rem;
+  color: var(--ww-fg-ivory);
+  margin-bottom: 0.25rem;
+}
+
+.ww-asterra-horizon-item p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+

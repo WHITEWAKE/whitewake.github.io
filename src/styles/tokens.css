@@ -1,0 +1,48 @@
+/* ==========================================================================
+   WHITEWAKE — Official Design System v2.0 (RC02 Cinematic Literary Edition)
+   Tokens, Typography, Editorial Asymmetry, Studio Surfaces & Responsive System
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Official Palette (Refined RC02: Calmer Institutional Gold & Deep Void) */
+  --ww-bg-void: #080809;
+  --ww-bg-obsidian: #121215;
+  --ww-bg-surface: #1A1A1E;
+  --ww-bg-header: #010101;
+  --ww-fg-ivory: #F5F3EF;
+  --ww-fg-silver: #B8B8C0;
+  --ww-accent-gold: #BFA06A;
+  --ww-accent-gold-hover: #D4B782;
+
+  /* Derived Hairlines, Shadows & Localized Scrims */
+  --ww-border-subtle: rgba(184, 184, 192, 0.14);
+  --ww-border-strong: rgba(184, 184, 192, 0.28);
+  --ww-border-gold: rgba(191, 160, 106, 0.44);
+
+  /* HERO-01.03: Localized right-side protection leaving Sydney Smoke luminous bottom-left */
+  --ww-scrim-hero-bottom: linear-gradient(
+    to top,
+    rgba(8, 8, 9, 0.86) 0%,
+    rgba(8, 8, 9, 0.34) 16%,
+    rgba(8, 8, 9, 0) 42%
+  );
+  --ww-scrim-hero-side: linear-gradient(
+    to left,
+    rgba(8, 8, 9, 0.86) 0%,
+    rgba(8, 8, 9, 0.62) 28%,
+    rgba(8, 8, 9, 0.18) 54%,
+    rgba(8, 8, 9, 0) 76%
+  );
+
+  /* Typography */
+  --ww-font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  --ww-font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout Rhythm */
+  --ww-container: min(1240px, calc(100% - 2.5rem));
+  --ww-header-height: 78px;
+  --ww-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+

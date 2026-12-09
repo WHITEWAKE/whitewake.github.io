@@ -1,0 +1,273 @@
+/* ==========================================================================
+   HOME-09 & GAL-01: Official Art Exhibition Gallery & Lightbox
+   ========================================================================== */
+
+.ww-gallery-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.ww-gallery-preview-item,
+.ww-gallery-card {
+  border-bottom: 1px solid var(--ww-border-subtle);
+  background-color: var(--ww-bg-obsidian);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  transition: border-color 240ms ease, background-color 240ms ease;
+}
+
+.ww-gallery-preview-item:hover,
+.ww-gallery-card:hover {
+  border-bottom-color: var(--ww-accent-gold);
+  background-color: var(--ww-bg-surface);
+}
+
+.ww-gallery-preview-media,
+.ww-gallery-card-media {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--ww-bg-surface);
+  overflow: clip;
+}
+
+/* Individual aspect-ratio handling per artwork category/format in Full Gallery */
+.ww-gallery-card[data-aspect='wide'] {
+  grid-column: span 2;
+}
+
+.ww-gallery-card[data-aspect='wide'] .ww-gallery-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+.ww-gallery-card[data-aspect='portrait'] .ww-gallery-card-media {
+  aspect-ratio: 3 / 4;
+}
+
+.ww-gallery-card[data-aspect='sheet'] .ww-gallery-card-media {
+  aspect-ratio: 4 / 3;
+  background-color: #0D0D10;
+}
+
+.ww-gallery-card[data-aspect='sheet'] .ww-gallery-card-media img {
+  object-fit: contain;
+  padding: 0.4rem;
+}
+
+button.ww-gallery-card-media {
+  padding: 0;
+  border: 0;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.ww-gallery-preview-media img,
+.ww-gallery-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.95);
+  transition: transform 440ms var(--ww-ease), filter 320ms var(--ww-ease);
+}
+
+.ww-gallery-preview-item:hover .ww-gallery-preview-media img,
+.ww-gallery-card:hover .ww-gallery-card-media img,
+.ww-gallery-card-media:focus-visible img {
+  transform: scale(1.045);
+  filter: brightness(1.05);
+}
+
+.ww-zoom-cue {
+  position: absolute;
+  inset-inline-end: 0.65rem;
+  inset-block-end: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  background-color: rgba(8, 8, 9, 0.72);
+  border: 1px solid rgba(191, 160, 106, 0.45);
+  color: var(--ww-fg-ivory);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 240ms var(--ww-ease), transform 240ms var(--ww-ease);
+  pointer-events: none;
+}
+
+.ww-gallery-preview-item:hover .ww-zoom-cue,
+.ww-gallery-card:hover .ww-zoom-cue,
+.ww-gallery-card-media:focus-visible .ww-zoom-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ww-gallery-preview-item figcaption,
+.ww-gallery-card figcaption {
+  padding: 0.85rem 0.95rem;
+  font-size: 0.84rem;
+  color: var(--ww-fg-silver);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+}
+
+.ww-gallery-code {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ww-accent-gold);
+  white-space: nowrap;
+}
+
+.ww-gallery-full-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 1.35rem;
+}
+
+.ww-gallery-card[hidden] {
+  display: none;
+}
+
+/* Native Lightbox Dialog */
+.ww-lightbox {
+  max-width: min(94dvw, 1180px);
+  max-height: 94dvh;
+  background-color: var(--ww-bg-obsidian);
+  color: var(--ww-fg-ivory);
+  border: 1px solid var(--ww-border-strong);
+  padding: 1rem 1.25rem 1.25rem;
+  margin: auto;
+}
+
+.ww-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.ww-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ww-lightbox-btn[hidden],
+.ww-lightbox-bar [hidden] {
+  display: none;
+}
+
+.ww-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 42px;
+  min-block-size: 42px;
+  padding-inline: 0.75rem;
+  background-color: var(--ww-bg-surface);
+  border: 1px solid var(--ww-border-subtle);
+  color: var(--ww-fg-ivory);
+  font-size: 0.85rem;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.ww-lightbox-btn:hover {
+  border-color: var(--ww-accent-gold);
+  color: var(--ww-accent-gold-hover);
+}
+
+.ww-lightbox-img {
+  max-height: 74dvh;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.ww-lightbox-caption {
+  margin: 0.85rem auto 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ww-fg-ivory);
+}
+
+/* ==========================================================================
+   ERR-01: The Absence (Contemplative 404 Page)
+   ========================================================================== */
+
+.ww-absence-stage {
+  position: relative;
+  min-block-size: clamp(500px, calc(100svh - var(--ww-header-height) - 120px), 780px);
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: radial-gradient(circle at 50% 48%, #101014 0%, #050506 72%);
+  padding-block: clamp(4rem, 9vw, 7rem);
+  text-align: center;
+}
+
+.ww-absence-ring,
+.ww-absence-ring-inner {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.ww-absence-ring {
+  inline-size: min(72vw, 480px);
+  block-size: min(72vw, 480px);
+  border: 1px solid rgba(184, 184, 192, 0.14);
+  border-top-color: rgba(191, 160, 106, 0.42);
+  border-inline-start-color: transparent;
+}
+
+.ww-absence-ring-inner {
+  inline-size: min(50vw, 330px);
+  block-size: min(50vw, 330px);
+  border: 1px solid rgba(184, 184, 192, 0.1);
+  border-bottom-color: rgba(184, 184, 192, 0.34);
+  border-inline-end-color: transparent;
+}
+
+.ww-absence-content {
+  position: relative;
+  z-index: 2;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.ww-absence-code {
+  display: block;
+  font-family: var(--ww-font-serif);
+  font-size: clamp(4.75rem, 13vw, 9.5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: 0.08em;
+  color: rgba(245, 243, 239, 0.92);
+  margin-bottom: 1rem;
+}
+
+.ww-absence-content h1 {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.ww-absence-content p {
+  margin-inline: auto;
+}
+

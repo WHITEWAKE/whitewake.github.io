@@ -20,3 +20,4 @@ console.log(` - Synced lyric entries: ${result.syncedLines}`);
 for (const [name, info] of Object.entries(result.checksums)) {
   console.log(` - ${name}: ${info.bytes} bytes (sha256:${info.sha256})`);
 }
+

@@ -1,0 +1,272 @@
+/* ==========================================================================
+   HERO-01: Cinematic Homepage Opening
+   ========================================================================== */
+
+.ww-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(540px, calc(100svh - var(--ww-header-height)), 880px);
+  overflow: clip;
+  background-color: var(--ww-bg-void);
+}
+
+.ww-hero-media,
+.ww-hero-scrim {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.ww-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 32%;
+}
+
+.ww-hero-scrim {
+  background: var(--ww-scrim-hero-bottom), var(--ww-scrim-hero-side);
+  pointer-events: none;
+}
+
+/* HERO-01.04: Moderately elevated, monumentally framed with refined letter-spacing */
+.ww-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(2.8rem, 6vw, 4.5rem) clamp(3.4rem, 7.5vw, 5.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.ww-hero-content h1 {
+  font-size: clamp(3rem, 7.4vw, 7.15rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.55);
+}
+
+.ww-hero-tagline {
+  font-family: var(--ww-font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.25vw, 2rem);
+  line-height: 1.35;
+  color: var(--ww-fg-ivory);
+  margin-bottom: 0.85rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.ww-hero-desc {
+  max-width: 44ch;
+  color: #EAE7E1;
+  margin-bottom: 1.65rem;
+  text-wrap: pretty;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.ww-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: flex-end;
+}
+
+@media (max-height: 540px) and (orientation: landscape) and (min-width: 801px) {
+  .ww-hero {
+    min-block-size: 440px;
+  }
+
+  .ww-hero-content {
+    padding-block: 2rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .ww-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-block-size: 0;
+  }
+
+  .ww-hero-media {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1911 / 823;
+    flex-shrink: 0;
+    background-color: var(--ww-bg-obsidian);
+  }
+
+  .ww-hero-media img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1911 / 823;
+    object-fit: cover;
+  }
+
+  .ww-hero-scrim {
+    display: none;
+  }
+
+  .ww-hero-content {
+    align-items: flex-start;
+    text-align: left;
+    padding-block: 1.9rem 2.5rem;
+  }
+
+  .ww-hero-content h1 {
+    font-size: clamp(2.4rem, 10.5vw, 3.6rem);
+    letter-spacing: 0.03em;
+  }
+
+  .ww-actions {
+    justify-content: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   HOME-02: Editorial Spotlight Band
+   ========================================================================== */
+
+.ww-release-spotlight {
+  padding-block: 1.65rem;
+  background-color: var(--ww-bg-obsidian);
+  border-top: 1px solid var(--ww-border-subtle);
+  border-bottom: 1px solid var(--ww-border-subtle);
+}
+
+.ww-spotlight-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem 2.25rem;
+}
+
+.ww-spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.ww-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ww-accent-gold);
+}
+
+.ww-meta-note {
+  font-size: 0.78rem;
+  color: var(--ww-fg-silver);
+}
+
+.ww-spotlight-card h2 {
+  font-size: clamp(1.32rem, 2.15vw, 1.82rem);
+  margin-bottom: 0.35rem;
+}
+
+.ww-spotlight-card p {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+}
+
+.ww-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   HOME-03: Asymmetric Literary Presentation
+   ========================================================================== */
+
+.ww-editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.ww-asymmetric-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 6.5vw, 6rem);
+  align-items: end;
+}
+
+.ww-asymmetric-quote h2 {
+  font-size: clamp(2.25rem, 4.4vw, 3.85rem);
+  line-height: 1.04;
+}
+
+.ww-asymmetric-prose {
+  padding-top: 0.75rem;
+  border-inline-start: 1px solid var(--ww-border-gold);
+  padding-inline-start: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* ==========================================================================
+   HOME-04: Homepage Unboxed Cinematic Character Presence
+   ========================================================================== */
+
+.ww-home-sydney-stage {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(2rem, 5.5vw, 5rem);
+  align-items: center;
+}
+
+.ww-home-sydney-media {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 1087 / 1447;
+  max-inline-size: 460px;
+  inline-size: 100%;
+  margin-inline: auto;
+  background-color: var(--ww-bg-void);
+}
+
+.ww-home-sydney-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(8, 8, 9, 0.58) 100%);
+  pointer-events: none;
+}
+
+.ww-home-sydney-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+}
+
+.ww-home-sydney-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.ww-home-sydney-name {
+  font-size: clamp(2.85rem, 5.8vw, 5rem);
+  line-height: 0.98;
+  margin-bottom: 0.55rem;
+}
+
+.ww-character-sub {
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ww-accent-gold);
+  margin-bottom: 1.5rem;
+}
+

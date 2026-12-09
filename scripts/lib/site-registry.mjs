@@ -21,3 +21,4 @@ export function loadPlatformConfig() {
 export function getRegistrySnapshot() {
   return registryMod.getSitePlatformRegistry();
 }
+

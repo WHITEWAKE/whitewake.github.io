@@ -1,0 +1,61 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--ww-bg-void);
+  color: var(--ww-fg-ivory);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--ww-header-height) + 1.25rem);
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[id] {
+  scroll-margin-top: calc(var(--ww-header-height) + 1.25rem);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ww-bg-void);
+  color: var(--ww-fg-ivory);
+  font-family: var(--ww-font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ww-accent-gold);
+  outline-offset: 4px;
+}
+

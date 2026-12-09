@@ -31,3 +31,4 @@ console.log(` - Baseline reference: ${result.summary.baselineRef}`);
 console.log(` - Preserved editorial routes: ${result.summary.preservedRouteCount}/${result.summary.expectedRouteCount}`);
 console.log(` - Synced lyric lines verified: ${result.summary.syncedLines}`);
 console.log(' - Audio, cover, manifest, CSS/JS dependencies & noindex policy verified.');
+

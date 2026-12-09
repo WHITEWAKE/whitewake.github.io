@@ -1,0 +1,71 @@
+.ww-wrap {
+  width: var(--ww-container);
+  margin-inline: auto;
+}
+
+.ww-skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -120px;
+  background: var(--ww-accent-gold);
+  color: var(--ww-bg-void);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.1rem;
+  z-index: 100;
+}
+
+.ww-skip:focus {
+  inset-block-start: 0.75rem;
+}
+
+.ww-visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+
+/* ==========================================================================
+   Shared Editorial Section Foundations (Reduced Boxiness, Depth Alternation)
+   ========================================================================== */
+
+.ww-section {
+  position: relative;
+  padding-block: clamp(3.5rem, 6.5vw, 6rem);
+  border-bottom: 1px solid var(--ww-border-subtle);
+  overflow-x: clip;
+}
+
+.ww-section-obsidian {
+  background: radial-gradient(circle at 50% 0%, rgba(191, 160, 106, 0.045), transparent 58%),
+    var(--ww-bg-obsidian);
+}
+
+.ww-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.ww-section-head h2 {
+  margin-bottom: 0;
+}
+
+.ww-hairline {
+  inline-size: 3.25rem;
+  block-size: 1px;
+  background-color: var(--ww-accent-gold);
+  margin-bottom: 1.25rem;
+  opacity: 0.72;
+}
+

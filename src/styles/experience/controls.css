@@ -1,0 +1,320 @@
+/* --------------------------------------------------------------------------
+   EXP-02: Dynamic Hero Atmospheric Veils, Orbits & Scroll Cue
+   -------------------------------------------------------------------------- */
+.ww-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 26% 62%, rgba(245, 243, 239, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 74% 34%, rgba(191, 160, 106, 0.11) 0%, transparent 44%);
+  transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0);
+  will-change: transform;
+}
+
+.ww-hero-orbits {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(calc(var(--hero-px, 0px) * -0.65), calc(var(--hero-py, 0px) * -0.65), 0);
+  will-change: transform;
+}
+
+.ww-hero-orbits::before,
+.ww-hero-orbits::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(191, 160, 106, 0.14);
+}
+
+.ww-hero-orbits::before {
+  width: min(62vw, 680px);
+  height: min(62vw, 680px);
+  right: -12%;
+  top: -18%;
+}
+
+.ww-hero-orbits::after {
+  width: min(44vw, 480px);
+  height: min(44vw, 480px);
+  right: -4%;
+  top: -6%;
+  border-color: rgba(245, 243, 239, 0.08);
+}
+
+.ww-hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ww-fg-silver);
+  opacity: 0.8;
+}
+
+.ww-hero-scroll-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--ww-accent-gold);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-ww-mode='reduced']) .ww-hero-scroll-line {
+    animation: ww-cue-pulse 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes ww-cue-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleX(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.1);
+  }
+}
+
+@media (max-width: 800px) {
+  .ww-hero-media {
+    position: relative;
+  }
+
+  .ww-hero-media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 36%;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--ww-bg-void) 0%, transparent 100%);
+  }
+
+  .ww-hero-orbits::before {
+    width: 260px;
+    height: 260px;
+    right: -80px;
+    top: 12px;
+  }
+
+  .ww-hero-orbits::after {
+    display: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   EXP-06: Asterra Atmospheric Dual-Moon Veil
+   -------------------------------------------------------------------------- */
+.ww-asterra-hero::after,
+.ww-asterra-panorama::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 62% 24%, rgba(190, 210, 255, 0.14) 0%, transparent 42%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-ww-mode='reduced']) .ww-asterra-hero::after,
+  html:not([data-ww-mode='reduced']) .ww-asterra-panorama::after {
+    animation: ww-moon-breath 11s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ww-moon-breath {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   EXP-07: Literary Volume I Interactive Tilt & Specular Sheen
+   -------------------------------------------------------------------------- */
+[data-tilt-stage] {
+  perspective: 1100px;
+}
+
+[data-tilt-stage] .ww-volume-plate-cover {
+  position: relative;
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.24s var(--ww-ease), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+[data-tilt-stage] .ww-volume-plate-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sheen-x, 50%) var(--sheen-y, 35%),
+    rgba(245, 224, 178, 0.2) 0%,
+    rgba(245, 224, 178, 0.04) 36%,
+    transparent 65%
+  );
+  opacity: var(--sheen-o, 0);
+  transition: opacity 0.28s ease;
+}
+
+html[data-ww-mode='reduced'] [data-tilt-stage] .ww-volume-plate-cover {
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   EXP-08: Gallery View Switcher & Lightbox Adaptive Backdrop
+   -------------------------------------------------------------------------- */
+.ww-gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.ww-gallery-toolbar .ww-filter-bar {
+  margin-bottom: 0;
+}
+
+.ww-view-toggle {
+  display: inline-flex;
+  gap: 0.35rem;
+  border: 1px solid var(--ww-border-subtle);
+  padding: 0.2rem;
+  background: rgba(12, 12, 15, 0.8);
+}
+
+.ww-view-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ww-fg-silver);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.85rem;
+  min-height: 38px;
+}
+
+.ww-view-btn[aria-pressed='true'] {
+  background: rgba(191, 160, 106, 0.18);
+  color: var(--ww-accent-gold-hover);
+}
+
+.ww-lightbox {
+  touch-action: pan-y;
+}
+
+.ww-lightbox::backdrop {
+  background-color: var(--ww-lightbox-mood, rgba(8, 8, 9, 0.92));
+}
+
+/* --------------------------------------------------------------------------
+   EXP-09: Narrative Archive Immersive Reader, Typography & Bookmarks
+   -------------------------------------------------------------------------- */
+.ww-archive-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ww-border-subtle);
+  background: rgba(14, 14, 18, 0.8);
+}
+
+.ww-archive-tool-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ww-archive-tool-btn {
+  border: 1px solid var(--ww-border-subtle);
+  background: rgba(20, 20, 24, 0.9);
+  color: var(--ww-fg-silver);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.75rem;
+  min-height: 36px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.ww-archive-tool-btn:hover,
+.ww-archive-tool-btn[aria-pressed='true'] {
+  border-color: var(--ww-border-gold);
+  color: var(--ww-accent-gold-hover);
+  background: rgba(191, 160, 106, 0.14);
+}
+
+.ww-archive-reading-canvas[data-font-scale='sm'] .ww-archive-page p:not(.ww-eyebrow) {
+  font-size: 0.94rem;
+}
+
+.ww-archive-reading-canvas[data-font-scale='lg'] .ww-archive-page p:not(.ww-eyebrow) {
+  font-size: 1.15rem;
+  line-height: 1.82;
+}
+
+[data-archive-shell][data-immersive='true'] .ww-archive-reader {
+  grid-template-columns: 1fr;
+}
+
+[data-archive-shell][data-immersive='true'] .ww-archive-toc {
+  display: none;
+}
+
+[data-archive-shell][data-immersive='true'] .ww-archive-reading-canvas {
+  max-width: 780px;
+  margin-inline: auto;
+  width: 100%;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-color: var(--ww-border-gold);
+}
+
+.ww-archive-bookmark-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ww-accent-gold);
+}
+
+/* --------------------------------------------------------------------------
+   EXP-10: Releases Counter Pill
+   -------------------------------------------------------------------------- */
+.ww-releases-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.ww-releases-toolbar .ww-filter-bar {
+  margin-bottom: 0;
+}
+
+.ww-gallery-full-grid[hidden],
+.ww-collection-stage[hidden],
+.ww-archive-bookmark-tag[hidden],
+[data-archive-resume][hidden] {
+  display: none !important;
+}
+

@@ -1,0 +1,453 @@
+/* ==========================================================================
+   WHITEWAKE V2.1 — Complete Anime Franchise Experience System
+   EXP-01 Boot, EXP-02 Hero Atmosphere, EXP-03 Navigation, EXP-04..11 Stages
+   Strictly compositor-safe (opacity, transform, clip-path); zero overflow.
+   ========================================================================== */
+
+:root {
+  --ww-theme-glow: rgba(191, 160, 106, 0.14);
+  --ww-theme-mist: rgba(184, 184, 192, 0.08);
+  --ww-theme-accent: #bfa06a;
+  --ww-stage-mood: rgba(24, 22, 32, 0.55);
+}
+
+body[data-page-theme='asterra'] {
+  --ww-theme-glow: rgba(140, 168, 224, 0.16);
+  --ww-theme-mist: rgba(154, 174, 214, 0.1);
+}
+
+body[data-page-theme='characters'],
+body[data-page-theme='sydney-smoke'] {
+  --ww-theme-glow: rgba(212, 183, 130, 0.16);
+  --ww-theme-mist: rgba(226, 222, 236, 0.09);
+}
+
+body[data-page-theme='volumes'],
+body[data-page-theme='archive'] {
+  --ww-theme-glow: rgba(191, 160, 106, 0.18);
+  --ww-theme-mist: rgba(188, 172, 148, 0.08);
+}
+
+body[data-page-theme='gallery'] {
+  --ww-theme-glow: rgba(182, 166, 214, 0.14);
+  --ww-theme-mist: rgba(210, 206, 224, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   EXP-11: Global Ambient Canvas & Atmospheric Layer
+   -------------------------------------------------------------------------- */
+.ww-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.45s var(--ww-ease);
+}
+
+html[data-ww-mode='balanced'] .ww-ambient-canvas {
+  opacity: 0.42;
+}
+
+html[data-ww-mode='reduced'] .ww-ambient-canvas,
+html:not(.js) .ww-ambient-canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-ambient-canvas {
+    display: none;
+  }
+}
+
+/* Keep main sections layered cleanly above the fixed canvas */
+.ww-header {
+  z-index: 60;
+}
+
+main,
+.ww-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   EXP-03: Scroll Progress Indicator & Directional View Transitions
+   -------------------------------------------------------------------------- */
+.ww-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 95;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(
+    90deg,
+    rgba(191, 160, 106, 0.35) 0%,
+    var(--ww-accent-gold) 65%,
+    #f5f3ef 100%
+  );
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes ww-scroll-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .ww-scroll-progress {
+      animation: ww-scroll-progress-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+html[data-ww-mode='reduced'] .ww-scroll-progress {
+  display: none;
+}
+
+/* Directional MPA View Transition refinements */
+@media (prefers-reduced-motion: no-preference) {
+  :active-view-transition-type(forward)::view-transition-old(root) {
+    animation: ww-vt-slide-out-left 260ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  :active-view-transition-type(forward)::view-transition-new(root) {
+    animation: ww-vt-slide-in-right 380ms var(--ww-ease) both;
+  }
+  :active-view-transition-type(back)::view-transition-old(root) {
+    animation: ww-vt-slide-out-right 260ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  :active-view-transition-type(back)::view-transition-new(root) {
+    animation: ww-vt-slide-in-left 380ms var(--ww-ease) both;
+  }
+}
+
+@keyframes ww-vt-slide-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes ww-vt-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ww-vt-slide-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+@keyframes ww-vt-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Experience Mode Selector & Audio Cue Control in Header / Drawer */
+.ww-exp-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ww-mode-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ww-border-subtle);
+  background: rgba(12, 12, 15, 0.72);
+  padding: 2px;
+  gap: 2px;
+}
+
+.ww-mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ww-fg-silver);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.45rem;
+  min-height: 28px;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.ww-mode-btn:hover {
+  color: var(--ww-fg-ivory);
+}
+
+.ww-mode-btn[aria-pressed='true'] {
+  background: rgba(191, 160, 106, 0.18);
+  color: var(--ww-accent-gold-hover);
+}
+
+.ww-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ww-border-subtle);
+  background: rgba(12, 12, 15, 0.72);
+  color: var(--ww-fg-silver);
+  transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
+}
+
+.ww-sound-btn:hover {
+  border-color: var(--ww-border-gold);
+  color: var(--ww-fg-ivory);
+}
+
+.ww-sound-btn[aria-pressed='true'] {
+  border-color: var(--ww-border-gold);
+  background: rgba(191, 160, 106, 0.14);
+  color: var(--ww-accent-gold-hover);
+}
+
+.ww-sound-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1220px) {
+  .ww-header-end .ww-exp-controls {
+    display: none;
+  }
+}
+
+.ww-drawer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.35rem;
+}
+
+.ww-drawer-nav a {
+  counter-increment: ww-drawer-item;
+}
+
+.ww-drawer-nav {
+  counter-reset: ww-drawer-item;
+}
+
+.ww-drawer-nav a::before {
+  content: '0' counter(ww-drawer-item);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--ww-accent-gold);
+  margin-right: auto;
+  padding-right: 0.85rem;
+  opacity: 0.78;
+}
+
+/* Back-to-top floating control */
+.ww-back-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.15rem, env(safe-area-inset-bottom));
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ww-border-gold);
+  background: rgba(8, 8, 9, 0.86);
+  backdrop-filter: blur(10px);
+  color: var(--ww-accent-gold-hover);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ww-ease), transform 0.28s var(--ww-ease), border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.ww-back-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ww-back-top:hover {
+  background: rgba(24, 21, 16, 0.94);
+  border-color: var(--ww-accent-gold-hover);
+}
+
+/* --------------------------------------------------------------------------
+   EXP-01: Cinematic Boot Sequence (First Session Entry on Home Only)
+   -------------------------------------------------------------------------- */
+.ww-boot {
+  display: none;
+}
+
+html.js[data-ww-boot='active'] .ww-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 48%, rgba(28, 25, 36, 0.96) 0%, #050507 68%);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.55s var(--ww-ease), visibility 0.55s var(--ww-ease);
+}
+
+html.js[data-ww-boot='done'] .ww-boot,
+html.js[data-ww-boot='off'] .ww-boot,
+html[data-ww-mode='reduced'] .ww-boot {
+  display: none !important;
+}
+
+.ww-boot.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ww-boot-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.35rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.ww-boot-orbits {
+  position: relative;
+  width: clamp(132px, 24vw, 184px);
+  height: clamp(132px, 24vw, 184px);
+  display: grid;
+  place-items: center;
+}
+
+.ww-boot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(191, 160, 106, 0.36);
+  animation: ww-boot-ring-in 1.25s var(--ww-ease) both;
+}
+
+.ww-boot-ring-outer {
+  inset: -18px;
+  border-color: rgba(184, 184, 192, 0.22);
+  border-style: dashed;
+  animation: ww-boot-spin 9s linear infinite;
+}
+
+.ww-boot-emblem {
+  width: clamp(54px, 10vw, 72px);
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(191, 160, 106, 0.35));
+  animation: ww-boot-emblem-in 0.85s var(--ww-ease) 0.1s both;
+}
+
+.ww-boot-wordmark {
+  width: min(260px, 68vw);
+  height: auto;
+  animation: ww-boot-wordmark-in 0.9s var(--ww-ease) 0.35s both;
+}
+
+.ww-boot-motto {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ww-accent-gold-hover);
+  animation: ww-boot-wordmark-in 0.9s var(--ww-ease) 0.55s both;
+}
+
+.ww-boot-skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  border: 1px solid var(--ww-border-strong);
+  background: rgba(10, 10, 12, 0.72);
+  color: var(--ww-fg-silver);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+}
+
+.ww-boot-skip:hover {
+  border-color: var(--ww-border-gold);
+  color: var(--ww-fg-ivory);
+}
+
+@keyframes ww-boot-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.76) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ww-boot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ww-boot-emblem-in {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ww-boot-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
