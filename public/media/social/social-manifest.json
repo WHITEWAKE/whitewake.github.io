@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-09T19:32:33.546Z",
+  "count": 9,
+  "assets": [
+    {
+      "id": "WHITEWAKE_SOCIAL_1080x1080_INSTITUTIONAL",
+      "fileName": "WHITEWAKE_SOCIAL_1080x1080_INSTITUTIONAL.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1080x1080_INSTITUTIONAL.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1080x1080_INSTITUTIONAL.html",
+      "width": 1080,
+      "height": 1080,
+      "format": "PNG",
+      "sha256": "2a593b86e4ff0289eac80813d9947541896eb89a21c6366d2519fbd37861ee23"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1080x1080_SYDNEY_SMOKE",
+      "fileName": "WHITEWAKE_SOCIAL_1080x1080_SYDNEY_SMOKE.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1080x1080_SYDNEY_SMOKE.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1080x1080_SYDNEY_SMOKE.html",
+      "width": 1080,
+      "height": 1080,
+      "format": "PNG",
+      "sha256": "db760b82b6e5e87b5eeb4ac6dc7ded945cd81a456482fdba483cbdc828c05114"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1080x1350_VOLUME_I",
+      "fileName": "WHITEWAKE_SOCIAL_1080x1350_VOLUME_I.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1080x1350_VOLUME_I.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1080x1350_VOLUME_I.html",
+      "width": 1080,
+      "height": 1350,
+      "format": "PNG",
+      "sha256": "bbf5c51e988e18893b7b2346efa83fcf8af40abc3a7dec6f9cf46b567d0c0904"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1080x1350_WHITE_SMOKE",
+      "fileName": "WHITEWAKE_SOCIAL_1080x1350_WHITE_SMOKE.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1080x1350_WHITE_SMOKE.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1080x1350_WHITE_SMOKE.html",
+      "width": 1080,
+      "height": 1350,
+      "format": "PNG",
+      "sha256": "89b489d47bfe8b1854c091cb6ff899af6dd92c9f14db0c3c9bf05b783d87f543"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1080x1920_STORY_SYDNEY",
+      "fileName": "WHITEWAKE_SOCIAL_1080x1920_STORY_SYDNEY.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1080x1920_STORY_SYDNEY.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1080x1920_STORY_SYDNEY.html",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG",
+      "sha256": "9ce1ae19dc1062652e5a47e6f8d4831566b90e3b71510a2788db7b067e870805"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1080x1920_STORY_UNIVERSE",
+      "fileName": "WHITEWAKE_SOCIAL_1080x1920_STORY_UNIVERSE.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1080x1920_STORY_UNIVERSE.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1080x1920_STORY_UNIVERSE.html",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG",
+      "sha256": "9f6cf733daf4f2f196c5b29a3835d06305523e22662390d75081fbee4c4c9d62"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1920x1080_ASTERRA_WIDE",
+      "fileName": "WHITEWAKE_SOCIAL_1920x1080_ASTERRA_WIDE.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1920x1080_ASTERRA_WIDE.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1920x1080_ASTERRA_WIDE.html",
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "sha256": "d61db65893efb59d43497eb6e10f4652cc96b37b2a35e7456b48d5c05be6c235"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1200x630_OG_PORTAL",
+      "fileName": "WHITEWAKE_SOCIAL_1200x630_OG_PORTAL.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1200x630_OG_PORTAL.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1200x630_OG_PORTAL.html",
+      "width": 1200,
+      "height": 630,
+      "format": "PNG",
+      "sha256": "adf93bf6705a0205b702b4d7a2ee3bd08847ccb8165230a80b361e1734d662f9"
+    },
+    {
+      "id": "WHITEWAKE_SOCIAL_1500x500_BANNER_HEADER",
+      "fileName": "WHITEWAKE_SOCIAL_1500x500_BANNER_HEADER.png",
+      "relativePath": "exports/social/WHITEWAKE_SOCIAL_1500x500_BANNER_HEADER.png",
+      "templatePath": "editorial/templates/social/WHITEWAKE_SOCIAL_1500x500_BANNER_HEADER.html",
+      "width": 1500,
+      "height": 500,
+      "format": "PNG",
+      "sha256": "b39222c46474066e934ab192d6e30f215fe05bde4e939b32e0cf9e3af22db0bd"
+    }
+  ]
+}

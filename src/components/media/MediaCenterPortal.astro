@@ -1,0 +1,587 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDictionary } from '../../i18n';
+import {
+  OFFICIAL_URLS,
+  getLocalizedPath,
+  type Locale,
+} from '../../lib/localization';
+import { WHITEWAKE_DESIGN_TOKENS } from '../../lib/design-system/tokens';
+import { GALLERY_CATEGORIES, getGalleryCategoryLabel } from '../../data/gallery';
+import { getMediaCenterViewModel } from '../../data/media/mediaCenter';
+import { MEDIA_CENTER_COPY } from '../../data/media/pressCopy';
+import '../../styles/features/media-center.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const copy = MEDIA_CENTER_COPY[locale];
+const vm = getMediaCenterViewModel(locale);
+const locTag = vm.locTag;
+const sydneyLocale = vm.sydney?.locales[locale];
+const volLocale = vm.volumeOne?.localized[locale];
+
+const colorSwatches = [
+  { label: 'Void Black', token: '--ww-bg-void', hex: WHITEWAKE_DESIGN_TOKENS.colors.bgVoid },
+  { label: 'Obsidian', token: '--ww-bg-obsidian', hex: WHITEWAKE_DESIGN_TOKENS.colors.bgObsidian },
+  { label: 'Surface', token: '--ww-bg-surface', hex: WHITEWAKE_DESIGN_TOKENS.colors.bgSurface },
+  { label: 'Silver Ivory', token: '--ww-fg-ivory', hex: WHITEWAKE_DESIGN_TOKENS.colors.fgIvory },
+  { label: 'Atmospheric Silver', token: '--ww-fg-silver', hex: WHITEWAKE_DESIGN_TOKENS.colors.fgSilver },
+  { label: 'Institutional Gold', token: '--ww-accent-gold', hex: WHITEWAKE_DESIGN_TOKENS.colors.accentGold },
+  { label: 'Brushed Gold', token: '--ww-accent-gold-hover', hex: WHITEWAKE_DESIGN_TOKENS.colors.accentGoldHover },
+];
+
+const factRows: Array<{ label: string; value: string }> = [
+  { label: locale === 'pt-BR' ? 'Nome Oficial' : locale === 'en' ? 'Official Title' : 'Название', value: 'WHITEWAKE' },
+  {
+    label: locale === 'pt-BR' ? 'Natureza' : locale === 'en' ? 'Nature' : 'Формат',
+    value: dict.hero.description,
+  },
+  {
+    label: locale === 'pt-BR' ? 'Universo' : locale === 'en' ? 'Universe' : 'Вселенная',
+    value: 'Asterra',
+  },
+  {
+    label: locale === 'pt-BR' ? 'Temas Centrais' : locale === 'en' ? 'Core Themes' : 'Темы',
+    value: dict.hero.tagline,
+  },
+  {
+    label: locale === 'pt-BR' ? 'Protagonista' : locale === 'en' ? 'Protagonist' : 'Главная героиня',
+    value: sydneyLocale
+      ? `${sydneyLocale.name} (${sydneyLocale.speciesLabel})`
+      : 'Sydney Smoke (Elyren)',
+  },
+  {
+    label: locale === 'pt-BR' ? 'Obra Literária' : locale === 'en' ? 'Literary Work' : 'Книга',
+    value: volLocale ? `${volLocale.title} (${volLocale.stageLabel})` : 'WHITEWAKE — VOLUME I',
+  },
+  {
+    label: locale === 'pt-BR' ? 'Idiomas do Portal' : locale === 'en' ? 'Portal Languages' : 'Языки портала',
+    value: 'PT-BR · EN · RU',
+  },
+  {
+    label: locale === 'pt-BR' ? 'Portal Oficial' : locale === 'en' ? 'Official Portal' : 'Портал',
+    value: `${OFFICIAL_URLS.site}/`,
+  },
+  {
+    label: locale === 'pt-BR' ? 'Contato Institucional' : locale === 'en' ? 'Press Contact' : 'Контакт',
+    value: 'whitewakeofficial@gmail.com',
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="media-center"
+  pageType="CollectionPage"
+  ogImage={`${OFFICIAL_URLS.site}/media/social/WHITEWAKE_SOCIAL_1200x630_OG_PORTAL.png`}
+>
+  <div
+    data-media-center-root
+    data-copied-label={copy.ui.copiedText}
+    data-copy-default-label={copy.ui.copyText}
+  >
+    <!-- Header Intro -->
+    <section class="ww-page-intro">
+      <div class="ww-wrap">
+        <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+          <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{dict.footer.mediaCenter}</span>
+        </nav>
+
+        <span class="ww-mc-hero-badge">{copy.versionBadge}</span>
+        <p class="ww-eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.heading}</h1>
+        <p class="ww-lead">{copy.lead}</p>
+
+        <div class="ww-mc-actions">
+          <a class="ww-btn ww-btn-primary" href={vm.primaryZipHref} download>
+            {copy.ctaPrimaryPackage}
+          </a>
+          <a class="ww-btn ww-btn-secondary" href="#mc-artwork">
+            {copy.ctaExploreArtwork}
+          </a>
+          <a class="ww-btn ww-btn-secondary" href="#mc-fact-sheet">
+            {copy.sections.factSheetHeading}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial PDFs V1.0 -->
+    {vm.pdfs.length > 0 && (
+      <section class="ww-section ww-section-obsidian" id="mc-pdfs">
+        <div class="ww-wrap">
+          <div class="ww-hairline"></div>
+          <p class="ww-eyebrow">{copy.sections.pdfsEyebrow}</p>
+          <h2>{copy.sections.pdfsHeading}</h2>
+          <p class="ww-lead">{copy.sections.pdfsLead}</p>
+
+          <div class="ww-mc-grid-3">
+            {vm.pdfs.map((pdf) => (
+              <article class="ww-mc-card">
+                <p class="ww-eyebrow">{pdf.id} · PDF · {pdf.sizeLabel}</p>
+                <h3>{pdf.label}</h3>
+                <div class="ww-mc-actions" style="margin-top:auto;">
+                  <a class="ww-btn ww-btn-primary ww-mc-btn-sm" href={pdf.href} download>
+                    {copy.ui.downloadPdf}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Official Fact Sheet -->
+    <section class="ww-section" id="mc-fact-sheet">
+      <div class="ww-wrap">
+        <div class="ww-hairline"></div>
+        <p class="ww-eyebrow">{copy.sections.factSheetEyebrow}</p>
+        <h2>{copy.sections.factSheetHeading}</h2>
+        <p class="ww-lead">{copy.sections.factSheetLead}</p>
+
+        <div class="ww-mc-card">
+          <table class="ww-mc-table">
+            <tbody>
+              {factRows.map((row) => (
+                <tr>
+                  <th>{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div class="ww-mc-notice">{copy.sections.factSheetOmission}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Guidelines & Logo Collection -->
+    <section class="ww-section ww-section-obsidian" id="mc-brand">
+      <div class="ww-wrap">
+        <div class="ww-hairline"></div>
+        <p class="ww-eyebrow">{copy.sections.brandEyebrow}</p>
+        <h2>{copy.sections.brandHeading}</h2>
+        <p class="ww-lead">{copy.sections.brandLead}</p>
+
+        <div class="ww-mc-grid-2" style="margin-bottom:2rem;">
+          <div class="ww-mc-card ww-mc-card-gold">
+            <div class="ww-mc-logo-stage" id="mc-logo-stage" data-bg="dark">
+              <img
+                src="/media/logos/whitewake-wordmark-720w.png"
+                alt="WHITEWAKE Wordmark"
+                width="720"
+                height="240"
+                loading="lazy"
+              />
+            </div>
+            <div class="ww-mc-actions">
+              <button
+                type="button"
+                class="ww-btn ww-btn-primary ww-mc-btn-sm"
+                data-mc-logo-bg="dark"
+                aria-pressed="true"
+              >
+                {copy.ui.previewDark}
+              </button>
+              <button
+                type="button"
+                class="ww-btn ww-btn-secondary ww-mc-btn-sm"
+                data-mc-logo-bg="light"
+                aria-pressed="false"
+              >
+                {copy.ui.previewLight}
+              </button>
+            </div>
+            <h3>{copy.sections.brandLimitationTitle}</h3>
+            <p>{copy.sections.brandLimitationBody}</p>
+            <h3>{copy.sections.brandClearspaceTitle}</h3>
+            <p>{copy.sections.brandClearspaceBody}</p>
+            <h3>{copy.sections.brandBgRuleTitle}</h3>
+            <p>{copy.sections.brandBgRuleBody}</p>
+          </div>
+
+          <div class="ww-mc-card">
+            <h3>{copy.sections.logoDownloadTitle}</h3>
+            <table class="ww-mc-table">
+              <tbody>
+                {vm.brandLogos.map((logo) => (
+                  <tr>
+                    <th>{logo.format} · {logo.dimensions}</th>
+                    <td>
+                      <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href={logo.href} download>
+                        {logo.fileName} ({logo.sizeLabel})
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="ww-eyebrow">DESIGN SYSTEM TOKENS</p>
+        <h3 style="margin-bottom:1rem;">{copy.sections.tokensTitle}</h3>
+        <div class="ww-mc-grid-4">
+          {colorSwatches.map((sw) => (
+            <div class="ww-mc-swatch">
+              <div class="ww-mc-swatch-chip" style={`background-color:${sw.hex};`}></div>
+              <div class="ww-mc-swatch-body">
+                <strong>{sw.hex}</strong>
+                <div style="color:var(--ww-fg-silver); font-size:0.76rem; margin-block:0.2rem 0.5rem;">
+                  {sw.label} ({sw.token})
+                </div>
+                <button
+                  type="button"
+                  class="ww-btn ww-btn-secondary ww-mc-btn-sm"
+                  data-mc-copy={sw.hex}
+                >
+                  {copy.ui.copyText}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Sydney Smoke Single Source Press Profile -->
+    {vm.sydney && sydneyLocale && (
+      <section class="ww-section" id="mc-character">
+        <div class="ww-wrap">
+          <div class="ww-hairline"></div>
+          <p class="ww-eyebrow">{copy.sections.characterEyebrow}</p>
+          <h2>{sydneyLocale.name}</h2>
+          <p class="ww-lead">{copy.sections.characterLead}</p>
+
+          <div class="ww-mc-grid-2">
+            <div class="ww-mc-media-box">
+              <img
+                src="/assets/images/sydney-720.webp"
+                alt={sydneyLocale.portraitAlt}
+                width="720"
+                height="958"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="ww-mc-card">
+              <p>{sydneyLocale.summary}</p>
+              <table class="ww-mc-table">
+                <tbody>
+                  {sydneyLocale.facts.map((fact) => (
+                    <tr>
+                      <th>{fact.label}</th>
+                      <td>{fact.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div class="ww-mc-notice">{copy.sections.characterReferenceNote}</div>
+              <div class="ww-mc-actions">
+                <a class="ww-btn ww-btn-primary ww-mc-btn-sm" href={getLocalizedPath('sydney-smoke', locale)}>
+                  {copy.ui.profilePageCta}
+                </a>
+                <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href={OFFICIAL_URLS.sydneyEncyclopedia} target="_blank" rel="noopener noreferrer">
+                  {copy.ui.dossierCta} ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Asterra & Volume I -->
+    <section class="ww-section ww-section-obsidian" id="mc-world">
+      <div class="ww-wrap">
+        <div class="ww-mc-grid-2">
+          <article class="ww-mc-card">
+            <p class="ww-eyebrow">{copy.sections.worldEyebrow}</p>
+            <h2>{copy.sections.worldHeading}</h2>
+            <p class="ww-lead">{copy.sections.worldLead}</p>
+            <div class="ww-mc-media-box">
+              <img
+                src="/assets/images/responsive/asterra-panorama-1024.webp"
+                alt={dict.homeSections.asterra.imageAlt}
+                width="1024"
+                height="341"
+                loading="lazy"
+              />
+            </div>
+            {copy.sections.worldParagraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            <div class="ww-mc-actions">
+              <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href={getLocalizedPath('asterra', locale)}>
+                {copy.ui.asterraPageCta}
+              </a>
+            </div>
+          </article>
+
+          {vm.volumeOne && volLocale && (
+            <article class="ww-mc-card ww-mc-card-gold">
+              <p class="ww-eyebrow">{copy.sections.literaryEyebrow}</p>
+              <h2>{volLocale.title}</h2>
+              <p class="ww-lead">{volLocale.stageLabel} — {volLocale.lead}</p>
+              <div class="ww-mc-media-box ww-mc-media-contain">
+                <img
+                  src={vm.volumeOne.coverThumbSrc ?? '/assets/images/responsive/whitewake-volume-01-cover-640.webp'}
+                  alt={vm.volumeOne.coverAlt[locale]}
+                  width="640"
+                  height="989"
+                  loading="lazy"
+                />
+              </div>
+              <p>{volLocale.description}</p>
+              <div class="ww-mc-notice">{copy.sections.literaryCoverNote}</div>
+              <div class="ww-mc-actions">
+                <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href={getLocalizedPath('volumes', locale)}>
+                  {copy.ui.volumesPageCta}
+                </a>
+              </div>
+            </article>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Artwork Explorer (PUBLIC_VIEW_ONLY) -->
+    <section class="ww-section" id="mc-artwork">
+      <div class="ww-wrap">
+        <div class="ww-hairline"></div>
+        <p class="ww-eyebrow">{copy.sections.artworkEyebrow}</p>
+        <h2>{copy.sections.artworkHeading}</h2>
+        <p class="ww-lead">{copy.sections.artworkLead}</p>
+        <div class="ww-mc-notice" style="margin-bottom:1.5rem;">{copy.sections.artworkViewOnlyNote}</div>
+
+        <div class="ww-mc-toolbar">
+          <div class="ww-filter-bar" role="group" aria-label={dict.galleryPage.filterLabel}>
+            <button type="button" class="ww-filter-btn" data-mc-cat="all" aria-pressed="true">
+              {copy.ui.allCategories}
+            </button>
+            {GALLERY_CATEGORIES.map((cat) => (
+              <button type="button" class="ww-filter-btn" data-mc-cat={cat.id} aria-pressed="false">
+                {getGalleryCategoryLabel(cat.id, locale)}
+              </button>
+            ))}
+          </div>
+          <label class="ww-visually-hidden" for="mc-art-search">{copy.ui.searchPlaceholder}</label>
+          <input
+            id="mc-art-search"
+            class="ww-mc-search"
+            type="search"
+            placeholder={copy.ui.searchPlaceholder}
+          />
+        </div>
+
+        <div class="ww-mc-art-grid">
+          {vm.galleryItems.map((item) => {
+            const locData = item.localized[locale];
+            return (
+              <article
+                class="ww-mc-card"
+                data-mc-art-card
+                data-category={item.category}
+                data-search={`${item.id} ${locData.title} ${locData.caption} ${item.category}`.toLowerCase()}
+              >
+                <div class={`ww-mc-art-thumb ${item.aspectVariant === 'sheet' ? 'contain' : ''}`}>
+                  <img
+                    src={item.thumbSrc}
+                    alt={locData.alt}
+                    width="640"
+                    height={Math.round((640 * item.height) / item.width)}
+                    style={`object-position:${item.objectPosition};`}
+                    loading="lazy"
+                  />
+                </div>
+                <p class="ww-eyebrow" style="margin:0;">{item.id.toUpperCase()} · {item.width}×{item.height} · PUBLIC_VIEW_ONLY</p>
+                <h3 style="margin:0;">{locData.title}</h3>
+                <p style="margin:0; font-size:0.86rem; color:var(--ww-fg-silver);">{locData.caption}</p>
+                <div class="ww-mc-actions" style="margin-top:auto;">
+                  <button
+                    type="button"
+                    class="ww-btn ww-btn-secondary ww-mc-btn-sm"
+                    data-mc-inspect
+                    data-src={item.thumbSrc}
+                    data-title={`${item.id.toUpperCase()} — ${locData.title}`}
+                    data-desc={`${locData.caption} (${item.width}×${item.height}) — PUBLIC_VIEW_ONLY`}
+                  >
+                    {copy.ui.enlargeArtwork}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p id="mc-art-empty" class="ww-mc-notice" hidden>{copy.ui.noArtworkMatches}</p>
+      </div>
+    </section>
+
+    <!-- Editable Press Releases & Boilerplates -->
+    <section class="ww-section ww-section-obsidian" id="mc-releases">
+      <div class="ww-wrap">
+        <div class="ww-hairline"></div>
+        <p class="ww-eyebrow">{copy.sections.releasesEyebrow}</p>
+        <h2>{copy.sections.releasesHeading}</h2>
+
+        <h3 style="margin-bottom:1rem;">{copy.sections.boilerplatesHeading}</h3>
+        <div class="ww-mc-grid-3" style="margin-bottom:2rem;">
+          {copy.boilerplates.map((bp) => (
+            <article class="ww-mc-card">
+              <p class="ww-eyebrow" style="margin:0;">{bp.label}</p>
+              <p style="font-size:0.88rem; flex:1;">{bp.text}</p>
+              <button type="button" class="ww-btn ww-btn-secondary ww-mc-btn-sm" data-mc-copy={bp.text}>
+                {copy.ui.copyText}
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.85rem;">
+          {copy.pressReleases.map((pr) => (
+            <details class="ww-mc-release">
+              <summary>
+                <div>
+                  <span class="ww-eyebrow" style="display:block; margin-bottom:0.2rem;">{pr.id} // {pr.category}</span>
+                  <strong>{pr.headline}</strong>
+                </div>
+                <span class="ww-btn ww-btn-secondary ww-mc-btn-sm">{copy.ui.readRelease}</span>
+              </summary>
+              <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--ww-border-subtle);">
+                <p style="color:var(--ww-fg-ivory); font-weight:600;">{pr.subheadline}</p>
+                <p>{pr.lead}</p>
+                {pr.body.map((para) => (
+                  <p style="color:var(--ww-fg-silver);">{para}</p>
+                ))}
+                <div class="ww-mc-actions">
+                  <a class="ww-btn ww-btn-primary ww-mc-btn-sm" href={`/media/documents/${locale}/press-releases/${pr.id}.md`} download>
+                    {copy.ui.downloadMd} ({pr.id})
+                  </a>
+                  <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href={`/media/documents/${locale}/press-releases/${pr.id}.html`} download>
+                    {copy.ui.downloadHtml} ({pr.id})
+                  </a>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Ready Pack & Public V1.0 Packages + QR -->
+    <section class="ww-section" id="mc-downloads">
+      <div class="ww-wrap">
+        <div class="ww-hairline"></div>
+        <p class="ww-eyebrow">{copy.sections.socialEyebrow}</p>
+        <h2>{copy.sections.socialHeading}</h2>
+        <p class="ww-lead">{copy.sections.socialLead}</p>
+
+        <div class="ww-mc-grid-4" style="margin-bottom:3rem;">
+          {vm.socialCards.map((card) => (
+            <div class="ww-mc-card">
+              <div class="ww-mc-art-thumb contain">
+                <img src={card.href} alt={card.fileName} loading="lazy" />
+              </div>
+              <p class="ww-eyebrow" style="margin:0;">{card.ratio} · {card.dims} · {card.sizeLabel}</p>
+              <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href={card.href} download>
+                {copy.ui.downloadFile}
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div class="ww-mc-grid-2" style="margin-bottom:2rem;">
+          <div class="ww-mc-card">
+            <p class="ww-eyebrow">{copy.sections.packagesEyebrow}</p>
+            <h2>{copy.sections.packagesHeading}</h2>
+            <p>{copy.sections.packagesLead}</p>
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              {vm.packages.map((pkg) => (
+                <div class="ww-mc-card" style="padding:0.9rem; flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                  <div>
+                    <div style="font-weight:600; font-size:0.92rem;">{pkg.label}</div>
+                    <div style="font-size:0.75rem; color:var(--ww-accent-gold);">{pkg.localeScope} · {pkg.sizeLabel}</div>
+                  </div>
+                  <a class="ww-btn ww-btn-primary ww-mc-btn-sm" href={pkg.href} download>
+                    {copy.ui.downloadZip}
+                  </a>
+                </div>
+              ))}
+            </div>
+            <div class="ww-mc-actions">
+              <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href="/media/PUBLIC_MANIFEST.json" download>
+                PUBLIC_MANIFEST.json
+              </a>
+              <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href="/media/SHA256SUMS.txt" download>
+                SHA256SUMS.txt
+              </a>
+            </div>
+          </div>
+
+          <div class="ww-mc-card ww-mc-card-gold">
+            <p class="ww-eyebrow">INSTITUTIONAL QR CODE</p>
+            <h2>{copy.sections.qrTitle}</h2>
+            <p>{copy.sections.qrLead}</p>
+            <div class="ww-mc-grid-2">
+              {vm.qrCodes.map((qr) => (
+                <div class="ww-mc-card" style="align-items:center; text-align:center;">
+                  <img
+                    src={qr.pngHref}
+                    alt={`WHITEWAKE Official Portal QR (${qr.label})`}
+                    width="180"
+                    height="180"
+                    style="max-width:170px; height:auto;"
+                    loading="lazy"
+                  />
+                  <div class="ww-mc-actions" style="justify-content:center;">
+                    <a class="ww-btn ww-btn-primary ww-mc-btn-sm" href={qr.pngHref} download>PNG</a>
+                    <a class="ww-btn ww-btn-secondary ww-mc-btn-sm" href={qr.svgHref} download>SVG</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Conservative Copyright Notice -->
+        <div class="ww-mc-card">
+          <p class="ww-eyebrow">{copy.sections.rightsEyebrow}</p>
+          <h2>{copy.sections.rightsHeading}</h2>
+          <div class="ww-mc-notice">{copy.sections.rightsBanner}</div>
+          <div class="ww-mc-grid-3">
+            {copy.sections.rightsClauses.map((clause) => (
+              <div>
+                <h3>{clause.title}</h3>
+                <p style="font-size:0.88rem; color:var(--ww-fg-silver);">{clause.text}</p>
+              </div>
+            ))}
+          </div>
+          <p style="margin-top:0.5rem; font-size:0.86rem;">
+            {locTag}: <a class="ww-text-link" href={OFFICIAL_URLS.email}>whitewakeofficial@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="mc-art-dialog" class="ww-mc-dialog" aria-labelledby="mc-dialog-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+      <h2 id="mc-dialog-title" style="margin:0; font-size:1.25rem;">Artwork</h2>
+      <button type="button" id="mc-dialog-close" class="ww-btn ww-btn-primary ww-mc-btn-sm">
+        {copy.ui.closeDialog}
+      </button>
+    </div>
+    <img id="mc-dialog-img" class="ww-mc-dialog-img" src="" alt="" />
+    <p id="mc-dialog-desc" style="margin:0; color:var(--ww-fg-silver); font-size:0.88rem;"></p>
+  </dialog>
+
+  <script src="../../scripts/features/media-center.ts"></script>
+</BaseLayout>
+

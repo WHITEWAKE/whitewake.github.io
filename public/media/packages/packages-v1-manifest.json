@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-09T20:29:02.906526+00:00",
+  "packages": [
+    {
+      "fileName": "WHITEWAKE_PRESS_KIT_PT-BR_V1.0.zip",
+      "relativePath": "packages/WHITEWAKE_PRESS_KIT_PT-BR_V1.0.zip",
+      "bytes": 8384566,
+      "fileCount": 45,
+      "sha256": "566018cc448023c0923da22187aba3e31c8f280a1f56a800d1c5f0f0eca3b9a6",
+      "version": "1.0"
+    },
+    {
+      "fileName": "WHITEWAKE_PRESS_KIT_EN_V1.0.zip",
+      "relativePath": "packages/WHITEWAKE_PRESS_KIT_EN_V1.0.zip",
+      "bytes": 8359016,
+      "fileCount": 45,
+      "sha256": "2412ce00e910275014cfdd2ade2e5263fd6b21d981ede5c16906ffde95cfc08a",
+      "version": "1.0"
+    },
+    {
+      "fileName": "WHITEWAKE_PRESS_KIT_RU_V1.0.zip",
+      "relativePath": "packages/WHITEWAKE_PRESS_KIT_RU_V1.0.zip",
+      "bytes": 8494294,
+      "fileCount": 45,
+      "sha256": "57eac8d2466a7553e0801c30db6ef932e228055da160334b7a99ff55beda06c2",
+      "version": "1.0"
+    },
+    {
+      "fileName": "WHITEWAKE_BRAND_LOGOS_QR_V1.0.zip",
+      "relativePath": "packages/WHITEWAKE_BRAND_LOGOS_QR_V1.0.zip",
+      "bytes": 731851,
+      "fileCount": 24,
+      "sha256": "bd03ca16531f0353a95f1122fb88dd512e94cf69e580bba13a81916713537499",
+      "version": "1.0"
+    },
+    {
+      "fileName": "WHITEWAKE_SOCIAL_CARDS_V1.0.zip",
+      "relativePath": "packages/WHITEWAKE_SOCIAL_CARDS_V1.0.zip",
+      "bytes": 12063850,
+      "fileCount": 15,
+      "sha256": "7fd7130475e24bad5033350122903d0bfa013afb24ca5d846ad482c2656b514e",
+      "version": "1.0"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+/* ==========================================================================
+   PMK-11: Native Integrated Media Center (Route-Scoped Module)
+   Loaded strictly on localized Media Center routes.
+   ========================================================================== */
+
+.ww-mc-hero-badge {
+  display: inline-block;
+  border: 1px solid var(--ww-border-gold);
+  background: rgba(18, 18, 21, 0.9);
+  color: var(--ww-accent-gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ww-mc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ww-mc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ww-mc-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .ww-mc-grid-2,
+  .ww-mc-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ww-mc-card {
+  background-color: var(--ww-bg-obsidian);
+  border: 1px solid var(--ww-border-subtle);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.ww-mc-card-gold {
+  border-color: var(--ww-border-gold);
+}
+
+.ww-mc-notice {
+  background-color: var(--ww-bg-surface);
+  border-inline-start: 3px solid var(--ww-accent-gold);
+  padding: 0.85rem 1.15rem;
+  font-size: 0.88rem;
+  color: var(--ww-fg-ivory);
+}
+
+.ww-mc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.ww-mc-btn-sm {
+  min-block-size: 38px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.74rem;
+}
+
+.ww-mc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ww-mc-table th,
+.ww-mc-table td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--ww-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ww-mc-table th {
+  width: 34%;
+  color: var(--ww-fg-ivory);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ww-mc-table td {
+  color: var(--ww-fg-silver);
+  overflow-wrap: anywhere;
+}
+
+.ww-mc-logo-stage {
+  border: 1px solid var(--ww-border-gold);
+  min-block-size: 170px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #080809;
+  transition: background-color 220ms var(--ww-ease);
+}
+
+.ww-mc-logo-stage[data-bg='light'] {
+  background-color: #F5F3EF;
+}
+
+.ww-mc-logo-stage img {
+  max-inline-size: min(360px, 88%);
+  block-size: auto;
+}
+
+.ww-mc-swatch {
+  border: 1px solid var(--ww-border-subtle);
+  background-color: var(--ww-bg-obsidian);
+  overflow: hidden;
+}
+
+.ww-mc-swatch-chip {
+  block-size: 52px;
+  border-bottom: 1px solid var(--ww-border-subtle);
+}
+
+.ww-mc-swatch-body {
+  padding: 0.7rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.ww-mc-media-box {
+  border: 1px solid var(--ww-border-subtle);
+  background-color: #050506;
+  overflow: hidden;
+}
+
+.ww-mc-media-box img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.ww-mc-media-contain img {
+  object-fit: contain;
+  max-block-size: 420px;
+  margin-inline: auto;
+}
+
+.ww-mc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.ww-mc-search {
+  background-color: var(--ww-bg-obsidian);
+  border: 1px solid var(--ww-border-strong);
+  color: var(--ww-fg-ivory);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.88rem;
+  min-inline-size: min(290px, 100%);
+}
+
+.ww-mc-art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1.15rem;
+}
+
+.ww-mc-art-thumb {
+  aspect-ratio: 16 / 10;
+  background-color: #050506;
+  border-bottom: 1px solid var(--ww-border-subtle);
+  overflow: hidden;
+}
+
+.ww-mc-art-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ww-mc-art-thumb.contain img {
+  object-fit: contain;
+  padding: 0.35rem;
+}
+
+.ww-mc-release {
+  background-color: var(--ww-bg-obsidian);
+  border: 1px solid var(--ww-border-subtle);
+  padding: 1rem 1.25rem;
+}
+
+.ww-mc-release[open] {
+  border-color: var(--ww-border-gold);
+}
+
+.ww-mc-release summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ww-mc-release summary::-webkit-details-marker {
+  display: none;
+}
+
+.ww-mc-dialog {
+  max-inline-size: min(980px, 94vw);
+  max-block-size: 92vh;
+  background-color: var(--ww-bg-obsidian);
+  color: var(--ww-fg-ivory);
+  border: 1px solid var(--ww-border-gold);
+  padding: 1.25rem;
+  margin: auto;
+}
+
+.ww-mc-dialog::backdrop {
+  background: rgba(5, 5, 7, 0.88);
+}
+
+.ww-mc-dialog-img {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 68vh;
+  object-fit: contain;
+  background-color: #050506;
+  margin-block: 0.85rem;
+}
+

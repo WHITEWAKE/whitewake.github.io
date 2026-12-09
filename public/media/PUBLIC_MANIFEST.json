@@ -1,0 +1,490 @@
+{
+  "packageName": "WHITEWAKE_OFFICIAL_PRESS_MEDIA_KIT",
+  "version": "1.0",
+  "classification": "PUBLIC_DISTRIBUTION",
+  "generatedAt": "2026-12-09T20:29:01.292Z",
+  "languages": [
+    "pt-BR",
+    "en",
+    "ru"
+  ],
+  "totalFiles": 95,
+  "totalBytes": 36593098,
+  "files": [
+    {
+      "path": "documents/en/press-releases/BOILERPLATES_V1.0.html",
+      "bytes": 4263,
+      "sha256": "aecee2026a3a31b5a9983301b4585e943fb895d721ac3371cd049e6c16e137a9"
+    },
+    {
+      "path": "documents/en/press-releases/BOILERPLATES_V1.0.md",
+      "bytes": 3071,
+      "sha256": "1b0f00ee84c4213153a2c57bb60aea3b854a4c523ad1666e43c6956d4609da21"
+    },
+    {
+      "path": "documents/en/press-releases/OFFICIAL_FACT_SHEET_V1.0.html",
+      "bytes": 2881,
+      "sha256": "830d53c0a70a9e18d30c3b42a4ffcef19e7bc377074db3ea9a158d87a7063b20"
+    },
+    {
+      "path": "documents/en/press-releases/OFFICIAL_FACT_SHEET_V1.0.md",
+      "bytes": 1620,
+      "sha256": "423760bcc5f25cd26f0916c8d228b7f8e5246068bad16bcfb94129f19b79a8d8"
+    },
+    {
+      "path": "documents/en/press-releases/PR-01.html",
+      "bytes": 3348,
+      "sha256": "212ca8dc06ef9be52e917b63611434a9d1c503f8b0ef107781c4e839a452f0ff"
+    },
+    {
+      "path": "documents/en/press-releases/PR-01.md",
+      "bytes": 2240,
+      "sha256": "5536628d0890cdd81052d230243aed4c55428a69c25bef1ea73f1c516152a0f8"
+    },
+    {
+      "path": "documents/en/press-releases/PR-02.html",
+      "bytes": 3083,
+      "sha256": "69903ce87dcfdaca7c5a58ef9a543e395c416b69add39bbacc6546a3960e5de2"
+    },
+    {
+      "path": "documents/en/press-releases/PR-02.md",
+      "bytes": 2003,
+      "sha256": "287ac194112945e312da347a5bc0c06a0841d0c33478e3e12e41674e4ff2ad78"
+    },
+    {
+      "path": "documents/en/press-releases/PR-03.html",
+      "bytes": 3212,
+      "sha256": "77f5a7e77425a06f77dbeea15fd3701a2fd51778533a33095eb5b2b0e0be0b38"
+    },
+    {
+      "path": "documents/en/press-releases/PR-03.md",
+      "bytes": 2090,
+      "sha256": "19af05577439dca0fe95d5501ef87c2569ddeaafdabc9ac9986b53e03325e606"
+    },
+    {
+      "path": "documents/en/press-releases/PR-04.html",
+      "bytes": 2863,
+      "sha256": "96e3ecb442ec3be78673d3ec68ab2bc120e2bc5aa87aa65bc35dc68274c54d8f"
+    },
+    {
+      "path": "documents/en/press-releases/PR-04.md",
+      "bytes": 1768,
+      "sha256": "cd7dc546de39c5c7359cf5e936540b5c0752b07aff7dcee5873a5d6aaa253a32"
+    },
+    {
+      "path": "documents/en/press-releases/PR-05.html",
+      "bytes": 2995,
+      "sha256": "31414fd90aca3520b305f59d7e40bd13ca52b7838dd6aff2c75807cdfcdc5d22"
+    },
+    {
+      "path": "documents/en/press-releases/PR-05.md",
+      "bytes": 1892,
+      "sha256": "43f262b0edb216566b9ea7f7421e8a5c3b284791c196df87cc4c187aaf662f25"
+    },
+    {
+      "path": "documents/en/press-releases/PRESS_RELEASES_V1.0.md",
+      "bytes": 10017,
+      "sha256": "4940eb729b9ca87d893b6fffe7ede1fa09c8216844c80796441c981c95541dd0"
+    },
+    {
+      "path": "documents/en/WHITEWAKE_ASTERRA_WORLD_EN_V1.0.pdf",
+      "bytes": 1491887,
+      "sha256": "7c451db39aaf3b371237818cfc2429fad74fb4f910d2482f040df93f7a190c81"
+    },
+    {
+      "path": "documents/en/WHITEWAKE_BRAND_GUIDELINES_EN_V1.0.pdf",
+      "bytes": 284983,
+      "sha256": "c8e4de108d7c1674a298524e35d49311fe88ba0769d5b5778acb3bd2a3eb8fda"
+    },
+    {
+      "path": "documents/en/WHITEWAKE_FACT_SHEET_EN_V1.0.pdf",
+      "bytes": 504200,
+      "sha256": "7407e3711f4f613c54d479f8d058bfd6139fd22c536a17a5df9862ee13c94bb9"
+    },
+    {
+      "path": "documents/en/WHITEWAKE_MASTER_PRESS_KIT_EN_V1.0.pdf",
+      "bytes": 3652438,
+      "sha256": "2fa6f60926dd5cf612ae1ec99bd2f77bac6d5326ff44b7c3ed2f5f8601c0cdcb"
+    },
+    {
+      "path": "documents/en/WHITEWAKE_SYDNEY_SMOKE_PROFILE_EN_V1.0.pdf",
+      "bytes": 1461220,
+      "sha256": "8a301f8b8fbe523304b45cadfb35c8590fcbfb7a6d59c14a55b516c813798aee"
+    },
+    {
+      "path": "documents/en/WHITEWAKE_VOLUME_01_LITERARY_EN_V1.0.pdf",
+      "bytes": 396945,
+      "sha256": "b9d5c1091cb257cc646ea048e88fb7a8f76316d816bf7f28287d312835b23ed7"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/BOILERPLATES_V1.0.html",
+      "bytes": 4558,
+      "sha256": "bc39bd76c040f4d02bed7000dea108e97417d080b4e14050ecd5d140ee064502"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/BOILERPLATES_V1.0.md",
+      "bytes": 3365,
+      "sha256": "bafa232c59a776e100785fb548694c58f6289b4f832e02c39fc220328690bd66"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/OFFICIAL_FACT_SHEET_V1.0.html",
+      "bytes": 2913,
+      "sha256": "a29e9ed2ac8ee4cdb7fe60e57f978cdf6291be8ba98b69fcb9d42090b834bfd6"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/OFFICIAL_FACT_SHEET_V1.0.md",
+      "bytes": 1650,
+      "sha256": "7d9f387932a1d3a79e79f788a28dfbdff61cf7755f6df42fe7658ec027d2d76b"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-01.html",
+      "bytes": 3667,
+      "sha256": "3b9656739ccf7fcacca7e55396ae4eba614e85d52e8777a5dd8372b0dcfe32c1"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-01.md",
+      "bytes": 2549,
+      "sha256": "d05fa911954b80b0d517b72fa7d0e08a13c61acb3bf6dde94ff4e677fc8f1a1c"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-02.html",
+      "bytes": 3398,
+      "sha256": "4a21441b7400b37f0b19f8ad1ab1db95cf5f1d0adeaee46434b0d75829b9e425"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-02.md",
+      "bytes": 2303,
+      "sha256": "039945d82b6fe85535d265203a0d8bcd524037e5e18761b53c743405b21d9101"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-03.html",
+      "bytes": 3351,
+      "sha256": "9971b9d6efcded8ed34898424476895af5be128cbcc867930b7293062663bf5a"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-03.md",
+      "bytes": 2230,
+      "sha256": "77fd65fe3b5f4923c53b67d5a8d0902d79fc82bbc00b7fc4e55ca78325c0a6a5"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-04.html",
+      "bytes": 3021,
+      "sha256": "2474fb4b81689368f7de5e9a705b7e03e9e517ccaab7ccf4e1a9f428444a87c0"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-04.md",
+      "bytes": 1924,
+      "sha256": "fbd6f340b6c107936a02fef329326d054d2e78a056fe916f44be2c7ed6681035"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-05.html",
+      "bytes": 3146,
+      "sha256": "9993721fd04a12fcb34a5e432ee864b1c26fcee29e732511ab4d841697d6773f"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PR-05.md",
+      "bytes": 2036,
+      "sha256": "4d6b1a79c39b2886df7454ab491079d74e7c44dd35016dd249f4ed0143b48551"
+    },
+    {
+      "path": "documents/pt-BR/press-releases/PRESS_RELEASES_V1.0.md",
+      "bytes": 11066,
+      "sha256": "a5f86363b77ce3bcd18a12bd605afd0bfd63b2e62c66247fe83d6cd194b4fe17"
+    },
+    {
+      "path": "documents/pt-BR/WHITEWAKE_ASTERRA_WORLD_PT-BR_V1.0.pdf",
+      "bytes": 1497633,
+      "sha256": "037c799f9fcbe8162173519f41f458d97666c311f0f3d7c8abddc2b3d4829539"
+    },
+    {
+      "path": "documents/pt-BR/WHITEWAKE_BRAND_GUIDELINES_PT-BR_V1.0.pdf",
+      "bytes": 290467,
+      "sha256": "e1cd02e44072764d11208c2bad3d8b203c51a1ee251e2afbae161d8c345c0bf9"
+    },
+    {
+      "path": "documents/pt-BR/WHITEWAKE_FACT_SHEET_PT-BR_V1.0.pdf",
+      "bytes": 502850,
+      "sha256": "05fb3d3eb23f14c990c298b0a4be903f3ad8fc7a2dca0858cb536063a163fd6b"
+    },
+    {
+      "path": "documents/pt-BR/WHITEWAKE_MASTER_PRESS_KIT_PT-BR_V1.0.pdf",
+      "bytes": 3661415,
+      "sha256": "5a66f490d453bd64c352f691ef8f9df23ef563e18a5013bf0b22f3475e8acb31"
+    },
+    {
+      "path": "documents/pt-BR/WHITEWAKE_SYDNEY_SMOKE_PROFILE_PT-BR_V1.0.pdf",
+      "bytes": 1465003,
+      "sha256": "11366f5d1d325e54b3945ad8fa1322172ac2be8333a4f546ea04270b90657906"
+    },
+    {
+      "path": "documents/pt-BR/WHITEWAKE_VOLUME_01_LITERARY_PT-BR_V1.0.pdf",
+      "bytes": 398160,
+      "sha256": "d6c39a876f195f0bdfa484dce9a3876098b6d7878612c042e41ff61704f52836"
+    },
+    {
+      "path": "documents/ru/press-releases/BOILERPLATES_V1.0.html",
+      "bytes": 6022,
+      "sha256": "0d581c93cbba0798db9a81b9b28e5dc2e7984686be66206313c7131e493ee16e"
+    },
+    {
+      "path": "documents/ru/press-releases/BOILERPLATES_V1.0.md",
+      "bytes": 4785,
+      "sha256": "dd1bfe317d888d62c44dd873b207e340ad973eed5283fdbc9aaffd787902e2dc"
+    },
+    {
+      "path": "documents/ru/press-releases/OFFICIAL_FACT_SHEET_V1.0.html",
+      "bytes": 3909,
+      "sha256": "e2eb2953ea57f84977f7cc07520ea7af7f06823fb66deccf519875e7e41284d5"
+    },
+    {
+      "path": "documents/ru/press-releases/OFFICIAL_FACT_SHEET_V1.0.md",
+      "bytes": 2620,
+      "sha256": "b0229688e4f97e938524e5c51ad1b13c7dd1824bf795962ce5500f148b2509fb"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-01.html",
+      "bytes": 4445,
+      "sha256": "43a34352536ad3004adf4de1667409ec570a08cf7b70551d414229db4b946b8f"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-01.md",
+      "bytes": 3255,
+      "sha256": "d31cbe62d1c1fcefdc1c87364666c1892d42acb85ef757e924a7e99f3aa97427"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-02.html",
+      "bytes": 3972,
+      "sha256": "e343ffdfa2b5a504751c2aa1a542d054d238122416752f5c47ff2d03847fcd41"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-02.md",
+      "bytes": 2866,
+      "sha256": "2006e1e1603e0ced8a9089ced06b4f34917cfbc15e6838f7fd47a20f3bd900f4"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-03.html",
+      "bytes": 4243,
+      "sha256": "8575c3fbd461376e5457286b9d1ee24c51032e2e2db5b5553c16775bc06aa28b"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-03.md",
+      "bytes": 3084,
+      "sha256": "1901978d01170f8663d979e543c342900478b303e7495b915943e3090f4a49e5"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-04.html",
+      "bytes": 3806,
+      "sha256": "b90837a0c793951cb3ba1506d72ac51d26ef2b13190863bbf6600f10d2432fbb"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-04.md",
+      "bytes": 2664,
+      "sha256": "30ef66ae5baf6ef867d281bc86e95823b69c8fe800c0ec31650ace2db5cdcddd"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-05.html",
+      "bytes": 3827,
+      "sha256": "c0c7888ae4479057ffcbaa8988fa2ddef180cb09799eeabaf132a0bd9eff452a"
+    },
+    {
+      "path": "documents/ru/press-releases/PR-05.md",
+      "bytes": 2676,
+      "sha256": "f081ea63f8580ba41f1ee195c687398c0bba43ff3990415def627fb23b257863"
+    },
+    {
+      "path": "documents/ru/press-releases/PRESS_RELEASES_V1.0.md",
+      "bytes": 14569,
+      "sha256": "15bd16786ae4d583e7103618445d682bc4006cdba0ae2f4e91897a021135d96b"
+    },
+    {
+      "path": "documents/ru/WHITEWAKE_ASTERRA_WORLD_RU_V1.0.pdf",
+      "bytes": 1508400,
+      "sha256": "d5af9126b03a503e62ac4e55233a0a0147e87125adcaf8a9e97fd2ba897f24f0"
+    },
+    {
+      "path": "documents/ru/WHITEWAKE_BRAND_GUIDELINES_RU_V1.0.pdf",
+      "bytes": 310966,
+      "sha256": "8ed99a1d98c8dd4653e6cdf5bc20215e256dbc944fc885609729d22343c7607c"
+    },
+    {
+      "path": "documents/ru/WHITEWAKE_FACT_SHEET_RU_V1.0.pdf",
+      "bytes": 530840,
+      "sha256": "b554e854bfbf0025bcc54149f4c049c487a31823b3f2e2c401bcf0eab7b8914e"
+    },
+    {
+      "path": "documents/ru/WHITEWAKE_MASTER_PRESS_KIT_RU_V1.0.pdf",
+      "bytes": 3706949,
+      "sha256": "dc6ac50bf47a0d4fa7027e04db374f209af5fc704adf884ad13dca0a0d03258d"
+    },
+    {
+      "path": "documents/ru/WHITEWAKE_SYDNEY_SMOKE_PROFILE_RU_V1.0.pdf",
+      "bytes": 1473843,
+      "sha256": "dd5a4a38c462522ff5e5040a31448bf9e8d5ea469b76b127cbc1368dfd958876"
+    },
+    {
+      "path": "documents/ru/WHITEWAKE_VOLUME_01_LITERARY_RU_V1.0.pdf",
+      "bytes": 410835,
+      "sha256": "20e87d6d7811d94bd783ef1502bd12cf29c73c51c9768562f37a862f90065ee7"
+    },
+    {
+      "path": "FONT_LICENSES/CormorantGaramond-OFL-1.1.txt",
+      "bytes": 4597,
+      "sha256": "d62dec50aacf341ca79b40f1b4142b3d21321c3b12217e7f63c21e0ee11422bf"
+    },
+    {
+      "path": "FONT_LICENSES/Inter-OFL-1.1.txt",
+      "bytes": 4570,
+      "sha256": "05f6002bf3f86f0040a2b0cec4d103346ba12f6659817838196f76a218d55724"
+    },
+    {
+      "path": "logos/logo-manifest.json",
+      "bytes": 8986,
+      "sha256": "447ac8ca0aea31e29027bccee58695e010cb6cf23ab6c391021c605ecf04d6bf"
+    },
+    {
+      "path": "logos/previews/whitewake-wordmark-preview-light-contrast-reference.png",
+      "bytes": 61909,
+      "sha256": "949bbac7f2dad54abb0d60dbc4cd90e604a58967847ef5097d71a8bce780799e"
+    },
+    {
+      "path": "logos/previews/whitewake-wordmark-preview-neutral-slate.png",
+      "bytes": 83932,
+      "sha256": "706ccb83f0743d4e1ec114014b8a75262deea752695d31456650155111e8ce93"
+    },
+    {
+      "path": "logos/previews/whitewake-wordmark-preview-obsidian.png",
+      "bytes": 83461,
+      "sha256": "98694f6dbd237799935da28fcbe42eba14774ce9b4bb351ed6ff11c5cc9555ad"
+    },
+    {
+      "path": "logos/previews/whitewake-wordmark-preview-void-black.png",
+      "bytes": 83834,
+      "sha256": "018ef9dd79deb92d3afe399726d08fe5ea1f8d0cd823818b3e51387de508a3c6"
+    },
+    {
+      "path": "logos/whitewake-icon-master-192w.png",
+      "bytes": 14260,
+      "sha256": "98dc86ede9e9fb1ad33e7666aecb7079f73ab095b31651c521debc3571505763"
+    },
+    {
+      "path": "logos/whitewake-wordmark-1200w.png",
+      "bytes": 133656,
+      "sha256": "62bb1e54cd241cf48ba2a822ea3a821fdef5782f2ce70572c08668317e6a7ff9"
+    },
+    {
+      "path": "logos/whitewake-wordmark-1200w.webp",
+      "bytes": 68130,
+      "sha256": "660f53dbc64504eda6bf8c427387505b1b1419f15a51303c2c1a91086e53e864"
+    },
+    {
+      "path": "logos/whitewake-wordmark-240w.png",
+      "bytes": 12626,
+      "sha256": "389a91715ba3d5421eb972f33bf0988d11ca4927a8dd78918d498a9fdfe4e3a2"
+    },
+    {
+      "path": "logos/whitewake-wordmark-240w.webp",
+      "bytes": 7686,
+      "sha256": "e3f26591ee3f5509a3c64347327278f6249053cafaa1c0b84a5ec4a3277d18e9"
+    },
+    {
+      "path": "logos/whitewake-wordmark-480w.png",
+      "bytes": 33292,
+      "sha256": "e200d44dc16a75b66e8ff4b1aaea8c8f7991209109f65d4f813267fa1f57f5ce"
+    },
+    {
+      "path": "logos/whitewake-wordmark-480w.webp",
+      "bytes": 19572,
+      "sha256": "4f85b189ffa99057476edfa3e1a47154356fb5d3b5a83b4b6d9a6f0535dc18d1"
+    },
+    {
+      "path": "logos/whitewake-wordmark-720w.png",
+      "bytes": 60765,
+      "sha256": "866e88a1f3c4d994ba7dfaf52db3dfb783e6d6b9dfbc9bac5c3c7a52dc88d75d"
+    },
+    {
+      "path": "logos/whitewake-wordmark-720w.webp",
+      "bytes": 33286,
+      "sha256": "8769e94a2d3ae79e3b0384a1f4fba7bbb9df69ae13c42436686f7fede3ae3f1e"
+    },
+    {
+      "path": "qr/qr-manifest.json",
+      "bytes": 1269,
+      "sha256": "71c7ca1d0669f3bf092e96e054fae93b89c1ba6aeede3bc27e7750cec2c3576f"
+    },
+    {
+      "path": "qr/WHITEWAKE_OFFICIAL_PORTAL_QR_EDITORIAL.png",
+      "bytes": 31349,
+      "sha256": "17d9f12b7b511b0e6450de5c52beeff7f2277c63244a536f06b6b03597279a2e"
+    },
+    {
+      "path": "qr/WHITEWAKE_OFFICIAL_PORTAL_QR_EDITORIAL.svg",
+      "bytes": 38088,
+      "sha256": "26b34d11ca8ab99486c52e463b0bbcc4d9be9b9307fd9c746df8d5ce9405de00"
+    },
+    {
+      "path": "qr/WHITEWAKE_OFFICIAL_PORTAL_QR.png",
+      "bytes": 5238,
+      "sha256": "57e5c77991e9c5903b8a56dd8de0dd141d9e4e1127ebec40d9a7da7e8ef9d058"
+    },
+    {
+      "path": "qr/WHITEWAKE_OFFICIAL_PORTAL_QR.svg",
+      "bytes": 34653,
+      "sha256": "a2f50380b0b429aba80eb938909a6007d8c8756fb869fac7c184a0d17c72eeca"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1312,
+      "sha256": "3147cec1311c86255b7c13266d9f0e96ddefc453a37fd2b308e359c1024bca20"
+    },
+    {
+      "path": "social/social-manifest.json",
+      "bytes": 4221,
+      "sha256": "afee5b0b112f36defbcd65c99cd4cf030d313635b36dd51745df62cd8363a59d"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1080x1080_INSTITUTIONAL.png",
+      "bytes": 1219878,
+      "sha256": "2a593b86e4ff0289eac80813d9947541896eb89a21c6366d2519fbd37861ee23"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1080x1080_SYDNEY_SMOKE.png",
+      "bytes": 1133846,
+      "sha256": "db760b82b6e5e87b5eeb4ac6dc7ded945cd81a456482fdba483cbdc828c05114"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1080x1350_VOLUME_I.png",
+      "bytes": 671000,
+      "sha256": "bbf5c51e988e18893b7b2346efa83fcf8af40abc3a7dec6f9cf46b567d0c0904"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1080x1350_WHITE_SMOKE.png",
+      "bytes": 1467143,
+      "sha256": "89b489d47bfe8b1854c091cb6ff899af6dd92c9f14db0c3c9bf05b783d87f543"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1080x1920_STORY_SYDNEY.png",
+      "bytes": 2081594,
+      "sha256": "9ce1ae19dc1062652e5a47e6f8d4831566b90e3b71510a2788db7b067e870805"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1080x1920_STORY_UNIVERSE.png",
+      "bytes": 2110016,
+      "sha256": "9f6cf733daf4f2f196c5b29a3835d06305523e22662390d75081fbee4c4c9d62"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1200x630_OG_PORTAL.png",
+      "bytes": 997776,
+      "sha256": "adf93bf6705a0205b702b4d7a2ee3bd08847ccb8165230a80b361e1734d662f9"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1500x500_BANNER_HEADER.png",
+      "bytes": 787527,
+      "sha256": "b39222c46474066e934ab192d6e30f215fe05bde4e939b32e0cf9e3af22db0bd"
+    },
+    {
+      "path": "social/WHITEWAKE_SOCIAL_1920x1080_ASTERRA_WIDE.png",
+      "bytes": 1579326,
+      "sha256": "d61db65893efb59d43497eb6e10f4652cc96b37b2a35e7456b48d5c05be6c235"
+    }
+  ]
+}
