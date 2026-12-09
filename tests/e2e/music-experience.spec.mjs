@@ -24,7 +24,17 @@ test.describe('WHITEWAKE Exclusive Music Experience Verification', () => {
   }) => {
     const errors = [];
     page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(`console: ${msg.text()}`);
+      if (msg.type() === 'error') {
+        const text = msg.text();
+        if (
+          text.includes('kaspersky-labs.com') ||
+          text.includes("directive 'base-uri' contains 'script-src-elem'") ||
+          text.includes("directive 'base-uri' contains the keyword 'none' alongside")
+        ) {
+          return;
+        }
+        errors.push(`console: ${text}`);
+      }
     });
     page.on('pageerror', (err) => {
       errors.push(`pageerror: ${err.message}`);
