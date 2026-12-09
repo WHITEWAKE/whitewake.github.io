@@ -13,6 +13,10 @@ export interface ArchiveBookEntry {
   characterId: string;
   romanIndex: string;
   coverAsset: string;
+  coverThumbSrc: string;
+  coverSrcSet: string;
+  coverWidth: number;
+  coverHeight: number;
   editorialStatus: ArchiveEditorialStatus;
   availableLocales: readonly Locale[];
   relatedNarrativeIds: readonly string[];
@@ -36,6 +40,11 @@ export const NARRATIVE_ARCHIVE_BOOKS: readonly ArchiveBookEntry[] = [
     characterId: 'sydney-smoke',
     romanIndex: 'I',
     coverAsset: '/assets/images/sydney.webp',
+    coverThumbSrc: '/assets/images/sydney-480.webp',
+    coverSrcSet:
+      '/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/sydney.webp 1087w',
+    coverWidth: 1087,
+    coverHeight: 1447,
     editorialStatus: 'published',
     availableLocales: ['pt-BR', 'en', 'ru'],
     relatedNarrativeIds: [
@@ -253,6 +262,21 @@ export const NARRATIVE_ARCHIVE_BOOKS: readonly ArchiveBookEntry[] = [
   },
 ] as const;
 
+export function filterPublishedArchiveBooks(
+  entries: readonly ArchiveBookEntry[] = NARRATIVE_ARCHIVE_BOOKS
+): ArchiveBookEntry[] {
+  return entries.filter(
+    (book) => book.status === 'unlocked' && book.editorialStatus === 'published'
+  );
+}
+
 export function getPublishedArchiveBooks(): ArchiveBookEntry[] {
-  return NARRATIVE_ARCHIVE_BOOKS.filter((book) => book.status === 'unlocked');
+  return filterPublishedArchiveBooks(NARRATIVE_ARCHIVE_BOOKS);
+}
+
+export function getArchiveBookById(
+  id: string,
+  entries: readonly ArchiveBookEntry[] = NARRATIVE_ARCHIVE_BOOKS
+): ArchiveBookEntry | undefined {
+  return filterPublishedArchiveBooks(entries).find((book) => book.id === id);
 }

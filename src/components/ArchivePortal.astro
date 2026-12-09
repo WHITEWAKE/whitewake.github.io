@@ -1,4 +1,5 @@
 ---
+import { getCharacterById } from '../data/characters';
 import { getPublishedArchiveBooks } from '../data/narrativeArchive';
 import { getDictionary } from '../i18n';
 import { OFFICIAL_URLS, getLocalizedPath, type Locale } from '../lib/localization';
@@ -11,8 +12,9 @@ export interface Props {
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const books = getPublishedArchiveBooks();
-const book = books[0];
-const bookCopy = book.localized[locale];
+const primaryBook = books[0];
+const isSingleBook = books.length === 1;
+const primary3dStatus = primaryBook?.threeD?.availability ?? 'not-configured';
 ---
 
 <BaseLayout
@@ -24,7 +26,8 @@ const bookCopy = book.localized[locale];
   <div
     data-archive-shell
     data-archive-mode="2d"
-    data-archive-3d-status={book.threeD?.availability ?? 'not-configured'}
+    data-archive-book-count={String(books.length)}
+    data-archive-3d-status={primary3dStatus}
     data-archive-slot="ARC-3D-01"
   >
     {/* Environment 1: Literary Library */}
@@ -42,196 +45,268 @@ const bookCopy = book.localized[locale];
           <p class="ww-lead" data-hero-seq="3" style="margin-bottom: 0;">{dict.archivePage.lead}</p>
         </div>
 
-        <article class="ww-archive-library-stage" data-reveal="up">
-          <figure class="ww-archive-book-cover ww-parallax-media">
-            <img
-              src="/assets/images/sydney-480.webp"
-              alt={bookCopy.folioTitle}
-              width="1087"
-              height="1447"
-              srcset="/assets/images/sydney-480.webp 480w, /assets/images/sydney-720.webp 720w, /assets/images/sydney-960.webp 960w, /assets/images/sydney.webp 1087w"
-              sizes="(max-width: 800px) 210px, 340px"
-              fetchpriority="high"
-              decoding="sync"
-            />
-          </figure>
-
-          <div>
-            <p class="ww-eyebrow">
-              {book.romanIndex} / {bookCopy.speciesAndWorld}
-            </p>
-            <h2 style="margin-bottom: 0.45rem;">{bookCopy.folioTitle}</h2>
-            <p class="ww-meta-note" style="margin-bottom: 1.1rem;">{bookCopy.folioSubtitle}</p>
-            <p class="ww-lead">{bookCopy.synopsis}</p>
-
-            <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.75rem;">
-              <a
-                class="ww-btn ww-btn-primary"
-                href={`#chapter-${book.chapters[0].id}`}
-                data-archive-enter
-              >
-                <span>{dict.archivePage.enterReaderCta}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <button
-                type="button"
-                class="ww-btn ww-btn-secondary"
-                data-archive-resume
-                hidden
-              >
-                <span>{dict.experience.archiveTools.resumeCta}</span>
-                <span aria-hidden="true">→</span>
-              </button>
-              <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('sydney-smoke', locale)}>
-                <span>{dict.archivePage.viewProfileCta}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="ww-btn ww-btn-secondary" href={OFFICIAL_URLS.encyclopedia}>
-                <span>{dict.archivePage.encyclopediaCta}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+        {
+          books.length === 0 ? (
+            <div class="ww-archive-library-stage" data-archive-empty data-reveal="up">
+              <div>
+                <p class="ww-eyebrow">{dict.archivePage.eyebrow}</p>
+                <p class="ww-lead" style="margin-bottom: 1.5rem;">{dict.archivePage.lead}</p>
+                <a class="ww-btn ww-btn-secondary" href={OFFICIAL_URLS.encyclopedia}>
+                  <span>{dict.archivePage.encyclopediaCta}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          ) : (
+            books.map((book, bookIdx) => {
+              const bookCopy = book.localized[locale];
+              const relatedChar = getCharacterById(book.characterId);
+              const characterProfileHref = relatedChar?.profileRoutes[locale];
+              const firstChapterId = book.chapters[0]?.id ?? '';
+
+              return (
+                <article
+                  class="ww-archive-library-stage"
+                  data-archive-book-card={book.id}
+                  data-reveal="up"
+                  style={bookIdx > 0 ? 'margin-top: 2rem;' : undefined}
+                >
+                  <figure class="ww-archive-book-cover ww-parallax-media">
+                    <img
+                      src={book.coverThumbSrc || book.coverAsset}
+                      alt={bookCopy.folioTitle}
+                      width={book.coverWidth}
+                      height={book.coverHeight}
+                      srcset={book.coverSrcSet}
+                      sizes="(max-width: 800px) 210px, 340px"
+                      fetchpriority={bookIdx === 0 ? 'high' : undefined}
+                      loading={bookIdx === 0 ? undefined : 'lazy'}
+                      decoding={bookIdx === 0 ? 'sync' : 'async'}
+                    />
+                  </figure>
+
+                  <div>
+                    <p class="ww-eyebrow">
+                      {book.romanIndex} / {bookCopy.speciesAndWorld}
+                    </p>
+                    <h2 style="margin-bottom: 0.45rem;">{bookCopy.folioTitle}</h2>
+                    <p class="ww-meta-note" style="margin-bottom: 1.1rem;">{bookCopy.folioSubtitle}</p>
+                    <p class="ww-lead">{bookCopy.synopsis}</p>
+
+                    <div class="ww-actions" style="justify-content: flex-start; margin-top: 1.75rem;">
+                      <a
+                        class="ww-btn ww-btn-primary"
+                        href={isSingleBook ? `#chapter-${firstChapterId}` : `#${book.id}/${firstChapterId}`}
+                        data-archive-enter={book.id}
+                      >
+                        <span>{dict.archivePage.enterReaderCta}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                      <button
+                        type="button"
+                        class="ww-btn ww-btn-secondary"
+                        data-archive-resume={book.id}
+                        hidden
+                      >
+                        <span>{dict.experience.archiveTools.resumeCta}</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                      {characterProfileHref && (
+                        <a class="ww-btn ww-btn-secondary" href={characterProfileHref}>
+                          <span>{dict.archivePage.viewProfileCta}</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                      <a class="ww-btn ww-btn-secondary" href={OFFICIAL_URLS.encyclopedia}>
+                        <span>{dict.archivePage.encyclopediaCta}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          )
+        }
       </div>
     </section>
 
-    {/* Environment 2: Literary Edition Reader */}
-    <section
-      id="sydney-smoke"
-      class="ww-section ww-archive-reader-stage"
-      data-archive-view="reader"
-      hidden
-      aria-labelledby="archive-reader-heading"
-    >
-      <div class="ww-wrap">
-        <div class="ww-archive-reader-topbar">
-          <div>
-            <p class="ww-eyebrow" style="margin-bottom: 0.35rem;">{bookCopy.speciesAndWorld}</p>
-            <h2 id="archive-reader-heading" tabindex="-1" style="margin-bottom: 0;">
-              {bookCopy.folioTitle}
-            </h2>
-          </div>
-          <a href="#library" class="ww-text-link" data-archive-back>
-            <span aria-hidden="true">←</span>
-            <span>{dict.archivePage.backToLibraryCta}</span>
-          </a>
-        </div>
-
-        <div
-          class="ww-archive-progress-wrap"
-          role="progressbar"
-          aria-label={dict.archivePage.progressLabel}
-          aria-valuemin="1"
-          aria-valuemax={String(book.chapters.length)}
-          aria-valuenow="1"
-        >
-          <div id="archive-progress-fill" class="ww-archive-progress-fill"></div>
-        </div>
-
-        <div class="ww-archive-tools">
-          <div class="ww-archive-tool-group">
-            <button
-              type="button"
-              id="archive-immersive-btn"
-              class="ww-archive-tool-btn"
-              aria-pressed="false"
-              data-label-enter={dict.experience.archiveTools.immersiveEnter}
-              data-label-exit={dict.experience.archiveTools.immersiveExit}
-            >
-              {dict.experience.archiveTools.immersiveEnter}
-            </button>
-            <button
-              type="button"
-              id="archive-bookmark-btn"
-              class="ww-archive-tool-btn"
-              aria-pressed="false"
-              data-label-add={dict.experience.archiveTools.bookmarkAdd}
-              data-label-remove={dict.experience.archiveTools.bookmarkRemove}
-              data-badge-text={dict.experience.archiveTools.bookmarkedBadge}
-            >
-              {dict.experience.archiveTools.bookmarkAdd}
-            </button>
-          </div>
-
-          <div
-            class="ww-archive-tool-group"
-            role="group"
-            aria-label={dict.experience.archiveTools.fontLabel}
+    {/* Environment 2: Literary Edition Reader (one reader panel per published book) */}
+    {
+      books.map((book, bookIdx) => {
+        const bookCopy = book.localized[locale];
+        const useLegacyIds = isSingleBook && bookIdx === 0;
+        return (
+          <section
+            id={book.id}
+            class="ww-section ww-archive-reader-stage"
+            data-archive-view="reader"
+            data-archive-book-reader={book.id}
+            data-archive-3d-status={book.threeD?.availability ?? 'not-configured'}
+            hidden
+            aria-labelledby={useLegacyIds ? 'archive-reader-heading' : `archive-reader-heading-${book.id}`}
           >
-            <button type="button" class="ww-archive-tool-btn" data-archive-font="sm" aria-pressed="false">
-              {dict.experience.archiveTools.fontSmall}
-            </button>
-            <button type="button" class="ww-archive-tool-btn" data-archive-font="md" aria-pressed="true">
-              {dict.experience.archiveTools.fontMedium}
-            </button>
-            <button type="button" class="ww-archive-tool-btn" data-archive-font="lg" aria-pressed="false">
-              {dict.experience.archiveTools.fontLarge}
-            </button>
-          </div>
-        </div>
+            <div class="ww-wrap">
+              <div class="ww-archive-reader-topbar">
+                <div>
+                  <p class="ww-eyebrow" style="margin-bottom: 0.35rem;">{bookCopy.speciesAndWorld}</p>
+                  <h2
+                    id={useLegacyIds ? 'archive-reader-heading' : `archive-reader-heading-${book.id}`}
+                    data-archive-reader-heading
+                    tabindex="-1"
+                    style="margin-bottom: 0;"
+                  >
+                    {bookCopy.folioTitle}
+                  </h2>
+                </div>
+                <a href="#library" class="ww-text-link" data-archive-back>
+                  <span aria-hidden="true">←</span>
+                  <span>{dict.archivePage.backToLibraryCta}</span>
+                </a>
+              </div>
 
-        <div class="ww-archive-reader" aria-label={dict.archivePage.chaptersHeading}>
-          <nav class="ww-archive-toc" aria-label={dict.archivePage.selectChapterLabel}>
-            {
-              book.chapters.map((chapter, idx) => {
-                const chCopy = chapter.localized[locale];
-                return (
+              <div
+                class="ww-archive-progress-wrap"
+                role="progressbar"
+                aria-label={dict.archivePage.progressLabel}
+                aria-valuemin="1"
+                aria-valuemax={String(book.chapters.length)}
+                aria-valuenow="1"
+              >
+                <div
+                  id={useLegacyIds ? 'archive-progress-fill' : undefined}
+                  data-archive-progress-fill
+                  class="ww-archive-progress-fill"
+                ></div>
+              </div>
+
+              <div class="ww-archive-tools">
+                <div class="ww-archive-tool-group">
                   <button
                     type="button"
-                    class="ww-archive-chapter-btn"
-                    data-archive-tab={chapter.id}
-                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    id={useLegacyIds ? 'archive-immersive-btn' : undefined}
+                    data-archive-immersive-btn
+                    class="ww-archive-tool-btn"
+                    aria-pressed="false"
+                    data-label-enter={dict.experience.archiveTools.immersiveEnter}
+                    data-label-exit={dict.experience.archiveTools.immersiveExit}
                   >
-                    <span class="ww-archive-chapter-code">{chapter.code}</span>
-                    <span>{chCopy.title}</span>
-                    <span class="ww-archive-bookmark-tag" data-bookmark-mark={chapter.id} hidden>
-                      ★ {dict.experience.archiveTools.bookmarkedBadge}
-                    </span>
+                    {dict.experience.archiveTools.immersiveEnter}
                   </button>
-                );
-              })
-            }
-          </nav>
-
-          <div class="ww-archive-reading-canvas" data-font-scale="md">
-            {
-              book.chapters.map((chapter, idx) => {
-                const chCopy = chapter.localized[locale];
-                return (
-                  <article
-                    id={`chapter-${chapter.id}`}
-                    class="ww-archive-page"
-                    data-archive-chapter={chapter.id}
-                    hidden={idx !== 0}
+                  <button
+                    type="button"
+                    id={useLegacyIds ? 'archive-bookmark-btn' : undefined}
+                    data-archive-bookmark-btn
+                    class="ww-archive-tool-btn"
+                    aria-pressed="false"
+                    data-label-add={dict.experience.archiveTools.bookmarkAdd}
+                    data-label-remove={dict.experience.archiveTools.bookmarkRemove}
+                    data-badge-text={dict.experience.archiveTools.bookmarkedBadge}
                   >
-                    <div>
-                      <p class="ww-eyebrow">
-                        {chapter.code} / {chCopy.canonicalRef}
-                      </p>
-                      <h3>{chCopy.title}</h3>
-                      <p class="ww-lead">{chCopy.summary}</p>
-                      {chCopy.paragraphs.map((para) => (
-                        <p>{para}</p>
-                      ))}
-                    </div>
-                  </article>
-                );
-              })
-            }
+                    {dict.experience.archiveTools.bookmarkAdd}
+                  </button>
+                </div>
 
-            <div class="ww-archive-nav">
-              <button type="button" id="archive-prev" class="ww-filter-btn" disabled>
-                ← {dict.archivePage.prevChapter}
-              </button>
-              <span id="archive-counter" class="ww-meta-note">1 / {book.chapters.length}</span>
-              <button type="button" id="archive-next" class="ww-filter-btn">
-                {dict.archivePage.nextChapter} →
-              </button>
+                <div
+                  class="ww-archive-tool-group"
+                  role="group"
+                  aria-label={dict.experience.archiveTools.fontLabel}
+                >
+                  <button type="button" class="ww-archive-tool-btn" data-archive-font="sm" aria-pressed="false">
+                    {dict.experience.archiveTools.fontSmall}
+                  </button>
+                  <button type="button" class="ww-archive-tool-btn" data-archive-font="md" aria-pressed="true">
+                    {dict.experience.archiveTools.fontMedium}
+                  </button>
+                  <button type="button" class="ww-archive-tool-btn" data-archive-font="lg" aria-pressed="false">
+                    {dict.experience.archiveTools.fontLarge}
+                  </button>
+                </div>
+              </div>
+
+              <div class="ww-archive-reader" aria-label={dict.archivePage.chaptersHeading}>
+                <nav class="ww-archive-toc" aria-label={dict.archivePage.selectChapterLabel}>
+                  {
+                    book.chapters.map((chapter, idx) => {
+                      const chCopy = chapter.localized[locale];
+                      return (
+                        <button
+                          type="button"
+                          class="ww-archive-chapter-btn"
+                          data-archive-tab={chapter.id}
+                          data-archive-book-id={book.id}
+                          aria-pressed={idx === 0 ? 'true' : 'false'}
+                        >
+                          <span class="ww-archive-chapter-code">{chapter.code}</span>
+                          <span>{chCopy.title}</span>
+                          <span class="ww-archive-bookmark-tag" data-bookmark-mark={chapter.id} hidden>
+                            ★ {dict.experience.archiveTools.bookmarkedBadge}
+                          </span>
+                        </button>
+                      );
+                    })
+                  }
+                </nav>
+
+                <div class="ww-archive-reading-canvas" data-font-scale="md">
+                  {
+                    book.chapters.map((chapter, idx) => {
+                      const chCopy = chapter.localized[locale];
+                      return (
+                        <article
+                          id={useLegacyIds ? `chapter-${chapter.id}` : `chapter-${book.id}-${chapter.id}`}
+                          class="ww-archive-page"
+                          data-archive-chapter={chapter.id}
+                          data-archive-book-id={book.id}
+                          hidden={idx !== 0}
+                        >
+                          <div>
+                            <p class="ww-eyebrow">
+                              {chapter.code} / {chCopy.canonicalRef}
+                            </p>
+                            <h3>{chCopy.title}</h3>
+                            <p class="ww-lead">{chCopy.summary}</p>
+                            {chCopy.paragraphs.map((para) => (
+                              <p>{para}</p>
+                            ))}
+                          </div>
+                        </article>
+                      );
+                    })
+                  }
+
+                  <div class="ww-archive-nav">
+                    <button
+                      type="button"
+                      id={useLegacyIds ? 'archive-prev' : undefined}
+                      data-archive-prev
+                      class="ww-filter-btn"
+                      disabled
+                    >
+                      ← {dict.archivePage.prevChapter}
+                    </button>
+                    <span
+                      id={useLegacyIds ? 'archive-counter' : undefined}
+                      data-archive-counter
+                      class="ww-meta-note"
+                    >
+                      1 / {book.chapters.length}
+                    </span>
+                    <button
+                      type="button"
+                      id={useLegacyIds ? 'archive-next' : undefined}
+                      data-archive-next
+                      class="ww-filter-btn"
+                    >
+                      {dict.archivePage.nextChapter} →
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </section>
+        );
+      })
+    }
   </div>
 </BaseLayout>
