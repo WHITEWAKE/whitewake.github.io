@@ -1,0 +1,44 @@
+{
+  "version": "2.1",
+  "description": "Independent baseline of V2.1 public URLs and operational files; protects against accidental deletion from the centralized route registry.",
+  "canonicalUrls": [
+    "https://whitewake.github.io/",
+    "https://whitewake.github.io/en/",
+    "https://whitewake.github.io/ru/",
+    "https://whitewake.github.io/asterra.html",
+    "https://whitewake.github.io/en/asterra.html",
+    "https://whitewake.github.io/ru/asterra.html",
+    "https://whitewake.github.io/personagens.html",
+    "https://whitewake.github.io/en/characters.html",
+    "https://whitewake.github.io/ru/characters.html",
+    "https://whitewake.github.io/sydney-smoke.html",
+    "https://whitewake.github.io/en/sydney-smoke.html",
+    "https://whitewake.github.io/ru/sydney-smoke.html",
+    "https://whitewake.github.io/volumes.html",
+    "https://whitewake.github.io/en/volumes.html",
+    "https://whitewake.github.io/ru/volumes.html",
+    "https://whitewake.github.io/lancamentos.html",
+    "https://whitewake.github.io/en/releases.html",
+    "https://whitewake.github.io/ru/releases.html",
+    "https://whitewake.github.io/galeria.html",
+    "https://whitewake.github.io/en/gallery.html",
+    "https://whitewake.github.io/ru/gallery.html",
+    "https://whitewake.github.io/arquivo.html",
+    "https://whitewake.github.io/en/archive.html",
+    "https://whitewake.github.io/ru/archive.html"
+  ],
+  "nonIndexableHtmlFiles": [
+    "404.html",
+    "en/404.html",
+    "ru/404.html"
+  ],
+  "operationalRootFiles": [
+    ".nojekyll",
+    "robots.txt",
+    "sitemap.xml",
+    "91f9947d37d742918fbe9986193119d5.txt",
+    "BingSiteAuth.xml",
+    "google1ccc9ffab3d7fbc3.html",
+    "pinterest-d12e9.html"
+  ]
+}

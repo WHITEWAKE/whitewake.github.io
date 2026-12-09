@@ -1,0 +1,119 @@
+{
+  "site": "https://whitewake.github.io",
+  "defaultLocale": "pt-BR",
+  "locales": ["pt-BR", "en", "ru"],
+  "localeMeta": {
+    "pt-BR": {
+      "code": "pt-BR",
+      "shortLabel": "PT-BR",
+      "nativeName": "Português (Brasil)",
+      "ogLocale": "pt_BR"
+    },
+    "en": {
+      "code": "en",
+      "shortLabel": "EN",
+      "nativeName": "English",
+      "ogLocale": "en_US"
+    },
+    "ru": {
+      "code": "ru",
+      "shortLabel": "RU",
+      "nativeName": "Русский",
+      "ogLocale": "ru_RU"
+    }
+  },
+  "routeMap": {
+    "home": {
+      "pt-BR": "/",
+      "en": "/en/",
+      "ru": "/ru/"
+    },
+    "asterra": {
+      "pt-BR": "/asterra.html",
+      "en": "/en/asterra.html",
+      "ru": "/ru/asterra.html"
+    },
+    "characters": {
+      "pt-BR": "/personagens.html",
+      "en": "/en/characters.html",
+      "ru": "/ru/characters.html"
+    },
+    "sydney-smoke": {
+      "pt-BR": "/sydney-smoke.html",
+      "en": "/en/sydney-smoke.html",
+      "ru": "/ru/sydney-smoke.html"
+    },
+    "volumes": {
+      "pt-BR": "/volumes.html",
+      "en": "/en/volumes.html",
+      "ru": "/ru/volumes.html"
+    },
+    "releases": {
+      "pt-BR": "/lancamentos.html",
+      "en": "/en/releases.html",
+      "ru": "/ru/releases.html"
+    },
+    "gallery": {
+      "pt-BR": "/galeria.html",
+      "en": "/en/gallery.html",
+      "ru": "/ru/gallery.html"
+    },
+    "archive": {
+      "pt-BR": "/arquivo.html",
+      "en": "/en/archive.html",
+      "ru": "/ru/archive.html"
+    },
+    "404": {
+      "pt-BR": "/404.html",
+      "en": "/en/404.html",
+      "ru": "/ru/404.html"
+    }
+  },
+  "routeGroupComments": {
+    "home": "Home (PT-BR, EN, RU)",
+    "asterra": "Asterra (PT-BR, EN, RU)",
+    "characters": "Characters (PT-BR, EN, RU)",
+    "sydney-smoke": "Sydney Smoke (PT-BR, EN, RU)",
+    "volumes": "Volumes (PT-BR, EN, RU)",
+    "releases": "Releases (PT-BR, EN, RU)",
+    "gallery": "Gallery (PT-BR, EN, RU)",
+    "archive": "Narrative Archive (PT-BR, EN, RU)"
+  },
+  "nonIndexableRouteKeys": ["404"],
+  "operationalRootFiles": [
+    ".nojekyll",
+    "robots.txt",
+    "sitemap.xml",
+    "91f9947d37d742918fbe9986193119d5.txt",
+    "BingSiteAuth.xml",
+    "google1ccc9ffab3d7fbc3.html",
+    "pinterest-d12e9.html"
+  ],
+  "fontLicenseFiles": [
+    "assets/fonts/LICENSES/CormorantGaramond-OFL-1.1.txt",
+    "assets/fonts/LICENSES/Inter-OFL-1.1.txt"
+  ],
+  "brandMasterFiles": [
+    "assets/images/whitewake-wordmark.png",
+    "assets/images/asterra-panorama.png",
+    "assets/images/whitewake-volume-01-cover.png",
+    "assets/images/banner.webp",
+    "assets/images/banner-480.webp",
+    "assets/images/banner-720.webp",
+    "assets/images/banner-960.webp",
+    "assets/images/banner-1440.webp",
+    "assets/images/sydney.webp",
+    "assets/images/sydney-480.webp",
+    "assets/images/sydney-720.webp",
+    "assets/images/sydney-960.webp",
+    "assets/images/wordmark.webp",
+    "assets/images/wordmark-240.webp",
+    "assets/images/wordmark-360.webp",
+    "assets/images/icon.png"
+  ],
+  "brandDerivatives": {
+    "whitewake-wordmark": [240, 360, 480, 720],
+    "asterra-panorama": [480, 768, 1024, 1440, 1920, 2048],
+    "whitewake-volume-01-cover": [400, 640, 960]
+  }
+}
