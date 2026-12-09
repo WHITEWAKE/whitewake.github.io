@@ -1,6 +1,7 @@
 ---
+import { getPublishedCharacters } from '../data/characters';
 import { getDictionary } from '../i18n';
-import { getCanonicalUrl, type Locale } from '../lib/localization';
+import { OFFICIAL_URLS, type Locale } from '../lib/localization';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CharacterShowcase from './CharacterShowcase.astro';
 
@@ -10,6 +11,10 @@ export interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
+const primaryCharacter = getPublishedCharacters().find((c) => c.permissions.allowInStructuredData);
+const primaryProfileUrl = primaryCharacter
+  ? `${OFFICIAL_URLS.site}${primaryCharacter.profileRoutes[locale]}`
+  : undefined;
 ---
 
 <BaseLayout
@@ -17,8 +22,9 @@ const dict = getDictionary(locale);
   routeKey="characters"
   title={dict.charactersPage.metaTitle}
   description={dict.charactersPage.metaDescription}
-  includeCharacterJsonLd={true}
-  characterProfileUrl={getCanonicalUrl('sydney-smoke', locale)}
+  includeCharacterJsonLd={Boolean(primaryCharacter)}
+  characterId={primaryCharacter?.id}
+  characterProfileUrl={primaryProfileUrl}
 >
   <section class="ww-character-stage-hero" aria-label={dict.charactersPage.heading}>
     <div class="ww-wrap">

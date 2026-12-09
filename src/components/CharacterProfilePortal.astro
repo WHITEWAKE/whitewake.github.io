@@ -1,0 +1,451 @@
+---
+import {
+  getCharacterById,
+  getCharacterGallerySelection,
+  getPublishedCharacters,
+} from '../data/characters';
+import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
+import { getGroupedReleases } from '../data/releases';
+import { getDictionary } from '../i18n';
+import { OFFICIAL_URLS, getLocalizedPath, type Locale, type RouteKey } from '../lib/localization';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReleaseCard from './ReleaseCard.astro';
+
+export interface Props {
+  locale: Locale;
+  characterId?: string;
+  routeKey?: RouteKey;
+}
+
+const { locale, characterId = 'sydney-smoke', routeKey = 'sydney-smoke' } = Astro.props;
+const dict = getDictionary(locale);
+const character = getCharacterById(characterId) ?? getPublishedCharacters()[0];
+if (!character) {
+  throw new Error(`Published character not found: ${characterId}`);
+}
+const characterLocaleData = character.locales[locale];
+const visuals = getCharacterGallerySelection(character);
+const heroArtwork = visuals.hero;
+const sheetItems = visuals.referenceSheets;
+const smokeArtwork = visuals.signature;
+const galleryStudies = visuals.studies;
+const collectionItems = [
+  ...galleryStudies,
+  ...(smokeArtwork ? [smokeArtwork] : []),
+  ...sheetItems,
+];
+const allLightboxItems = visuals.allLightboxItems;
+const firstCollection = collectionItems[0];
+const firstCollectionCopy = firstCollection?.localized[locale];
+const relatedGroups = getGroupedReleases(locale)
+  .filter((g) => g.relatedCharacters.includes(character.id))
+  .slice(0, 3);
+const isSydneyProfile = character.id === 'sydney-smoke';
+const canonicalProfileUrl = `${OFFICIAL_URLS.site}${character.profileRoutes[locale]}`;
+const heroImageId = heroArtwork?.id ?? 'img-01';
+const heroWidth = heroArtwork?.width ?? character.keyArtWidth;
+const heroHeight = heroArtwork?.height ?? character.keyArtHeight;
+const heroSrc = heroArtwork?.src ?? character.keyArtSrc;
+const heroAlt = isSydneyProfile
+  ? dict.sydneyPage.heroImageAlt
+  : (characterLocaleData.heroImageAlt ?? heroArtwork?.localized[locale].alt ?? characterLocaleData.portraitAlt);
+const portraitAlt = isSydneyProfile ? dict.sydneyPage.portraitAlt : characterLocaleData.portraitAlt;
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey={routeKey}
+  title={isSydneyProfile ? dict.routeMeta['sydney-smoke'].title : `${characterLocaleData.name} — WHITEWAKE`}
+  description={isSydneyProfile ? dict.routeMeta['sydney-smoke'].description : characterLocaleData.summary}
+  ogImage={`${OFFICIAL_URLS.site}${character.portraitSrc}`}
+  includeCharacterJsonLd={character.permissions.allowInStructuredData}
+  characterId={character.id}
+  characterProfileUrl={canonicalProfileUrl}
+>
+  <section class="ww-sydney-hero">
+    <div class="ww-sydney-hero-media ww-parallax-hero">
+      <img
+        src={heroSrc}
+        srcset={getResponsiveImageSrcSet(heroImageId, heroWidth)}
+        sizes="100vw"
+        alt={heroAlt}
+        width={heroWidth}
+        height={heroHeight}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="ww-sydney-hero-scrim" aria-hidden="true"></div>
+
+    <div class="ww-wrap ww-sydney-hero-content">
+      <nav class="ww-breadcrumbs" aria-label={dict.breadcrumbsAriaLabel}>
+        <a href={getLocalizedPath('home', locale)}>{dict.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <a href={getLocalizedPath('characters', locale)}>{dict.nav.characters}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{isSydneyProfile ? dict.sydneyPage.heading : characterLocaleData.name}</span>
+      </nav>
+      <p class="ww-eyebrow" data-hero-seq="1">{dict.sydneyPage.eyebrow}</p>
+      <h1 data-hero-seq="2">{isSydneyProfile ? dict.sydneyPage.heading : characterLocaleData.name}</h1>
+      <p class="ww-character-sub" data-hero-seq="3">{isSydneyProfile
+        ? dict.sydneyPage.sub
+        : `${characterLocaleData.speciesLabel} / ${characterLocaleData.universeLabel} · ${characterLocaleData.roleTitle}`}</p>
+      <p class="ww-lead" data-hero-seq="4" style="max-inline-size: 52ch;">
+        {isSydneyProfile ? dict.sydneyPage.lead : characterLocaleData.summary}
+      </p>
+    </div>
+  </section>
+
+  <section class="ww-section" aria-labelledby="sydney-identity-heading">
+    <div class="ww-wrap ww-sydney-dossier-grid">
+      <figure class="ww-sydney-portrait-mat ww-parallax-media" data-reveal="scale">
+        <img
+          src={character.portraitSrc}
+          alt={portraitAlt}
+          width={character.portraitWidth}
+          height={character.portraitHeight}
+          srcset={character.portraitSrcSet}
+          sizes="(max-width: 800px) calc(100vw - 2rem), 400px"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div data-reveal="up" style="--stagger: 1;">
+        <p class="ww-eyebrow">{dict.sydneyPage.identityEyebrow}</p>
+        <h2 id="sydney-identity-heading">{dict.sydneyPage.identityHeading}</h2>
+        <p class="ww-lead" style="margin-bottom: 1.5rem;">{characterLocaleData.summary}</p>
+
+        <dl class="ww-facts-compact">
+          {characterLocaleData.facts.map((fact) => (
+            <div data-fact-id={fact.id}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="ww-actions" style="justify-content: flex-start;">
+          <a class="ww-btn ww-btn-primary" href={getLocalizedPath('archive', locale)}>
+            <span>{dict.sydneyPage.archiveCta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="ww-btn ww-btn-secondary" href={character.dossierUrl}>
+            <span>{dict.sydneyPage.encyclopediaCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    sheetItems.length > 0 && (
+      <section class="ww-section ww-section-obsidian" aria-labelledby="sydney-appearance-heading">
+        <div class="ww-wrap">
+          <div class="ww-section-head" data-reveal="up">
+            <div>
+              <p class="ww-eyebrow">{dict.sydneyPage.appearanceEyebrow}</p>
+              <h2 id="sydney-appearance-heading">{dict.sydneyPage.appearanceHeading}</h2>
+              <p style="margin-top: 0.75rem; margin-bottom: 0;">{dict.sydneyPage.appearanceLead}</p>
+            </div>
+          </div>
+
+          <div class="ww-sheets-exhibit">
+            {sheetItems.map((sheet, idx) => {
+              const copy = sheet.localized[locale];
+              return (
+                <figure class="ww-sheet-plate" data-reveal="up" style={`--stagger: ${idx};`}>
+                  <button
+                    type="button"
+                    class="ww-sheet-media"
+                    data-lightbox-open
+                    data-art-src={sheet.src}
+                    data-art-alt={copy.alt}
+                    data-art-caption={`${copy.title} — ${copy.caption}`}
+                    data-art-width={String(sheet.width)}
+                    data-art-height={String(sheet.height)}
+                    data-art-mood={sheet.moodColor}
+                    aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
+                  >
+                    <img
+                      src={getResponsiveThumbSrc(sheet.id, 640)}
+                      srcset={getResponsiveImageSrcSet(sheet.id, sheet.width)}
+                      sizes="(max-width: 800px) calc(100vw - 2rem), 580px"
+                      alt={copy.alt}
+                      width={sheet.width}
+                      height={sheet.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="ww-zoom-cue" aria-hidden="true">↗</span>
+                  </button>
+                  <figcaption>
+                    <span class="ww-gallery-code">{copy.tag}</span>
+                    <h3 style="margin: 0.25rem 0 0.2rem;">{copy.title}</h3>
+                    <p style="margin-bottom: 0; font-size: 0.9rem;">{copy.caption}</p>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    smokeArtwork && (
+      <section class="ww-section ww-smoke-showcase" aria-labelledby="sydney-smoke-heading">
+        <div class="ww-mist-veil ww-mist-drift" aria-hidden="true"></div>
+        <div class="ww-wrap ww-smoke-grid">
+          <figure class="ww-smoke-media ww-parallax-media" data-reveal="scale">
+            <img
+              src={getResponsiveThumbSrc(smokeArtwork.id, 640)}
+              srcset={getResponsiveImageSrcSet(smokeArtwork.id, smokeArtwork.width)}
+              sizes="(max-width: 800px) calc(100vw - 2rem), 410px"
+              alt={isSydneyProfile ? dict.sydneyPage.smokeImageAlt : smokeArtwork.localized[locale].alt}
+              width={smokeArtwork.width}
+              height={smokeArtwork.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <div data-reveal="right" style="--stagger: 1;">
+            <p class="ww-eyebrow">{dict.sydneyPage.smokeEyebrow}</p>
+            <h2 id="sydney-smoke-heading">{dict.sydneyPage.smokeHeading}</h2>
+            <p class="ww-lead">{dict.sydneyPage.smokeLead}</p>
+            <p>{dict.sydneyPage.smokeBody}</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    firstCollection && firstCollectionCopy && (
+      <section class="ww-section ww-section-obsidian" aria-labelledby="sydney-visual-heading">
+        <div class="ww-wrap">
+          <div class="ww-section-head" data-reveal="up">
+            <div>
+              <p class="ww-eyebrow">{dict.experience.characterVisuals.collectionEyebrow}</p>
+              <h2 id="sydney-visual-heading">{dict.experience.characterVisuals.collectionHeading}</h2>
+              <p style="margin-top: 0.6rem; margin-bottom: 0;">
+                {dict.experience.characterVisuals.collectionLead}
+              </p>
+            </div>
+            <a class="ww-text-link" href={getLocalizedPath('gallery', locale)}>
+              {dict.sydneyPage.galleryCta} →
+            </a>
+          </div>
+
+          {/* EXP-05: Interactive Character Visual Collection Stage */}
+          <div
+            class="ww-collection-stage"
+            data-collection-stage
+            data-reveal="up"
+            style={`--ww-stage-mood: ${firstCollection.moodColor};`}
+          >
+            <div class="ww-collection-viewport" data-collection-viewport>
+              <button
+                type="button"
+                class="ww-collection-main-btn"
+                data-collection-fullscreen
+                data-lightbox-open
+                data-art-src={firstCollection.src}
+                data-art-alt={firstCollectionCopy.alt}
+                data-art-caption={`${firstCollectionCopy.title} — ${firstCollectionCopy.caption}`}
+                data-art-width={String(firstCollection.width)}
+                data-art-height={String(firstCollection.height)}
+                data-art-mood={firstCollection.moodColor}
+                aria-label={`${dict.experience.characterVisuals.fullscreenArt}: ${firstCollectionCopy.title}`}
+              >
+                <img
+                  data-collection-img
+                  src={getResponsiveThumbSrc(firstCollection.id, 960)}
+                  srcset={getResponsiveImageSrcSet(firstCollection.id, firstCollection.width)}
+                  sizes="(max-width: 800px) 92vw, 720px"
+                  alt={firstCollectionCopy.alt}
+                  width={firstCollection.width}
+                  height={firstCollection.height}
+                  decoding="async"
+                />
+              </button>
+            </div>
+
+            <div class="ww-collection-bar">
+              <div class="ww-collection-caption-wrap">
+                <span class="ww-gallery-code" data-collection-tag>{firstCollectionCopy.tag}</span>
+                <h3 data-collection-title>{firstCollectionCopy.title}</h3>
+                <p class="ww-meta-note" style="margin: 0;" data-collection-caption>
+                  {firstCollectionCopy.caption}
+                </p>
+              </div>
+
+              <div class="ww-collection-controls">
+                <span class="ww-meta-note" data-collection-counter>
+                  1 / {collectionItems.length}
+                </span>
+                <button
+                  type="button"
+                  class="ww-lightbox-btn"
+                  data-collection-prev
+                  aria-label={dict.experience.characterVisuals.prevArt}
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  type="button"
+                  class="ww-lightbox-btn"
+                  data-collection-next
+                  aria-label={dict.experience.characterVisuals.nextArt}
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ww-collection-strip" role="group" aria-label={dict.sydneyPage.visualHeading}>
+              {collectionItems.map((art, idx) => {
+                const copy = art.localized[locale];
+                return (
+                  <button
+                    type="button"
+                    class="ww-collection-thumb"
+                    data-collection-thumb
+                    data-item-src={getResponsiveThumbSrc(art.id, 960)}
+                    data-item-srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                    data-item-full={art.src}
+                    data-item-width={String(art.width)}
+                    data-item-height={String(art.height)}
+                    data-item-tag={copy.tag}
+                    data-item-title={copy.title}
+                    data-item-caption={copy.caption}
+                    data-item-alt={copy.alt}
+                    data-item-mood={art.moodColor}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <img
+                      src={getResponsiveThumbSrc(art.id, 320)}
+                      alt={copy.alt}
+                      width={art.width}
+                      height={art.height}
+                      style={`object-position: ${art.objectPosition};`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div class="ww-gallery-grid" style="margin-top: 2rem;">
+            {galleryStudies.map((art, idx) => {
+              const copy = art.localized[locale];
+              return (
+                <figure class="ww-gallery-item" data-reveal="up" style={`--stagger: ${idx};`}>
+                  <button
+                    type="button"
+                    class="ww-gallery-thumb"
+                    data-lightbox-open
+                    data-art-src={art.src}
+                    data-art-alt={copy.alt}
+                    data-art-caption={`${copy.title} — ${copy.caption}`}
+                    data-art-width={String(art.width)}
+                    data-art-height={String(art.height)}
+                    data-art-mood={art.moodColor}
+                    aria-label={`${dict.galleryPage.enlargePrefix}: ${copy.title}`}
+                  >
+                    <img
+                      src={getResponsiveThumbSrc(art.id, 640)}
+                      srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                      sizes="(max-width: 480px) 46vw, (max-width: 1024px) 46vw, 290px"
+                      alt={copy.alt}
+                      width={art.width}
+                      height={art.height}
+                      style={`object-position: ${art.objectPosition};`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="ww-zoom-cue" aria-hidden="true">↗</span>
+                  </button>
+                  <figcaption>
+                    <span>{copy.title}</span>
+                    <span class="ww-gallery-code">{copy.tag}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="ww-section" aria-labelledby="sydney-dossiers-heading">
+    <div class="ww-wrap">
+      <div class="ww-section-head" data-reveal="up">
+        <div>
+          <p class="ww-eyebrow">{dict.sydneyPage.dossiersEyebrow}</p>
+          <h2 id="sydney-dossiers-heading">{dict.sydneyPage.dossiersHeading}</h2>
+        </div>
+        <a class="ww-text-link" href={getLocalizedPath('releases', locale)}>
+          {dict.homeSections.latestRelease.allReleasesLink} →
+        </a>
+      </div>
+
+      <div class="ww-release-grid">
+        {
+          relatedGroups.map((group, idx) => (
+            <ReleaseCard group={group} locale={locale} staggerIndex={idx} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <dialog id="art-dialog" class="ww-lightbox" aria-label={dict.galleryPage.dialogAriaLabel}>
+    <div class="ww-lightbox-bar">
+      <span id="lightbox-counter" class="ww-meta-note">1 / {allLightboxItems.length}</span>
+      <div class="ww-lightbox-controls">
+        <button
+          type="button"
+          id="lightbox-prev"
+          class="ww-lightbox-btn"
+          aria-label={dict.galleryPage.prevLabel}
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          id="lightbox-next"
+          class="ww-lightbox-btn"
+          aria-label={dict.galleryPage.nextLabel}
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="ww-lightbox-btn"
+          aria-label={dict.galleryPage.closeLabel}
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </div>
+    <img
+      id="lightbox-img"
+      class="ww-lightbox-img"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+      alt=""
+      width={sheetItems[0]?.width ?? 1254}
+      height={sheetItems[0]?.height ?? 1254}
+      decoding="async"
+    />
+    <p id="lightbox-caption" class="ww-lightbox-caption"></p>
+  </dialog>
+</BaseLayout>
+

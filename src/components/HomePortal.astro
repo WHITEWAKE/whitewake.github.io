@@ -1,5 +1,5 @@
 ---
-import { getPublishedCharacters } from '../data/characters';
+import { getCharacterById, getPublishedCharacters } from '../data/characters';
 import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
 import {
   getCategoryLabel,
@@ -29,7 +29,7 @@ const featuredGroup = getFeaturedGroupedRelease(locale);
 const latestRelease = featuredGroup.primary;
 const latestCopy = latestRelease.localized[locale];
 const recentGroups = getGroupedReleases(locale).slice(0, 3);
-const sydney = getPublishedCharacters().find((c) => c.id === 'sydney-smoke');
+const sydney = getCharacterById('sydney-smoke') ?? getPublishedCharacters()[0];
 const sydneyData = sydney?.locales[locale];
 const volumeOne = getPublicVolumes()[0];
 const volumeCopy = volumeOne?.localized[locale];

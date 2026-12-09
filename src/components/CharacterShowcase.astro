@@ -1,6 +1,10 @@
 ---
-import { getPublishedCharacters } from '../data/characters';
-import { getGalleryItems, getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
+import {
+  getCharacterFactsByIds,
+  getCharacterGallerySelection,
+  getPublishedCharacters,
+} from '../data/characters';
+import { getResponsiveImageSrcSet, getResponsiveThumbSrc } from '../data/gallery';
 import { getDictionary } from '../i18n';
 import { getLocalizedPath, type Locale } from '../lib/localization';
 
@@ -11,10 +15,7 @@ export interface Props {
 
 const { locale, isPageHero = true } = Astro.props;
 const dict = getDictionary(locale);
-const characters = getPublishedCharacters();
-const sydneyVisuals = getGalleryItems().filter((item) =>
-  ['img-02', 'img-06', 'img-12', 'img-08'].includes(item.id)
-);
+const characters = getPublishedCharacters().filter((c) => c.permissions.allowInShowcase);
 ---
 
 <div class="ww-character-showcase ww-char-stage-wrap" data-character-roster>
@@ -39,7 +40,8 @@ const sydneyVisuals = getGalleryItems().filter((item) =>
     characters.map((char, idx) => {
       const data = char.locales[locale];
       const profileHref = char.profileRoutes[locale];
-      const compactFacts = data.facts.filter((_, fIdx) => [2, 3, 4, 9].includes(fIdx));
+      const compactFacts = getCharacterFactsByIds(char, locale, char.compactFactIds);
+      const showcaseVisuals = getCharacterGallerySelection(char).showcase;
 
       return (
         <article
@@ -65,7 +67,7 @@ const sydneyVisuals = getGalleryItems().filter((item) =>
               />
             </figure>
 
-            {char.id === 'sydney-smoke' && sydneyVisuals.length > 0 && (
+            {showcaseVisuals.length > 0 && (
               <div
                 class="ww-char-kv-tabs"
                 role="group"
@@ -77,23 +79,33 @@ const sydneyVisuals = getGalleryItems().filter((item) =>
                   data-char-kv
                   data-kv-src={char.portraitSrc}
                   data-kv-srcset={char.portraitSrcSet}
+                  data-kv-sizes="(max-width: 800px) calc(100vw - 2rem), 500px"
                   data-kv-alt={data.portraitAlt}
+                  data-kv-width={String(char.portraitWidth)}
+                  data-kv-height={String(char.portraitHeight)}
+                  data-kv-aspect="portrait"
+                  data-kv-object-position="50% 15%"
                   aria-pressed="true"
                 >
                   <span>01</span>
                 </button>
-                {sydneyVisuals.map((art, aIdx) => (
+                {showcaseVisuals.map((art, aIdx) => (
                   <button
                     type="button"
                     class="ww-char-kv-btn"
                     data-char-kv
                     data-kv-src={getResponsiveThumbSrc(art.id, 640)}
                     data-kv-srcset={getResponsiveImageSrcSet(art.id, art.width)}
+                    data-kv-sizes="(max-width: 800px) calc(100vw - 2rem), 500px"
                     data-kv-alt={art.localized[locale].alt}
+                    data-kv-width={String(art.width)}
+                    data-kv-height={String(art.height)}
+                    data-kv-aspect={art.aspectVariant}
+                    data-kv-object-position={art.objectPosition}
                     aria-pressed="false"
                     title={art.localized[locale].title}
                   >
-                    <span>0{aIdx + 2}</span>
+                    <span>{String(aIdx + 2).padStart(2, '0')}</span>
                   </button>
                 ))}
               </div>
