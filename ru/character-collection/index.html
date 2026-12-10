@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var mode = null;
+        try {
+          mode = window.localStorage.getItem('ww_experience_mode');
+        } catch (e) {}
+        if (reduced) {
+          mode = 'reduced';
+        } else if (mode !== 'cinematic' && mode !== 'balanced' && mode !== 'reduced') {
+          mode = 'balanced';
+        }
+        root.dataset.ccPreset = mode;
+        root.dataset.wwMode = mode;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>WHITEWAKE — Character Collection | Sydney Smoke</title>
+    <meta name="description" content="Полноэкранная интерактивная презентация официальных персонажей WHITEWAKE: прозрачные спрайты, костюмы, выражения лица и проявление белого дыма.">
+    <meta name="theme-color" content="#080809">
+
+    <link rel="canonical" href="https://whitewake.github.io/ru/character-collection/">
+    <link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/character-collection/"><link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/character-collection/"><link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/character-collection/"><link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/character-collection/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WHITEWAKE">
+    <meta property="og:title" content="WHITEWAKE — Character Collection | Sydney Smoke">
+    <meta property="og:description" content="Полноэкранная интерактивная презентация официальных персонажей WHITEWAKE: прозрачные спрайты, костюмы, выражения лица и проявление белого дыма.">
+    <meta property="og:url" content="https://whitewake.github.io/ru/character-collection/">
+    <meta property="og:image" content="https://whitewake.github.io/assets/images/sydney.webp">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WHITEWAKE — Character Collection | Sydney Smoke">
+    <meta name="twitter:description" content="Полноэкранная интерактивная презентация официальных персонажей WHITEWAKE: прозрачные спрайты, костюмы, выражения лица и проявление белого дыма.">
+    <meta name="twitter:image" content="https://whitewake.github.io/assets/images/sydney.webp">
+
+    <link rel="icon" href="/assets/images/icon.png" type="image/png">
+    <link rel="preload" href="/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://whitewake.github.io/#organization","name":"WHITEWAKE","url":"https://whitewake.github.io/","logo":"https://whitewake.github.io/assets/images/whitewake-wordmark.png","sameAs":["https://github.com/WHITEWAKE","https://whitewake.notion.site/WHITEWAKE-OFFICIAL-ARCHIVE-42426126ca5681f69dcbeb5d3a07afa1","https://medium.com/@whitewakeofficial","https://www.pinterest.com/whitewakeofficial/"],"email":"whitewakeofficial@gmail.com"},{"@type":"WebSite","@id":"https://whitewake.github.io/#website","url":"https://whitewake.github.io/","name":"WHITEWAKE","publisher":{"@id":"https://whitewake.github.io/#organization"},"inLanguage":["pt-BR","en","ru"]},{"@type":"CollectionPage","@id":"https://whitewake.github.io/ru/character-collection/#page","url":"https://whitewake.github.io/ru/character-collection/","name":"WHITEWAKE — Character Collection | Sydney Smoke","description":"Полноэкранная интерактивная презентация официальных персонажей WHITEWAKE: прозрачные спрайты, костюмы, выражения лица и проявление белого дыма.","inLanguage":"ru","isPartOf":{"@id":"https://whitewake.github.io/#website"}},{"@type":"Thing","@id":"https://whitewake.github.io/sydney-smoke.html#character","name":"Sydney Smoke","description":"Вымышленная протагонистка вселенной WHITEWAKE.","image":"https://whitewake.github.io/assets/images/sydney.webp","url":"https://whitewake.github.io/ru/sydney-smoke.html","sameAs":"https://whitewake.notion.site/Sydney-Smoke-42426126ca5681d8a67bdd7ef92f8a81"}]}</script><link rel="stylesheet" href="/assets/_astro/character-collection.CSSQLVcK.css"></head>
+  <body>
+    
+  <div class="cc-shell" data-cc-app data-mobile-drawer="collapsed" data-cinematic="false" data-photo-mode="false" data-photo-ui-hidden="false">
+  <div class="cc-ambient-layer" aria-hidden="true">
+    <canvas class="cc-ambient-canvas" data-cc-ambient-canvas></canvas>
+  </div>
+
+  <div class="cc-orbital-arcs" aria-hidden="true">
+    <svg class="cc-orbital-svg" viewBox="0 0 800 800" fill="none">
+      <circle class="cc-orbital-ring" cx="400" cy="400" r="348" stroke="rgba(191,160,106,0.28)" stroke-width="1" stroke-dasharray="22 14"></circle>
+      <circle cx="400" cy="400" r="264" stroke="rgba(245,243,239,0.14)" stroke-width="1"></circle>
+      <path d="M80 400 A320 320 0 0 1 720 400" stroke="rgba(191,160,106,0.2)" stroke-width="1"></path>
+    </svg>
+  </div>
+
+  <div class="cc-watermark" aria-hidden="true" data-cc-watermark>
+    SYDNEY SMOKE
+  </div>
+
+  <!-- Opening reveal (skippable, skips automatically when entering from portal) -->
+  <div class="cc-boot-overlay" data-cc-boot role="presentation">
+    <div class="cc-boot-inner">
+      <img src="/assets/images/wordmark-360.webp" alt="WHITEWAKE" width="360" height="120" decoding="async">
+      <p class="cc-eyebrow">WHITEWAKE</p>
+      <h2>CHARACTER COLLECTION</h2>
+      <p class="cc-panel-lead">Подготовка сцены персонажа</p>
+      <button type="button" class="cc-btn-ghost cc-boot-skip" data-cc-boot-skip>
+        Пропустить
+      </button>
+    </div>
+  </div>
+
+  <header class="cc-topbar">
+    <div class="cc-brand-group">
+      <a href="/ru/" aria-label="WHITEWAKE — Главная портала" data-cc-home-link>
+        <img class="cc-wordmark" src="/assets/images/wordmark-360.webp" alt="WHITEWAKE" width="360" height="120">
+      </a>
+      <span class="cc-collection-badge">CHARACTER COLLECTION</span>
+    </div>
+
+    <div class="cc-topbar-actions">
+      <a class="cc-portal-return-btn" href="/ru/characters.html" data-cc-back-portal aria-label="Персонажи">
+        <span aria-hidden="true">←</span>
+        <span class="cc-btn-text-desktop">Персонажи</span>
+      </a>
+      <nav class="cc-locale-nav" aria-label="Выбор языка">
+        <a class="cc-locale-link" href="/character-collection/" hreflang="pt-BR">
+              PT
+            </a><a class="cc-locale-link" href="/en/character-collection/" hreflang="en">
+              EN
+            </a><a class="cc-locale-link" href="/ru/character-collection/" hreflang="ru" aria-current="page">
+              RU
+            </a>
+      </nav>
+      <button type="button" class="cc-top-btn" data-cc-photo-toggle aria-label="Фоторежим">
+        <span aria-hidden="true">◎</span>
+        <span class="cc-btn-text-desktop">Фоторежим</span>
+      </button>
+      <button type="button" class="cc-top-btn" data-cc-open-settings aria-label="Настройки">
+        <span aria-hidden="true">⚙</span>
+        <span class="cc-btn-text-desktop">Настройки</span>
+      </button>
+      <button type="button" class="cc-top-btn cc-top-btn-gold" data-cc-cinematic-toggle aria-label="Кинорежим">
+        <span aria-hidden="true">◇</span>
+        <span class="cc-btn-text-desktop">Кинорежим</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" style="display: contents;">
+    <aside class="cc-left-rail">
+      <div class="cc-char-header">
+        <span class="cc-char-code" data-cc-char-code>
+          ELYREN // 01
+        </span>
+        <h1 class="cc-char-name" data-cc-char-name>
+          Sydney Smoke
+        </h1>
+        <p class="cc-char-role" data-cc-char-role>
+          Elyren · Asterra
+        </p>
+        <p class="cc-char-pillars" data-cc-char-pillars>
+          MEMORY · IDENTITY · EXISTENCE
+        </p>
+        <a class="cc-char-profile-link" href="/ru/sydney-smoke.html" data-cc-profile-link>
+          <span>Профиль персонажа</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <nav class="cc-category-rail" role="tablist" aria-label="Разделы персонажа" data-cc-category-rail>
+        <button type="button" class="cc-cat-btn is-active" role="tab" aria-selected="true" data-cc-category="identity">
+              <span class="cc-cat-code">01</span>
+              <span class="cc-cat-label">Профиль</span>
+            </button><button type="button" class="cc-cat-btn" role="tab" aria-selected="false" data-cc-category="appearance">
+              <span class="cc-cat-code">02</span>
+              <span class="cc-cat-label">Внешность</span>
+            </button><button type="button" class="cc-cat-btn" role="tab" aria-selected="false" data-cc-category="wardrobe">
+              <span class="cc-cat-code">03</span>
+              <span class="cc-cat-label">Костюмы</span>
+            </button><button type="button" class="cc-cat-btn" role="tab" aria-selected="false" data-cc-category="expressions">
+              <span class="cc-cat-code">04</span>
+              <span class="cc-cat-label">Эмоции</span>
+            </button><button type="button" class="cc-cat-btn" role="tab" aria-selected="false" data-cc-category="manifestation">
+              <span class="cc-cat-code">05</span>
+              <span class="cc-cat-label">Проявление</span>
+            </button><button type="button" class="cc-cat-btn" role="tab" aria-selected="false" data-cc-category="archive">
+              <span class="cc-cat-code">06</span>
+              <span class="cc-cat-label">Арт-архив</span>
+            </button><button type="button" class="cc-cat-btn" role="tab" aria-selected="false" data-cc-category="connections">
+              <span class="cc-cat-code">07</span>
+              <span class="cc-cat-label">Связи</span>
+            </button>
+      </nav>
+    </aside>
+
+    <div class="cc-stage-region" role="region" aria-label="Визуальная сцена персонажа">
+      <div class="cc-stage-viewport" data-cc-stage-viewport data-zoomed="false" data-stage-mode="transparent-sprite">
+        <div class="cc-stage-floor-glow" aria-hidden="true"></div>
+
+        <div class="cc-stage-caption-overlay">
+          <span class="cc-stage-tag" data-cc-stage-tag>ОСНОВНОЙ СПРАЙТ · ПАРАДНЫЙ</span>
+          <strong class="cc-stage-title" data-cc-stage-title>Церемониальный костюм (в полный рост)</strong>
+        </div>
+
+        <button type="button" class="cc-return-stage-btn" data-cc-return-character hidden>
+          ← Вернуться на сцену персонажа
+        </button>
+
+        <div class="cc-stage-frame">
+          <div class="cc-sprite-anchor-box" data-cc-anchor-box data-stage-mode="transparent-sprite">
+            <img class="cc-stage-img" data-cc-stage-img src="/assets/character-collection/sydney-smoke/sprites/art01-ceremonial-1200w.webp" srcset="/assets/character-collection/sydney-smoke/sprites/art01-ceremonial-260w.webp 260w, /assets/character-collection/sydney-smoke/sprites/art01-ceremonial-500w.webp 500w, /assets/character-collection/sydney-smoke/sprites/art01-ceremonial-800w.webp 800w, /assets/character-collection/sydney-smoke/sprites/art01-ceremonial-1200w.webp 1200w" sizes="(max-width: 767px) 62vw, (max-width: 1280px) 44vw, 560px" width="1200" height="2160" alt="Прозрачный полноростовой спрайт Sydney Smoke в белом, чёрном и золотом церемониальном костюме" style="object-position: 50% 50%;" fetchpriority="high" decoding="async">
+
+            <!-- Diagnostic anchor overlay: activated exclusively under ?debug=1 -->
+            <div class="cc-debug-overlay" data-cc-debug-overlay aria-hidden="true">
+              <span class="cc-debug-hand" data-cc-debug-hand hidden title="handOrigin"></span>
+              <span class="cc-debug-face" data-cc-debug-face hidden title="faceProtectionArea"></span>
+              <span class="cc-debug-ground" data-cc-debug-ground hidden title="groundLine"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cc-stage-error" role="alert">
+          <strong>Не удалось загрузить изображение</strong>
+          <p class="cc-panel-lead">Проверьте наличие локального файла и повторите попытку.</p>
+          <button type="button" class="cc-btn-gold" data-cc-retry>Повторить</button>
+        </div>
+
+        <div class="cc-stage-toolbar">
+          <button type="button" class="cc-tool-btn" data-cc-preset-fullbody aria-label="Полный рост">
+            Полный рост
+          </button>
+          <button type="button" class="cc-tool-btn" data-cc-preset-upper aria-label="По пояс">
+            По пояс
+          </button>
+          <button type="button" class="cc-tool-btn" data-cc-preset-portrait aria-label="Портрет">
+            Портрет
+          </button>
+          <span class="cc-tool-sep" aria-hidden="true"></span>
+          <button type="button" class="cc-tool-btn" data-cc-zoom-out aria-label="Уменьшить">
+            −
+          </button>
+          <span class="cc-zoom-readout" data-cc-zoom-readout>100%</span>
+          <button type="button" class="cc-tool-btn" data-cc-zoom-in aria-label="Увеличить">
+            +
+          </button>
+          <button type="button" class="cc-tool-btn" data-cc-reset-framing aria-label="Сбросить масштаб (R)">
+            ↺
+          </button>
+          <span class="cc-tool-sep" aria-hidden="true"></span>
+          <button type="button" class="cc-tool-btn" data-cc-stage-lightbox aria-label="Открыть во весь экран">
+            ↗
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="cc-right-drawer" aria-label="Панель деталей">
+      <div class="cc-mobile-handle-bar">
+        <div class="cc-mobile-title-group">
+          <span class="cc-char-code">ELYREN // 01</span>
+          <p class="cc-mobile-char-name">Sydney Smoke</p>
+        </div>
+        <button type="button" class="cc-mobile-drawer-btn" data-cc-mobile-drawer-toggle aria-expanded="false" aria-label="Подробнее">
+          ↕ Панель деталей
+        </button>
+      </div>
+
+      <div class="cc-mobile-pills" role="tablist" aria-label="Разделы персонажа" data-cc-mobile-pills>
+        <button type="button" class="cc-mobile-pill is-active" role="tab" aria-selected="true" data-cc-category="identity">
+              <span>Профиль</span>
+            </button><button type="button" class="cc-mobile-pill" role="tab" aria-selected="false" data-cc-category="appearance">
+              <span>Внешность</span>
+            </button><button type="button" class="cc-mobile-pill" role="tab" aria-selected="false" data-cc-category="wardrobe">
+              <span>Костюмы</span>
+            </button><button type="button" class="cc-mobile-pill" role="tab" aria-selected="false" data-cc-category="expressions">
+              <span>Эмоции</span>
+            </button><button type="button" class="cc-mobile-pill" role="tab" aria-selected="false" data-cc-category="manifestation">
+              <span>Проявление</span>
+            </button><button type="button" class="cc-mobile-pill" role="tab" aria-selected="false" data-cc-category="archive">
+              <span>Арт-архив</span>
+            </button><button type="button" class="cc-mobile-pill" role="tab" aria-selected="false" data-cc-category="connections">
+              <span>Связи</span>
+            </button>
+      </div>
+
+      <div class="cc-context-panel" data-cc-context-panel role="tabpanel">
+        
+              <div class="cc-panel-head">
+                <p class="cc-eyebrow">КАНОНИЧЕСКИЙ ПРОФИЛЬ</p>
+                <h2>Официальная сводка</h2>
+              </div>
+              <p class="cc-panel-lead">Главная героиня WHITEWAKE, Sydney Smoke принадлежит к виду Elyren; её путь пролегает сквозь тайны памяти, идентичности и существования. Проявление белого дыма — одна из её самых примечательных черт.</p>
+              <dl class="cc-facts-grid">
+                <div class="cc-fact-row" data-fact-id="name">
+                    <dt>Имя</dt>
+                    <dd>Sydney Smoke</dd>
+                  </div><div class="cc-fact-row" data-fact-id="age">
+                    <dt>Возраст</dt>
+                    <dd>21 год</dd>
+                  </div><div class="cc-fact-row" data-fact-id="height">
+                    <dt>Рост</dt>
+                    <dd>1,59 м</dd>
+                  </div><div class="cc-fact-row" data-fact-id="weight">
+                    <dt>Вес</dt>
+                    <dd>61 кг</dd>
+                  </div><div class="cc-fact-row" data-fact-id="species">
+                    <dt>Вид</dt>
+                    <dd>Elyren</dd>
+                  </div><div class="cc-fact-row" data-fact-id="universe">
+                    <dt>Вселенная</dt>
+                    <dd>Asterra</dd>
+                  </div><div class="cc-fact-row" data-fact-id="hair">
+                    <dt>Волосы</dt>
+                    <dd>Серебристо-белые · Короткий Wolfcut</dd>
+                  </div><div class="cc-fact-row" data-fact-id="eyes">
+                    <dt>Глаза</dt>
+                    <dd>Драконьи красно-янтарные</dd>
+                  </div><div class="cc-fact-row" data-fact-id="racialTraits">
+                    <dt>Черты Elyren</dt>
+                    <dd>Небольшие уши со слегка заострённым кончиком · Отсутствие рогов</dd>
+                  </div><div class="cc-fact-row" data-fact-id="manifestation">
+                    <dt>Способность</dt>
+                    <dd>Проявление белого дыма</dd>
+                  </div>
+              </dl>
+            
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-selector-dock">
+    <div class="cc-selector-list" role="group" aria-label="Выбор персонажа" data-cc-selector-list>
+      <button type="button" class="cc-char-chip is-active" data-cc-select-char="0" aria-pressed="true">
+              <img src="/assets/character-collection/sydney-smoke/expressions/art02-neutral-240w.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <span class="cc-char-chip-meta">
+                <span class="cc-char-chip-code">ELYREN // 01</span>
+                <span class="cc-char-chip-name">Sydney Smoke</span>
+              </span>
+            </button>
+    </div>
+
+    <div class="cc-dock-actions">
+      <button type="button" class="cc-top-btn" data-cc-stage-lightbox>
+        На весь экран ↗
+      </button>
+    </div>
+  </footer>
+
+  <!-- Cinematic Mode Controls -->
+  <div class="cc-cinematic-bar">
+    <button type="button" class="cc-btn-ghost" data-cc-photo-toggle>
+      Фоторежим
+    </button>
+    <button type="button" class="cc-btn-ghost" data-cc-browser-fullscreen>
+      На весь экран
+    </button>
+    <button type="button" class="cc-btn-gold" data-cc-cinematic-exit>
+      Выйти (Esc)
+    </button>
+  </div>
+
+  <!-- Photo Mode Studio Controls -->
+  <div class="cc-photo-bar" data-cc-photo-bar>
+    <div class="cc-photo-row">
+      <span class="cc-eyebrow">Фоторежим</span>
+      <div class="cc-photo-outfits" data-cc-photo-outfits></div>
+    </div>
+    <div class="cc-photo-row">
+      <button type="button" class="cc-tool-btn" data-cc-preset-fullbody>Полный рост</button>
+      <button type="button" class="cc-tool-btn" data-cc-preset-upper>По пояс</button>
+      <button type="button" class="cc-tool-btn" data-cc-preset-portrait>Портрет</button>
+      <button type="button" class="cc-tool-btn" data-cc-zoom-out>−</button>
+      <button type="button" class="cc-tool-btn" data-cc-zoom-in>+</button>
+      <button type="button" class="cc-tool-btn" data-cc-reset-framing>Сброс</button>
+      <button type="button" class="cc-tool-btn" data-cc-photo-smoke-cycle data-cc-photo-smoke-btn>
+        Проявление
+      </button>
+      <button type="button" class="cc-tool-btn" data-cc-photo-pause>
+        Пауза эффектов
+      </button>
+      <button type="button" class="cc-btn-ghost" data-cc-photo-hide-ui>
+        Скрыть интерфейс (H)
+      </button>
+      <button type="button" class="cc-btn-gold" data-cc-photo-exit>
+        Назад
+      </button>
+    </div>
+    <p class="cc-photo-capture-note">Режим кадрирования для снимка средствами устройства</p>
+  </div>
+
+  <button type="button" class="cc-photo-restore-hint" data-cc-photo-restore hidden>
+    Коснитесь экрана или нажмите H / Esc, чтобы вернуть панель
+  </button>
+
+  <noscript>
+    <div class="cc-noscript-banner">JavaScript отключён. Основные сведения и ключевой образ персонажа доступны в статическом режиме.</div>
+  </noscript>
+</div>
+
+<!-- Lightbox Dialog -->
+<dialog class="cc-dialog" data-cc-lightbox aria-label="Полноэкранный просмотр иллюстрации">
+  <div class="cc-dialog-bar">
+    <span class="cc-count-pill" data-cc-lightbox-counter>1 / 1</span>
+    <div style="display:flex;gap:0.4rem;">
+      <button type="button" class="cc-btn-ghost" data-cc-lightbox-prev aria-label="Предыдущая работа">
+        ←
+      </button>
+      <button type="button" class="cc-btn-ghost" data-cc-lightbox-next aria-label="Следующая работа">
+        →
+      </button>
+      <button type="button" class="cc-btn-ghost" data-cc-lightbox-zoom>
+        ⊕
+      </button>
+      <button type="button" class="cc-btn-gold" data-cc-lightbox-close aria-label="Закрыть (Esc)">
+        ×
+      </button>
+    </div>
+  </div>
+  <img class="cc-lightbox-img" data-cc-lightbox-img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="">
+  <div class="cc-lightbox-caption-bar">
+    <strong data-cc-lightbox-title></strong>
+    <p data-cc-lightbox-caption></p>
+    <span class="cc-panel-footnote" data-cc-lightbox-meta></span>
+  </div>
+</dialog>
+
+<!-- Experience Preferences Dialog -->
+<dialog class="cc-dialog cc-settings-dialog" data-cc-settings-dialog aria-label="Настройки сцены">
+  <div class="cc-dialog-bar">
+    <div>
+      <p class="cc-eyebrow">ВИЗУАЛЬНЫЕ НАСТРОЙКИ</p>
+      <h2>Атмосфера и движение</h2>
+    </div>
+    <button type="button" class="cc-btn-gold" data-cc-close-settings>
+      Готово
+    </button>
+  </div>
+
+  <p class="cc-mini-heading">Интенсивность эффектов</p>
+  <div class="cc-preset-grid">
+    <button type="button" class="cc-preset-card" data-cc-preset-btn="cinematic" aria-pressed="false">
+      <strong>Кинематографичный</strong>
+      <span>Полная слоистая атмосфера, поток дыма, лёгкий параллакс и плавные переходы.</span>
+    </button>
+    <button type="button" class="cc-preset-card" data-cc-preset-btn="balanced" aria-pressed="true">
+      <strong>Сбалансированный</strong>
+      <span>Умеренная плотность эффектов и быстрые переходы (рекомендуется).</span>
+    </button>
+    <button type="button" class="cc-preset-card" data-cc-preset-btn="reduced" aria-pressed="false">
+      <strong>Упрощённый</strong>
+      <span>Минимальное движение, отключение циклических эффектов и мгновенное переключение.</span>
+    </button>
+  </div>
+
+  <p class="cc-mini-heading">Отдельные параметры</p>
+  <div class="cc-toggle-list">
+    <label class="cc-toggle-row">
+      <span>Атмосферная дымка и частицы белого дыма</span>
+      <input type="checkbox" data-cc-toggle-particles checked>
+    </label>
+    <label class="cc-toggle-row">
+      <span>Лёгкий параллакс от указателя</span>
+      <input type="checkbox" data-cc-toggle-parallax checked>
+    </label>
+    <label class="cc-toggle-row">
+      <span>Ненавязчивый отклик при нажатии (по желанию)</span>
+      <input type="checkbox" data-cc-toggle-sound>
+    </label>
+  </div>
+  <p class="cc-panel-footnote">Системный параметр prefers-reduced-motion учитывается автоматически.</p>
+</dialog>
+
+<script type="application/json" id="cc-registry-data">{"locale":"ru","characters":[{"schemaVersion":"1.0.0","id":"sydney-smoke","slug":"sydney-smoke","publicationStatus":"published","identity":{"codeName":"ELYREN // 01","canonicalName":"Sydney Smoke","species":"Elyren","universe":"Asterra","portalProfileUrl":{"pt-BR":"/sydney-smoke.html","en":"/en/sydney-smoke.html","ru":"/ru/sydney-smoke.html"}},"localizedContent":{"pt-BR":{"name":"Sydney Smoke","roleTitle":"Protagonista de WHITEWAKE","speciesLabel":"Elyren","universeLabel":"Asterra","summary":"Protagonista de WHITEWAKE, Sydney Smoke é uma Elyren cuja jornada atravessa os mistérios da memória, da identidade e da existência. Sua manifestação de fumaça branca constitui uma de suas características mais singulares.","heroQuote":"MEMORY · IDENTITY · EXISTENCE","manifestationTitle":"Manifestação de Fumaça Branca","manifestationSummary":"A fumaça branca constitui a manifestação pública mais distinta associada a Sydney Smoke, registrada nas artes oficiais enquanto evoca fios claros que se dispersam ao redor de sua presença.","manifestationDisclaimer":"Efeitos de partículas e neblina nesta cena representam composição ambiental estilística da interface — não constituem simulação física ou demonstração de acontecimentos narrativos inéditos.","facts":[{"id":"name","label":"Nome","value":"Sydney Smoke"},{"id":"age","label":"Idade","value":"21 anos"},{"id":"height","label":"Altura","value":"1,59 m"},{"id":"weight","label":"Peso","value":"61 kg"},{"id":"species","label":"Espécie","value":"Elyren"},{"id":"universe","label":"Universo","value":"Asterra"},{"id":"hair","label":"Cabelos","value":"Branco-prateados · Corte wolfcut curto"},{"id":"eyes","label":"Olhos","value":"Dracônicos vermelho-âmbar"},{"id":"racialTraits","label":"Traços Elyren","value":"Pequenas orelhas com extremidade superior pontiaguda · Ausência de chifres"},{"id":"manifestation","label":"Manifestação","value":"Fumaça branca"}],"visualTags":["Branco-prateado","Vermelho-âmbar","Fumaça branca"]},"en":{"name":"Sydney Smoke","roleTitle":"Protagonist of WHITEWAKE","speciesLabel":"Elyren","universeLabel":"Asterra","summary":"Protagonist of WHITEWAKE, Sydney Smoke is an Elyren whose journey crosses the mysteries of memory, identity, and existence. Her manifestation of white smoke stands among her most distinctive traits.","heroQuote":"MEMORY · IDENTITY · EXISTENCE","manifestationTitle":"White Smoke Manifestation","manifestationSummary":"White smoke stands as the signature public manifestation associated with Sydney Smoke, emerging as luminous pale wisps around her posture in official visual works.","manifestationDisclaimer":"Atmospheric fog and floating wisps represent stylized UI composition—neither narrative spoilers nor unrevealed lore mechanics.","facts":[{"id":"name","label":"Name","value":"Sydney Smoke"},{"id":"age","label":"Age","value":"21 years"},{"id":"height","label":"Height","value":"1.59 m"},{"id":"weight","label":"Weight","value":"61 kg"},{"id":"species","label":"Species","value":"Elyren"},{"id":"universe","label":"Universe","value":"Asterra"},{"id":"hair","label":"Hair","value":"Silver-white · Short wolfcut"},{"id":"eyes","label":"Eyes","value":"Draconic red-amber"},{"id":"racialTraits","label":"Elyren traits","value":"Small pointed-tip ears · Absence of horns"},{"id":"manifestation","label":"Manifestation","value":"White smoke"}],"visualTags":["Silver-white","Red-amber","White smoke"]},"ru":{"name":"Sydney Smoke","roleTitle":"Главная героиня WHITEWAKE","speciesLabel":"Elyren","universeLabel":"Asterra","summary":"Главная героиня WHITEWAKE, Sydney Smoke принадлежит к виду Elyren; её путь пролегает сквозь тайны памяти, идентичности и существования. Проявление белого дыма — одна из её самых примечательных черт.","heroQuote":"MEMORY · IDENTITY · EXISTENCE","manifestationTitle":"Проявление белого дыма","manifestationSummary":"Белый дым — наиболее узнаваемое публичное проявление Sydney Smoke, запечатлённое на официальных иллюстрациях в виде светлых вьющихся нитей вокруг её фигуры.","manifestationDisclaimer":"Частицы и дымка на экране служат художественной атмосферной композицией интерфейса и не раскрывают неопубликованных сюжетных подробностей.","facts":[{"id":"name","label":"Имя","value":"Sydney Smoke"},{"id":"age","label":"Возраст","value":"21 год"},{"id":"height","label":"Рост","value":"1,59 м"},{"id":"weight","label":"Вес","value":"61 кг"},{"id":"species","label":"Вид","value":"Elyren"},{"id":"universe","label":"Вселенная","value":"Asterra"},{"id":"hair","label":"Волосы","value":"Серебристо-белые · Короткий Wolfcut"},{"id":"eyes","label":"Глаза","value":"Драконьи красно-янтарные"},{"id":"racialTraits","label":"Черты Elyren","value":"Небольшие уши со слегка заострённым кончиком · Отсутствие рогов"},{"id":"manifestation","label":"Способность","value":"Проявление белого дыма"}],"visualTags":["Серебристо-белый","Красно-янтарный","Белый дым"]}},"appearance":{"palette":[{"hex":"#EAEAF0","role":{"pt-BR":"Cabelos branco-prateados","en":"Silver-white hair","ru":"Серебристо-белые волосы"}},{"hex":"#D9531E","role":{"pt-BR":"Íris vermelho-âmbar","en":"Red-amber iris","ru":"Красно-янтарная радужка"}},{"hex":"#F5F3EF","role":{"pt-BR":"Marfim cerimonial","en":"Ceremonial ivory","ru":"Парадный светлый тон"}},{"hex":"#121215","role":{"pt-BR":"Obsidiana profunda","en":"Deep obsidian","ru":"Глубокий обсидиан"}},{"hex":"#BFA06A","role":{"pt-BR":"Ouro institucional","en":"Institutional gold","ru":"Институциональное золото"}}],"focusPoints":[{"id":"hair-wolfcut","assetId":"art02-neutral","focusXPercent":50,"focusYPercent":32,"recommendedZoom":1.55,"maxSafeZoom":2.2,"localized":{"pt-BR":{"title":"Cabelos Branco-Prateados · Wolfcut Curto","subtitle":"Camadas repicadas em retrato alinhado","detail":"Mechas branco-prateadas com corte wolfcut curto repicado que emolduram o rosto preservando a visualização das orelhas Elyren.","zoomNote":"Enquadramento controlado 1,55× sobre retrato alinhado."},"en":{"title":"Silver-White Hair · Short Wolfcut","subtitle":"Layered framing on aligned portrait","detail":"Layered silver-white short wolfcut framing Sydney’s temples while keeping the compact Elyren ears unobstructed.","zoomNote":"Controlled 1.55× framing over aligned portrait."},"ru":{"title":"Серебристо-белые волосы · Короткий Wolfcut","subtitle":"Многослойная текстура прядей","detail":"Серебристо-белые пряди с рваной текстурой обрамляют лицо, не скрывая компактные уши Elyren.","zoomNote":"Контролируемое приближение 1,55× на выровненном портрете."}}},{"id":"draconic-eyes","assetId":"img-03","focusXPercent":85,"focusYPercent":18,"recommendedZoom":2.1,"maxSafeZoom":2.6,"localized":{"pt-BR":{"title":"Olhos Dracônicos Vermelho-Âmbar","subtitle":"Pupila vertical canônica em detalhe","detail":"Degradê ígneo entre vermelho intenso e âmbar luminoso com pupila vertical escura registrada na folha de anatomia.","zoomNote":"Quadro superior direito da folha oficial 1254×1254 (ampliação segura 2,1×)."},"en":{"title":"Draconic Red-Amber Eyes","subtitle":"Canonical vertical-slit iris study","detail":"Luminous red-to-amber gradient with a sharp vertical pupil documented on the official trait sheet.","zoomNote":"Top-right inset of the official 1254×1254 anatomy sheet (2.1× safe zoom)."},"ru":{"title":"Драконьи красно-янтарные глаза","subtitle":"Канонический крупный план радужки","detail":"Красно-янтарный градиент и вертикальный зрачок, зафиксированные на официальном листе внешности.","zoomNote":"Верхний правый фрагмент официального листа 1254×1254 (2,1× без потери чёткости)."}}},{"id":"elyren-ears","assetId":"img-03","focusXPercent":85,"focusYPercent":50,"recommendedZoom":2.15,"maxSafeZoom":2.6,"localized":{"pt-BR":{"title":"Orelhas Elyren Compactas","subtitle":"Extremidade superior pontiaguda · Sem chifres","detail":"Pequenas orelhas próximas ao crânio com ponta superior discretamente afilada para cima, distintas de orelhas élficas longas e sem presença de chifres.","zoomNote":"Quadro central direito da folha oficial 1254×1254 (2,15×)."},"en":{"title":"Compact Elyren Ears","subtitle":"Upward pointed tip · Absence of horns","detail":"Small, compact ears resting close to the head with an upward-tapered upper tip—strictly distinct from elongated elven ears and without horns.","zoomNote":"Middle-right inset of the official 1254×1254 anatomy sheet (2.15×)."},"ru":{"title":"Компактные уши Elyren","subtitle":"Заострённый верхний кончик · Без рогов","detail":"Небольшие уши с аккуратно заострённым вверх кончиком — принципиально отличаются от длинных эльфийских ушей; рога отсутствуют.","zoomNote":"Средний правый фрагмент официального листа 1254×1254 (2,15×)."}}},{"id":"full-silhouette","assetId":"art01-ceremonial","focusXPercent":50,"focusYPercent":48,"recommendedZoom":1,"maxSafeZoom":2.2,"localized":{"pt-BR":{"title":"Silhueta de Corpo Inteiro (1,59 m)","subtitle":"Proporções e postura oficiais","detail":"Apresentação integral em sprite transparente do traje cerimonial branco, preto e dourado com proporções canônicas de 1,59 m.","zoomNote":"Enquadramento integral alinhado em proporção 5:9."},"en":{"title":"Full-Body Silhouette (1.59 m)","subtitle":"Official proportions and posture","detail":"Complete transparent full-body presentation of the white, black and gold ceremonial attire at 1.59 m proportions.","zoomNote":"Aligned full-length 5:9 transparent presentation."},"ru":{"title":"Силуэт в полный рост (1,59 м)","subtitle":"Официальные пропорции и осанка","detail":"Полноростовой прозрачный спрайт парадного белого с чёрным и золотым костюма с каноническими пропорциями.","zoomNote":"Выровненная полноростовая сцена 5:9."}}},{"id":"three-view-sheet","assetId":"img-04","focusXPercent":50,"focusYPercent":50,"recommendedZoom":1,"maxSafeZoom":2.4,"localized":{"pt-BR":{"title":"Folha Ortográfica (3 Vistas)","subtitle":"Frente, perfil lateral e dorso do figurino","detail":"Referência completa de construção do uniforme cerimonial, mantendo alinhamento proporcional entre todas as vistas e emblema no ombro.","zoomNote":"Prancha completa em alta resolução (1535×1024)."},"en":{"title":"Three-View Model Sheet","subtitle":"Front, side profile, and back costume construction","detail":"Complete structural reference preserving emblem placement, seam lines, and proportions across three orthographic angles.","zoomNote":"Full high-resolution reference sheet (1535×1024)."},"ru":{"title":"Ортографический лист (3 ракурса)","subtitle":"Вид спереди, профиль и вид со спины","detail":"Полный конструктивный референс костюма с точным расположением наплечной эмблемы, швов и пропорций.","zoomNote":"Полный лист в высоком разрешении (1535×1024)."}}}]},"visualAssets":[{"id":"art01-ceremonial","src":"/assets/character-collection/sydney-smoke/sprites/art01-ceremonial-1200w.webp","thumbSrc":"/assets/character-collection/sydney-smoke/sprites/art01-ceremonial-260w.webp","srcset":"/assets/character-collection/sydney-smoke/sprites/art01-ceremonial-260w.webp 260w, /assets/character-collection/sydney-smoke/sprites/art01-ceremonial-500w.webp 500w, /assets/character-collection/sydney-smoke/sprites/art01-ceremonial-800w.webp 800w, /assets/character-collection/sydney-smoke/sprites/art01-ceremonial-1200w.webp 1200w","width":1200,"height":2160,"aspectRatio":"5:9","hasAlpha":true,"displayMode":"transparent-sprite","anchors":{"canvasAspectRatio":"5:9","bbox":[340,180,1659,3420],"headCenter":{"x":0.5,"y":0.167},"eyeLine":{"y":0.1625},"bodyCenter":{"x":0.5,"y":0.464},"groundLine":{"y":0.95}},"objectPosition":"50% 50%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"SPRITE PRINCIPAL · CERIMONIAL","title":"Traje Cerimonial (Corpo Inteiro)","caption":"Sprite transparente oficial de Sydney Smoke em uniforme branco, preto e dourado","alt":"Sprite transparente de corpo inteiro de Sydney Smoke em traje cerimonial branco, preto e dourado"},"en":{"tag":"PRIMARY SPRITE · CEREMONIAL","title":"Ceremonial Attire (Full Body)","caption":"Official transparent full-body sprite of Sydney Smoke in white, black and gold attire","alt":"Transparent full-body character sprite of Sydney Smoke in white, black and gold ceremonial attire"},"ru":{"tag":"ОСНОВНОЙ СПРАЙТ · ПАРАДНЫЙ","title":"Церемониальный костюм (в полный рост)","caption":"Официальный прозрачный спрайт Sydney Smoke в белом, чёрном и золотом костюме","alt":"Прозрачный полноростовой спрайт Sydney Smoke в белом, чёрном и золотом церемониальном костюме"}}},{"id":"art04-manifestation","src":"/assets/character-collection/sydney-smoke/sprites/art04-manifestation-1200w.webp","thumbSrc":"/assets/character-collection/sydney-smoke/sprites/art04-manifestation-260w.webp","srcset":"/assets/character-collection/sydney-smoke/sprites/art04-manifestation-260w.webp 260w, /assets/character-collection/sydney-smoke/sprites/art04-manifestation-500w.webp 500w, /assets/character-collection/sydney-smoke/sprites/art04-manifestation-800w.webp 800w, /assets/character-collection/sydney-smoke/sprites/art04-manifestation-1200w.webp 1200w","width":1200,"height":2160,"aspectRatio":"5:9","hasAlpha":true,"displayMode":"transparent-sprite","anchors":{"canvasAspectRatio":"5:9","bbox":[186,180,1620,3420],"headCenter":{"x":0.5,"y":0.167},"eyeLine":{"y":0.1625},"bodyCenter":{"x":0.5,"y":0.464},"groundLine":{"y":0.95},"handOrigin":{"x":0.1827,"y":0.2223},"faceProtectionArea":{"x":0.5,"y":0.167,"rx":0.18,"ry":0.14},"foregroundSafeArea":{"xMin":0.05,"xMax":0.95,"yMin":0.52,"yMax":0.96}},"objectPosition":"50% 50%","archiveCategory":"manifestation","editorialStatus":"published","localized":{"pt-BR":{"tag":"MANIFESTAÇÃO · FUMAÇA BRANCA","title":"Evocação da Fumaça Branca (Palco Dinâmico)","caption":"Sprite limpo com palma direita elevada calibrada para composição multicamada da Fumaça Branca","alt":"Sprite transparente de Sydney Smoke com mão direita elevada evocando camadas animadas de Fumaça Branca"},"en":{"tag":"MANIFESTATION · WHITE SMOKE","title":"White Smoke Manifestation (Interactive Stage)","caption":"Clean standing sprite with raised right palm calibrated for real-time layered White Smoke compositing","alt":"Transparent full-body sprite of Sydney Smoke with raised right hand manifesting animated White Smoke"},"ru":{"tag":"ПРОЯВЛЕНИЕ · БЕЛЫЙ ДЫМ","title":"Проявление белого дыма (интерактивная сцена)","caption":"Чистый спрайт с поднятой правой ладонью, откалиброванный для многослойного белого дыма","alt":"Прозрачный спрайт Sydney Smoke с поднятой правой рукой для анимации белого дыма"}}},{"id":"art02-neutral","src":"/assets/character-collection/sydney-smoke/expressions/art02-neutral-1024w.webp","thumbSrc":"/assets/character-collection/sydney-smoke/expressions/art02-neutral-240w.webp","srcset":"/assets/character-collection/sydney-smoke/expressions/art02-neutral-240w.webp 240w, /assets/character-collection/sydney-smoke/expressions/art02-neutral-640w.webp 640w, /assets/character-collection/sydney-smoke/expressions/art02-neutral-1024w.webp 1024w","width":1024,"height":1024,"aspectRatio":"1:1","hasAlpha":true,"displayMode":"expression-portrait","objectPosition":"50% 42%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"EXPRESSÃO 01 · NEUTRA","title":"Neutra","caption":"Expressão padrão de referência com olhar atento e confiança contida","alt":"Retrato transparente de Sydney Smoke com expressão neutra serena"},"en":{"tag":"EXPRESSION 01 · NEUTRAL","title":"Neutral Confidence","caption":"Primary baseline expression with steady gaze and calm composure","alt":"Transparent facial portrait of Sydney Smoke with a calm neutral expression"},"ru":{"tag":"ЭМОЦИЯ 01 · НЕЙТРАЛЬНАЯ","title":"Спокойная уверенность","caption":"Базовое выражение лица с внимательным и сдержанным взглядом","alt":"Прозрачный портрет Sydney Smoke со спокойным нейтральным выражением лица"}}},{"id":"art02-calm","src":"/assets/character-collection/sydney-smoke/expressions/art02-calm-1024w.webp","thumbSrc":"/assets/character-collection/sydney-smoke/expressions/art02-calm-240w.webp","srcset":"/assets/character-collection/sydney-smoke/expressions/art02-calm-240w.webp 240w, /assets/character-collection/sydney-smoke/expressions/art02-calm-640w.webp 640w, /assets/character-collection/sydney-smoke/expressions/art02-calm-1024w.webp 1024w","width":1024,"height":1024,"aspectRatio":"1:1","hasAlpha":true,"displayMode":"expression-portrait","objectPosition":"50% 42%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"EXPRESSÃO 02 · SERENA","title":"Serena","caption":"Pálpebras suavizadas e serenidade tranquila","alt":"Retrato transparente de Sydney Smoke com expressão calma e serena"},"en":{"tag":"EXPRESSION 02 · CALM","title":"Calm","caption":"Softened eyelids and tranquil composure","alt":"Transparent facial portrait of Sydney Smoke with a calm serene expression"},"ru":{"tag":"ЭМОЦИЯ 02 · СПОКОЙСТВИЕ","title":"Умиротворение","caption":"Мягкий прищур и безмятежное спокойствие","alt":"Прозрачный портрет Sydney Smoke со спокойным умиротворённым выражением"}}},{"id":"art02-guarded","src":"/assets/character-collection/sydney-smoke/expressions/art02-guarded-1024w.webp","thumbSrc":"/assets/character-collection/sydney-smoke/expressions/art02-guarded-240w.webp","srcset":"/assets/character-collection/sydney-smoke/expressions/art02-guarded-240w.webp 240w, /assets/character-collection/sydney-smoke/expressions/art02-guarded-640w.webp 640w, /assets/character-collection/sydney-smoke/expressions/art02-guarded-1024w.webp 1024w","width":1024,"height":1024,"aspectRatio":"1:1","hasAlpha":true,"displayMode":"expression-portrait","objectPosition":"50% 42%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"EXPRESSÃO 03 · CAUTELOSA","title":"Cautelosa","caption":"Reserva controlada e vigilância moderada no olhar","alt":"Retrato transparente de Sydney Smoke com expressão cautelosa e reservada"},"en":{"tag":"EXPRESSION 03 · GUARDED","title":"Guarded","caption":"Measured reserve and attentive caution","alt":"Transparent facial portrait of Sydney Smoke with a guarded expression"},"ru":{"tag":"ЭМОЦИЯ 03 · НАСТОРОЖЁННОСТЬ","title":"Сдержанность","caption":"Осторожная внимательность и эмоциональная закрытость","alt":"Прозрачный портрет Sydney Smoke с насторожённым взглядом"}}},{"id":"art02-sharp-gaze","src":"/assets/character-collection/sydney-smoke/expressions/art02-sharp-gaze-1024w.webp","thumbSrc":"/assets/character-collection/sydney-smoke/expressions/art02-sharp-gaze-240w.webp","srcset":"/assets/character-collection/sydney-smoke/expressions/art02-sharp-gaze-240w.webp 240w, /assets/character-collection/sydney-smoke/expressions/art02-sharp-gaze-640w.webp 640w, /assets/character-collection/sydney-smoke/expressions/art02-sharp-gaze-1024w.webp 1024w","width":1024,"height":1024,"aspectRatio":"1:1","hasAlpha":true,"displayMode":"expression-portrait","objectPosition":"50% 42%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"EXPRESSÃO 04 · OLHAR PENETRANTE","title":"Olhar Penetrante","caption":"Determinação firme, precisão visual e postura incisiva","alt":"Retrato transparente de Sydney Smoke com olhar penetrante e determinado"},"en":{"tag":"EXPRESSION 04 · SHARP GAZE","title":"Sharp Gaze","caption":"Resolute focus and commanding poise","alt":"Transparent facial portrait of Sydney Smoke with a sharp determined gaze"},"ru":{"tag":"ЭМОЦИЯ 04 · ПРОНИЦАТЕЛЬНЫЙ ВЗГЛЯД","title":"Острый взгляд","caption":"Решительность, высокая концентрация и твёрдость","alt":"Прозрачный портрет Sydney Smoke с проницательным решительным взглядом"}}},{"id":"art02-soft-smile","src":"/assets/character-collection/sydney-smoke/expressions/art02-soft-smile-1024w.webp","thumbSrc":"/assets/character-collection/sydney-smoke/expressions/art02-soft-smile-240w.webp","srcset":"/assets/character-collection/sydney-smoke/expressions/art02-soft-smile-240w.webp 240w, /assets/character-collection/sydney-smoke/expressions/art02-soft-smile-640w.webp 640w, /assets/character-collection/sydney-smoke/expressions/art02-soft-smile-1024w.webp 1024w","width":1024,"height":1024,"aspectRatio":"1:1","hasAlpha":true,"displayMode":"expression-portrait","objectPosition":"50% 42%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"EXPRESSÃO 05 · SORRISO SUAVE","title":"Sorriso Suave","caption":"Acolhimento discreto preservando os caninos Elyren característicos","alt":"Retrato transparente de Sydney Smoke com sorriso suave e acolhedor"},"en":{"tag":"EXPRESSION 05 · SOFT SMILE","title":"Soft Smile","caption":"Gentle warmth revealing subtle canonical Elyren canines","alt":"Transparent facial portrait of Sydney Smoke with a soft warm smile"},"ru":{"tag":"ЭМОЦИЯ 05 · ЛЁГКАЯ УЛЫБКА","title":"Мягкая улыбка","caption":"Сдержанное тепло с деликатным акцентом на клыках Elyren","alt":"Прозрачный портрет Sydney Smoke с мягкой тёплой улыбкой"}}},{"id":"img-01","src":"/assets/images/img-01.webp","thumbSrc":"/assets/images/responsive/img-01-640.webp","srcset":"/assets/images/responsive/img-01-320.webp 320w, /assets/images/responsive/img-01-480.webp 480w, /assets/images/responsive/img-01-640.webp 640w, /assets/images/responsive/img-01-960.webp 960w, /assets/images/img-01.webp 1600w","width":1600,"height":800,"aspectRatio":"2:1","hasAlpha":false,"displayMode":"illustration","objectPosition":"42% 20%","archiveCategory":"key-art","editorialStatus":"published","localized":{"pt-BR":{"tag":"01 / ARTE PRINCIPAL","title":"Horizonte de Asterra","caption":"Sydney Smoke diante das torres urbanas ao entardecer","alt":"Ilustração principal oficial de WHITEWAKE mostrando Sydney Smoke diante de torres urbanas iluminadas ao pôr do sol"},"en":{"tag":"01 / KEY VISUAL","title":"Skyline of Asterra","caption":"Sydney Smoke before sunlit urban towers","alt":"Official WHITEWAKE key visual showing Sydney Smoke standing before illuminated cityscape towers"},"ru":{"tag":"01 / КЛЮЧЕВОЙ АРТ","title":"Горизонт Asterra","caption":"Sydney Smoke на фоне городских башен на закате","alt":"Ключевая официальная иллюстрация WHITEWAKE с Sydney Smoke на фоне городских башен"}}},{"id":"img-02","src":"/assets/images/img-02.webp","thumbSrc":"/assets/images/responsive/img-02-640.webp","srcset":"/assets/images/responsive/img-02-320.webp 320w, /assets/images/responsive/img-02-480.webp 480w, /assets/images/responsive/img-02-640.webp 640w, /assets/images/responsive/img-02-960.webp 960w, /assets/images/img-02.webp 1087w","width":1087,"height":1447,"aspectRatio":"1087:1447","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 15%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"02 / RETRATO","title":"Traje Cerimonial","caption":"Retrato vertical de Sydney Smoke em uniforme branco, preto e dourado","alt":"Retrato oficial de Sydney Smoke com cabelos branco-prateados, olhos vermelho-âmbar e uniforme branco com detalhes dourados"},"en":{"tag":"02 / PORTRAIT","title":"Ceremonial Attire","caption":"Vertical portrait of Sydney Smoke in white, black and gold attire","alt":"Official portrait of Sydney Smoke with silver-white wolfcut hair, red-amber draconic eyes and white-and-gold outfit"},"ru":{"tag":"02 / ПОРТРЕТ","title":"Церемониальный костюм","caption":"Вертикальный портрет Sydney Smoke в белом, чёрном и золотом костюме","alt":"Официальный портрет Sydney Smoke с серебристо-белыми волосами, красно-янтарными глазами и золотой отделкой костюма"}}},{"id":"img-03","src":"/assets/images/img-03.webp","thumbSrc":"/assets/images/responsive/img-03-640.webp","srcset":"/assets/images/responsive/img-03-320.webp 320w, /assets/images/responsive/img-03-480.webp 480w, /assets/images/responsive/img-03-640.webp 640w, /assets/images/responsive/img-03-960.webp 960w, /assets/images/img-03.webp 1254w","width":1254,"height":1254,"aspectRatio":"1:1","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 50%","archiveCategory":"sheets","editorialStatus":"published","localized":{"pt-BR":{"tag":"03 / ANATOMIA","title":"Estudo de Traços Elyren","caption":"Olhos dracônicos vermelho-âmbar e orelhas pontiagudas em detalhe","alt":"Folha de estudo oficial detalhando o rosto, os olhos dracônicos vermelho-âmbar e as pequenas orelhas pontiagudas de Sydney Smoke"},"en":{"tag":"03 / ANATOMY STUDY","title":"Elyren Trait Study","caption":"Close study of red-amber draconic eyes and pointed ears","alt":"Official feature sheet studying Sydney Smoke’s face, red-amber draconic eyes and pointed ears"},"ru":{"tag":"03 / ДЕТАЛИ","title":"Исследование черт Elyren","caption":"Крупный план красно-янтарных драконьих глаз и заострённых ушей","alt":"Официальный лист деталей внешности Sydney Smoke с крупным планом драконьих глаз и заострённых ушей"}}},{"id":"img-04","src":"/assets/images/img-04.webp","thumbSrc":"/assets/images/responsive/img-04-640.webp","srcset":"/assets/images/responsive/img-04-320.webp 320w, /assets/images/responsive/img-04-480.webp 480w, /assets/images/responsive/img-04-640.webp 640w, /assets/images/responsive/img-04-960.webp 960w, /assets/images/img-04.webp 1535w","width":1535,"height":1024,"aspectRatio":"1535:1024","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 50%","archiveCategory":"sheets","editorialStatus":"published","localized":{"pt-BR":{"tag":"04 / REFERÊNCIA","title":"Folha de Referência — Três Vistas","caption":"Referência completa do traje branco e dourado com emblemas","alt":"Folha oficial de referência de personagem mostrando Sydney Smoke em vistas frontal, lateral e posterior"},"en":{"tag":"04 / MODEL SHEET","title":"Three-View Attire Sheet","caption":"Full costume sheet of the white and gold uniform","alt":"Official character costume sheet depicting Sydney Smoke in front, side and back views"},"ru":{"tag":"04 / РЕФЕРЕНС","title":"Лист костюма — Три ракурса","caption":"Полная развёртка белого с золотом костюма и эмблем","alt":"Официальный референс-лист костюма Sydney Smoke в трёх ракурсах: спереди, сбоку и со спины"}}},{"id":"img-05","src":"/assets/images/img-05.webp","thumbSrc":"/assets/images/responsive/img-05-640.webp","srcset":"/assets/images/responsive/img-05-320.webp 320w, /assets/images/responsive/img-05-480.webp 480w, /assets/images/responsive/img-05-640.webp 640w, /assets/images/responsive/img-05-960.webp 960w, /assets/images/img-05.webp 1600w","width":1600,"height":900,"aspectRatio":"16:9","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 22%","archiveCategory":"scenes","editorialStatus":"published","localized":{"pt-BR":{"tag":"05 / CENA NARRATIVA","title":"Aposentos em Crepúsculo","caption":"Sydney Smoke sentada em quarto antigo sob luz crepuscular","alt":"Ilustração oficial de Sydney Smoke sentada sobre uma cama em um quarto antigo com frestas luminosas"},"en":{"tag":"05 / SCENE","title":"Dusk Chambers","caption":"Sydney Smoke seated in an aged room lit by twilight","alt":"Official illustration of Sydney Smoke seated in a weathered chamber under crepuscular light"},"ru":{"tag":"05 / СЦЕНА","title":"Сумеречные покои","caption":"Sydney Smoke в старинной комнате в лучах сумеречного света","alt":"Официальная иллюстрация Sydney Smoke в старинной спальне при сумеречном освещении"}}},{"id":"img-06","src":"/assets/images/img-06.webp","thumbSrc":"/assets/images/responsive/img-06-640.webp","srcset":"/assets/images/responsive/img-06-320.webp 320w, /assets/images/responsive/img-06-480.webp 480w, /assets/images/responsive/img-06-640.webp 640w, /assets/images/responsive/img-06-960.webp 960w, /assets/images/img-06.webp 1024w","width":1024,"height":1536,"aspectRatio":"2:3","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 14%","archiveCategory":"key-art","editorialStatus":"published","localized":{"pt-BR":{"tag":"06 / MANIFESTAÇÃO","title":"Manifestação da Fumaça Branca","caption":"Fios densos de fumaça branca emanando da mão direita elevada","alt":"Ilustração oficial de Sydney Smoke evocando fios de fumaça branca na mão direita em traje branco e preto com trança dourada"},"en":{"tag":"06 / MANIFESTATION","title":"Manifestation of White Smoke","caption":"Delicate wisps of white smoke rising from her raised hand","alt":"Official artwork of Sydney Smoke summoning white smoke from her raised right hand in dark-and-gold attire"},"ru":{"tag":"06 / ПРОЯВЛЕНИЕ","title":"Проявление белого дыма","caption":"Струи белого дыма, поднимающиеся от поднятой правой руки","alt":"Официальная иллюстрация Sydney Smoke, вызывающей белый дым поднятой правой рукой"}}},{"id":"img-07","src":"/assets/images/img-07.webp","thumbSrc":"/assets/images/responsive/img-07-640.webp","srcset":"/assets/images/responsive/img-07-320.webp 320w, /assets/images/responsive/img-07-480.webp 480w, /assets/images/responsive/img-07-640.webp 640w, /assets/images/responsive/img-07-960.webp 960w, /assets/images/img-07.webp 1087w","width":1087,"height":1447,"aspectRatio":"1087:1447","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 14%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"07 / FIGURINO URBANO","title":"Jaqueta Preta e Âmbar","caption":"Sydney Smoke em vestimenta urbana sentada em degraus externos","alt":"Ilustração oficial de Sydney Smoke usando jaqueta preta com detalhes amarelos sentada ao ar livre diante de edifícios modernos"},"en":{"tag":"07 / URBAN STUDY","title":"Black and Amber Jacket","caption":"Sydney Smoke in contemporary streetwear seated outdoors","alt":"Official illustration of Sydney Smoke wearing a black and yellow streetwear jacket outdoors against a city skyline"},"ru":{"tag":"07 / ГОРОДСКОЙ ОБРАЗ","title":"Чёрно-жёлтая куртка","caption":"Sydney Smoke в повседневной городской одежде на открытой террасе","alt":"Официальная иллюстрация Sydney Smoke в чёрно-жёлтой городской куртке на фоне современного мегаполиса"}}},{"id":"img-08","src":"/assets/images/img-08.webp","thumbSrc":"/assets/images/responsive/img-08-640.webp","srcset":"/assets/images/responsive/img-08-320.webp 320w, /assets/images/responsive/img-08-480.webp 480w, /assets/images/responsive/img-08-640.webp 640w, /assets/images/responsive/img-08-960.webp 960w, /assets/images/img-08.webp 1087w","width":1087,"height":1447,"aspectRatio":"1087:1447","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 14%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"08 / FIGURINO","title":"Traje Branco e Dourado na Escadaria","caption":"Sydney Smoke de olhos fechados em saguão iluminado","alt":"Ilustração oficial de Sydney Smoke vestindo traje branco e dourado parada em uma escadaria iluminada"},"en":{"tag":"08 / ATTIRE","title":"White and Gold on the Staircase","caption":"Sydney Smoke with eyes closed along a sunlit architectural stair","alt":"Official artwork of Sydney Smoke in white and gold ceremonial attire standing beside a sunlit balustrade"},"ru":{"tag":"08 / КОСТЮМ","title":"Белый с золотом костюм на лестнице","caption":"Sydney Smoke в парадном костюме в залитом солнцем зале с лестницей","alt":"Официальная иллюстрация Sydney Smoke в белом с золотом костюме на освещённой лестнице"}}},{"id":"img-09","src":"/assets/images/img-09.webp","thumbSrc":"/assets/images/responsive/img-09-640.webp","srcset":"/assets/images/responsive/img-09-320.webp 320w, /assets/images/responsive/img-09-480.webp 480w, /assets/images/responsive/img-09-640.webp 640w, /assets/images/responsive/img-09-960.webp 960w, /assets/images/img-09.webp 1600w","width":1600,"height":900,"aspectRatio":"16:9","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 18%","archiveCategory":"scenes","editorialStatus":"published","localized":{"pt-BR":{"tag":"09 / ATMOSFERA","title":"Praça Ensolarada e Gatos","caption":"Sydney Smoke sentada em jardim urbano acariciando dois gatos","alt":"Ilustração oficial de ambiente externo com Sydney Smoke sentada no calçamento de uma praça acariciando um gato rajado junto a outro gato adormecido"},"en":{"tag":"09 / ATMOSPHERE","title":"Sunlit Courtyard and Cats","caption":"Sydney Smoke in a leafy urban square accompanied by two cats","alt":"Official outdoor illustration featuring Sydney Smoke seated in a sunlit courtyard greeting two cats"},"ru":{"tag":"09 / АТМОСФЕРА","title":"Солнечный сквер и коты","caption":"Sydney Smoke на залитой солнцем мостовой сквера рядом с двумя котами","alt":"Официальная иллюстрация открытой локации: Sydney Smoke сидит на площади в окружении цветов рядом с двумя котами"}}},{"id":"img-10","src":"/assets/images/img-10.webp","thumbSrc":"/assets/images/responsive/img-10-640.webp","srcset":"/assets/images/responsive/img-10-320.webp 320w, /assets/images/responsive/img-10-480.webp 480w, /assets/images/responsive/img-10-640.webp 640w, /assets/images/responsive/img-10-960.webp 960w, /assets/images/img-10.webp 1087w","width":1087,"height":1446,"aspectRatio":"1087:1446","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 14%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"10 / FIGURINO","title":"Traje Azul-Petróleo e Laranja","caption":"Sydney Smoke olhando por cima do ombro em passarela envidraçada","alt":"Ilustração oficial de Sydney Smoke em passarela moderna envidraçada usando jaqueta azul-petróleo com detalhes em laranja"},"en":{"tag":"10 / COSTUME","title":"Teal and Orange Jacket","caption":"Sydney Smoke looking back along a glass-lined walkway","alt":"Official illustration of Sydney Smoke turning over her shoulder along a modern glass walkway in a teal and orange jacket"},"ru":{"tag":"10 / ОБРАЗ","title":"Бирюзовая с оранжевым куртка","caption":"Sydney Smoke оглядывается на современной стеклянной галерее","alt":"Официальная иллюстрация Sydney Smoke в бирюзовой куртке с оранжевыми деталями на стеклянной галерее"}}},{"id":"img-11","src":"/assets/images/img-11.webp","thumbSrc":"/assets/images/responsive/img-11-640.webp","srcset":"/assets/images/responsive/img-11-320.webp 320w, /assets/images/responsive/img-11-480.webp 480w, /assets/images/responsive/img-11-640.webp 640w, /assets/images/responsive/img-11-960.webp 960w, /assets/images/img-11.webp 1086w","width":1086,"height":1448,"aspectRatio":"3:4","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 15%","archiveCategory":"portraits","editorialStatus":"published","localized":{"pt-BR":{"tag":"11 / RETRATO","title":"Retrato em Saguão Monumental","caption":"Sydney Smoke em traje branco e dourado diante de arcadas","alt":"Retrato oficial de Sydney Smoke vestindo uniforme cerimonial branco, preto e dourado em interior monumental"},"en":{"tag":"11 / PORTRAIT","title":"Portrait in Grand Hall","caption":"Sydney Smoke in white and gold ceremonial dress before vaulted arches","alt":"Official portrait of Sydney Smoke standing beneath grand vaulted arches in ceremonial attire"},"ru":{"tag":"11 / ПОРТРЕТ","title":"Портрет в торжественном зале","caption":"Sydney Smoke в белом с золотом костюме под высокими сводами","alt":"Официальный портрет Sydney Smoke в белом, чёрном и золотом костюме в просторном сводчатом зале"}}},{"id":"img-12","src":"/assets/images/img-12.webp","thumbSrc":"/assets/images/responsive/img-12-640.webp","srcset":"/assets/images/responsive/img-12-320.webp 320w, /assets/images/responsive/img-12-480.webp 480w, /assets/images/responsive/img-12-640.webp 640w, /assets/images/responsive/img-12-960.webp 960w, /assets/images/img-12.webp 1087w","width":1087,"height":1446,"aspectRatio":"1087:1446","hasAlpha":false,"displayMode":"illustration","objectPosition":"50% 14%","archiveCategory":"key-art","editorialStatus":"published","localized":{"pt-BR":{"tag":"12 / NOTURNO","title":"Traços de Fumaça ao Crepúsculo","caption":"Sydney Smoke em jaqueta branca e violeta cercada por fumaça branca","alt":"Ilustração oficial de Sydney Smoke ao anoitecer usando jaqueta branca e roxa enquanto fios de fumaça branca se dispersam à sua volta"},"en":{"tag":"12 / TWILIGHT","title":"Twilight Smoke Trails","caption":"Sydney Smoke in white and violet jacket encircled by white smoke","alt":"Official twilight artwork of Sydney Smoke in a white and violet technical jacket surrounded by drifting white smoke"},"ru":{"tag":"12 / СУМЕРКИ","title":"Нити дыма в сумерках","caption":"Sydney Smoke в бело-фиолетовой куртке в потоках белого дыма","alt":"Официальная вечерняя иллюстрация Sydney Smoke в бело-фиолетовой куртке, окружённой струями белого дыма"}}}],"wardrobe":[{"id":"ceremonial-white-gold","category":"ceremonial","editorialStatus":"published","presentationKind":"interactive-sprite","primaryAssetId":"art01-ceremonial","referenceArtworkId":"img-04","paletteSwatches":["#F5F3EF","#121215","#BFA06A"],"isDefault":true,"poses":[{"id":"pose-sprite-ceremonial","assetId":"art01-ceremonial","framingKind":"full-body","localized":{"pt-BR":{"label":"Sprite no Palco"},"en":{"label":"Stage Sprite"},"ru":{"label":"Спрайт сцены"}}},{"id":"pose-portrait","assetId":"img-02","framingKind":"portrait","localized":{"pt-BR":{"label":"Retrato Oficial"},"en":{"label":"Official Portrait"},"ru":{"label":"Офиц. портрет"}}},{"id":"pose-sheet","assetId":"img-04","framingKind":"reference-sheet","localized":{"pt-BR":{"label":"Três Vistas"},"en":{"label":"Three Views"},"ru":{"label":"Три ракурса"}}},{"id":"pose-staircase","assetId":"img-08","framingKind":"portrait","localized":{"pt-BR":{"label":"Escadaria"},"en":{"label":"Staircase"},"ru":{"label":"На лестнице"}}},{"id":"pose-grand-hall","assetId":"img-11","framingKind":"portrait","localized":{"pt-BR":{"label":"Saguão"},"en":{"label":"Grand Hall"},"ru":{"label":"В зале"}}}],"localized":{"pt-BR":{"name":"Traje Cerimonial","description":"Indumentária cerimonial canônica branca, preta e dourada documentada na folha de três vistas e retratos oficiais.","paletteNote":"Branco-marfim · Obsidiana · Ouro metálico"},"en":{"name":"Ceremonial Attire","description":"Canonical white, black and gold ceremonial attire documented on the three-view model sheet and official portraits.","paletteNote":"Ivory white · Obsidian · Metallic gold"},"ru":{"name":"Церемониальный костюм","description":"Канонический парадный костюм в белом, чёрном и золотом цветах по официальному референс-листу.","paletteNote":"Слоновая кость · Обсидиан · Золотая отделка"}}},{"id":"urban-black-amber","category":"streetwear","editorialStatus":"published","presentationKind":"official-illustration","primaryAssetId":"img-07","referenceArtworkId":"img-07","paletteSwatches":["#18181D","#E8DFCF","#D99B38"],"poses":[{"id":"pose-urban","assetId":"img-07","framingKind":"portrait","localized":{"pt-BR":{"label":"Ilustração Oficial"},"en":{"label":"Official Illustration"},"ru":{"label":"Официальный арт"}}}],"localized":{"pt-BR":{"name":"Preto e Âmbar","description":"Conjunto contemporâneo em jaqueta estruturada preta e acentos âmbar registrado na ilustração oficial (img-07).","paletteNote":"Preto · Creme · Âmbar"},"en":{"name":"Black & Amber","description":"Contemporary streetwear pairing a tailored black jacket and amber highlights preserved in official artwork (img-07).","paletteNote":"Black · Cream · Amber"},"ru":{"name":"Чёрный и Янтарь","description":"Современный городской комплект с чёрной курткой и янтарными деталями из официальной иллюстрации (img-07).","paletteNote":"Чёрный · Кремовый · Янтарный"}}},{"id":"walkway-teal-orange","category":"technical","editorialStatus":"published","presentationKind":"official-illustration","primaryAssetId":"img-10","referenceArtworkId":"img-10","paletteSwatches":["#1B5E68","#2A2D34","#E57A35"],"poses":[{"id":"pose-walkway","assetId":"img-10","framingKind":"portrait","localized":{"pt-BR":{"label":"Ilustração Oficial"},"en":{"label":"Official Illustration"},"ru":{"label":"Официальный арт"}}}],"localized":{"pt-BR":{"name":"Azul-petróleo e Laranja","description":"Jaqueta curta azul-petróleo com forro e tiras em laranja contrastante preservada em sua ilustração oficial (img-10).","paletteNote":"Azul-petróleo · Grafite · Laranja"},"en":{"name":"Teal & Orange","description":"Cropped teal technical jacket accented with crisp orange lining preserved in its original artwork (img-10).","paletteNote":"Deep teal · Graphite · Orange"},"ru":{"name":"Бирюза и Оранжевый","description":"Укороченная бирюзовая куртка с оранжевой подкладкой из официальной иллюстрации (img-10).","paletteNote":"Бирюзовый · Графит · Оранжевый"}}},{"id":"twilight-white-violet","category":"technical","editorialStatus":"published","presentationKind":"official-illustration","primaryAssetId":"img-12","referenceArtworkId":"img-12","paletteSwatches":["#F2F1F7","#7A56B8","#14141A"],"poses":[{"id":"pose-twilight","assetId":"img-12","framingKind":"portrait","localized":{"pt-BR":{"label":"Ilustração Oficial"},"en":{"label":"Official Illustration"},"ru":{"label":"Официальный арт"}}}],"localized":{"pt-BR":{"name":"Branco e Violeta","description":"Jaqueta branca e violeta com fivelas escuras apresentada na composição noturna oficial (img-12).","paletteNote":"Branco · Violeta · Obsidiana"},"en":{"name":"White & Violet","description":"White and violet ensemble with dark straps presented in the official twilight artwork (img-12).","paletteNote":"White · Violet · Obsidian"},"ru":{"name":"Белый и Фиолетовый","description":"Бело-фиолетовая куртка с тёмными пряжками из вечерней официальной иллюстрации (img-12).","paletteNote":"Белый · Фиолетовый · Обсидиан"}}},{"id":"manifestation-dark-gold","category":"manifestation","editorialStatus":"published","presentationKind":"official-illustration","primaryAssetId":"img-06","referenceArtworkId":"img-06","paletteSwatches":["#EFECE6","#1B1B20","#C6A366"],"poses":[{"id":"pose-smoke","assetId":"img-06","framingKind":"portrait","localized":{"pt-BR":{"label":"Ilustração Oficial"},"en":{"label":"Official Illustration"},"ru":{"label":"Официальный арт"}}}],"localized":{"pt-BR":{"name":"Traje Branco e Preto (Ilustração)","description":"Indumentária registrada na ilustração oficial da Manifestação da Fumaça Branca (img-06), preservada em seu formato artístico integral.","paletteNote":"Branco · Preto · Trança dourada"},"en":{"name":"White & Black Wrapped Attire (Artwork)","description":"Attire documented in the Manifestation of White Smoke illustration (img-06), preserved in its original full artwork format.","paletteNote":"White · Charcoal · Braided gold"},"ru":{"name":"Бело-чёрный костюм (иллюстрация)","description":"Костюм с перекрёстными лентами и золотым плетением, сохранённый в формате официальной иллюстрации (img-06).","paletteNote":"Белый · Угольный · Золотое плетение"}}}],"expressions":[{"id":"neutral","editorialStatus":"published","assetId":"art02-neutral","localized":{"pt-BR":{"name":"Neutra","description":"Olhar atento e serenidade natural"},"en":{"name":"Neutral","description":"Steady gaze and composed focus"},"ru":{"name":"Нейтральная","description":"Внимательный и спокойный взгляд"}}},{"id":"calm","editorialStatus":"published","assetId":"art02-calm","localized":{"pt-BR":{"name":"Serena","description":"Relaxamento sereno das feições"},"en":{"name":"Calm","description":"Softened repose and quiet ease"},"ru":{"name":"Спокойная","description":"Мягкое умиротворённое выражение"}}},{"id":"guarded","editorialStatus":"published","assetId":"art02-guarded","localized":{"pt-BR":{"name":"Cautelosa","description":"Reserva emocional e cautela discreta"},"en":{"name":"Guarded","description":"Measured caution and quiet reserve"},"ru":{"name":"Насторожённая","description":"Сдержанная насторожённость"}}},{"id":"sharp-gaze","editorialStatus":"published","assetId":"art02-sharp-gaze","localized":{"pt-BR":{"name":"Olhar Penetrante","description":"Foco incisivo e presença determinada"},"en":{"name":"Sharp Gaze","description":"Resolute intensity and command"},"ru":{"name":"Проницательный взгляд","description":"Решительная концентрация"}}},{"id":"soft-smile","editorialStatus":"published","assetId":"art02-soft-smile","localized":{"pt-BR":{"name":"Sorriso Suave","description":"Calor contido com caninos sutis"},"en":{"name":"Soft Smile","description":"Gentle warmth with subtle canines"},"ru":{"name":"Мягкая улыбка","description":"Тёплая полуулыбка"}}}],"manifestations":{"primaryAssetId":"art04-manifestation","relatedAssetIds":["img-06","img-12"],"ambientPreset":"white-smoke","effectLayers":{"handSmokeSrc":"/assets/character-collection/sydney-smoke/effects/white-smoke-hand.webp","rearSmokeSrc":"/assets/character-collection/sydney-smoke/effects/white-smoke-rear.webp","foregroundSmokeSrc":"/assets/character-collection/sydney-smoke/effects/white-smoke-foreground.webp","wispSrcs":["/assets/character-collection/sydney-smoke/effects/white-smoke-wisp-01.webp","/assets/character-collection/sydney-smoke/effects/white-smoke-wisp-02.webp","/assets/character-collection/sydney-smoke/effects/white-smoke-wisp-03.webp","/assets/character-collection/sydney-smoke/effects/white-smoke-wisp-04.webp","/assets/character-collection/sydney-smoke/effects/white-smoke-wisp-05.webp"],"handSmokeWidthRatio":0.34,"rearScale":1.75,"foreScale":1.6}},"voiceArchive":[],"narrativeLinks":[{"id":"portal-profile","type":"portal-profile","url":"/ru/sydney-smoke.html","isExternal":false,"editorialStatus":"published","localized":{"pt-BR":{"eyebrow":"PERFIL INSTITUCIONAL","title":"Ficha Oficial — Sydney Smoke","summary":"Retorne ao dossiê biográfico público de Sydney Smoke com estudos de aparência e publicações relacionadas.","ctaLabel":"Abrir Perfil Oficial"},"en":{"eyebrow":"OFFICIAL PORTAL","title":"Canonical Profile — Sydney Smoke","summary":"Open Sydney Smoke’s canonical portal dossier with public biography and visual study sheets.","ctaLabel":"Open Official Profile"},"ru":{"eyebrow":"ОФИЦИАЛЬНЫЙ ПОРТАЛ","title":"Официальный профиль — Sydney Smoke","summary":"Перейти к канонической биографии и визуальным листам Sydney Smoke на портале.","ctaLabel":"Открыть профиль"}}},{"id":"volume-1","type":"volume","url":"/ru/volumes.html","isExternal":false,"coverSrc":"/assets/images/whitewake-volume-01-cover.png","editorialStatus":"published","localized":{"pt-BR":{"eyebrow":"OBRA LITERÁRIA I","title":"WHITEWAKE — VOLUME I","summary":"Primeiro volume literário ambientado no universo de Asterra, atualmente em desenvolvimento, inaugurando a jornada de Sydney Smoke entre memória, identidade e existência.","ctaLabel":"Ver Volumes no Portal","meta":"Em desenvolvimento"},"en":{"eyebrow":"LITERARY WORK I","title":"WHITEWAKE — VOLUME I","summary":"The opening literary volume set in Asterra, currently in development, inaugurating Sydney Smoke’s journey across memory, identity, and existence.","ctaLabel":"View Volumes on Portal","meta":"In development"},"ru":{"eyebrow":"ЛИТЕРАТУРНОЕ ИЗДАНИЕ I","title":"WHITEWAKE — VOLUME I","summary":"Первый литературный том во вселенной Asterra, находящийся в разработке и открывающий путь Sydney Smoke среди тайн памяти, идентичности и существования.","ctaLabel":"Тома на портале","meta":"В разработке"}}},{"id":"encyclopedia-dossier","type":"encyclopedia","url":"https://whitewake.notion.site/Sydney-Smoke-42426126ca5681d8a67bdd7ef92f8a81","isExternal":true,"editorialStatus":"published","localized":{"pt-BR":{"eyebrow":"ENCICLOPÉDIA OFICIAL","title":"Dossiê Oficial — Notion","summary":"Entrada pública de referência de Sydney Smoke na enciclopédia oficial WHITEWAKE Official Archive.","ctaLabel":"Consultar Enciclopédia"},"en":{"eyebrow":"OFFICIAL ENCYCLOPEDIA","title":"Official Dossier — Notion","summary":"Public reference entry for Sydney Smoke inside the official WHITEWAKE Notion encyclopedia.","ctaLabel":"Open Encyclopedia"},"ru":{"eyebrow":"ОФИЦИАЛЬНАЯ ЭНЦИКЛОПЕДИЯ","title":"Официальное досье — Notion","summary":"Открытая справочная запись о Sydney Smoke в официальной энциклопедии WHITEWAKE Official Archive.","ctaLabel":"Открыть энциклопедию"}}},{"id":"narrative-archive","type":"archive","url":"/ru/archive.html","isExternal":false,"editorialStatus":"published","localized":{"pt-BR":{"eyebrow":"NARRATIVE ARCHIVE","title":"Leitura no Arquivo Narrativo","summary":"Experiência oficial de leitura dos capítulos introdutórios publicados de WHITEWAKE.","ctaLabel":"Acessar Narrative Archive"},"en":{"eyebrow":"NARRATIVE ARCHIVE","title":"Read in Narrative Archive","summary":"Official chapter reading experience for published introductory chapters of WHITEWAKE.","ctaLabel":"Open Narrative Archive"},"ru":{"eyebrow":"НАРРАТИВНЫЙ АРХИВ","title":"Читать в Narrative Archive","summary":"Официальный интерфейс чтения опубликованных вводных глав WHITEWAKE.","ctaLabel":"Открыть архив"}}},{"id":"medium-sydney-essay","type":"essay","url":"https://medium.com/@whitewakeofficial/who-is-sydney-smoke-meet-the-protagonist-of-whitewake-19ed72e0fb63","isExternal":true,"editorialStatus":"published","localized":{"pt-BR":{"eyebrow":"PUBLICAÇÃO OFICIAL · MEDIUM","title":"Quem é Sydney Smoke? Conheça a protagonista de WHITEWAKE","summary":"Ensaio introdutório oficial publicado pela equipe editorial apresentando a protagonista e sua relação com Asterra.","ctaLabel":"Ler no Medium"},"en":{"eyebrow":"OFFICIAL ESSAY · MEDIUM","title":"Who Is Sydney Smoke? Meet the Protagonist of WHITEWAKE","summary":"Official introductory essay presenting the protagonist of WHITEWAKE, her Elyren traits, and white smoke manifestation.","ctaLabel":"Read on Medium"},"ru":{"eyebrow":"ОФИЦИАЛЬНАЯ СТАТЬЯ · MEDIUM","title":"Кто такая Sydney Smoke? Знакомьтесь с главной героиней WHITEWAKE","summary":"Официальная вводная публикация о главной героине WHITEWAKE и проявлении белого дыма.","ctaLabel":"Читать на Medium"}}}],"presentationTheme":{"id":"theme-sydney-smoke","primaryColor":"#080809","secondaryColor":"#F5F3EF","accentColor":"#BFA06A","mistColor":"rgba(240, 238, 246, 0.22)","mistGlowColor":"rgba(212, 183, 130, 0.14)","particleCountDesktop":44,"particleCountMobile":18,"orbitalRingOpacity":0.24,"ambientDirection":"Silver-white mist over deep obsidian & subtle gold arcs"},"rendererConfiguration":{"defaultMode":"STATIC_IMAGE","preferredPortraitAssetId":"img-02","preferredSpriteAssetId":"art01-ceremonial","preferredFullBodyAssetId":"art01-ceremonial","preferredHeroAssetId":"art01-ceremonial","layered2DReady":false,"live2DReady":false}}],"ui":{"locale":"ru","languageName":"Русский","languageShort":"RU","meta":{"title":"WHITEWAKE — Character Collection | Sydney Smoke","description":"WHITEWAKE Character Collection — Официальная интерактивная презентация персонажей вселенной WHITEWAKE."},"boot":{"eyebrow":"WHITEWAKE","title":"CHARACTER COLLECTION","subtitle":"Подготовка сцены персонажа","skip":"Пропустить"},"topBar":{"brandLabel":"WHITEWAKE","collectionBadge":"CHARACTER COLLECTION","localeSwitcherLabel":"Выбор языка","settingsButton":"Настройки","cinematicButton":"Кинорежим","photoModeButton":"Фоторежим","lightboxButton":"На весь экран","backToCharacters":"Персонажи","backToHome":"Главная портала","openProfile":"Профиль персонажа"},"categories":{"railAriaLabel":"Разделы персонажа","identity":{"label":"Профиль","code":"01"},"appearance":{"label":"Внешность","code":"02"},"wardrobe":{"label":"Костюмы","code":"03"},"expressions":{"label":"Эмоции","code":"04"},"manifestation":{"label":"Проявление","code":"05"},"archive":{"label":"Арт-архив","code":"06"},"voice":{"label":"Голос","code":"07"},"connections":{"label":"Связи","code":"08"}},"viewer":{"stageAriaLabel":"Визуальная сцена персонажа","portraitPreset":"Портрет","upperBodyPreset":"По пояс","fullBodyPreset":"Полный рост","zoomIn":"Увеличить","zoomOut":"Уменьшить","resetFraming":"Сбросить масштаб (R)","fullscreen":"Открыть во весь экран","returnToCharacter":"Вернуться на сцену персонажа","imageErrorTitle":"Не удалось загрузить изображение","imageErrorHint":"Проверьте наличие локального файла и повторите попытку.","retryLoad":"Повторить","panHint":"Перетаскивайте при увеличении · Колёсико или +/− для масштаба"},"identityPanel":{"eyebrow":"КАНОНИЧЕСКИЙ ПРОФИЛЬ","factsHeading":"Официальная сводка","visualTagsHeading":"Цветовая и визуальная сигнатура"},"appearancePanel":{"eyebrow":"ВИЗУАЛЬНОЕ ИЗУЧЕНИЕ","heading":"Черты и детали","lead":"Выберите точку обзора для детального рассмотрения официальных материалов.","paletteHeading":"Официальная палитра","resolutionNote":"Приближение учитывает естественную чёткость каждого изображения.","resetFocus":"Показать целиком"},"wardrobePanel":{"eyebrow":"КОЛЛЕКЦИЯ КОСТЮМОВ","heading":"Костюмы","lead":"Мгновенно переключайте полноростовые спрайты на сцене или просматривайте сопутствующие иллюстрации.","posesHeading":"Виды и исходная иллюстрация","activeBadge":"На сцене","interactiveSpriteBadge":"Интерактивный спрайт","officialIllustrationBadge":"Официальная иллюстрация","illustrationNotice":"Этот образ представлен в виде официальной целостной иллюстрации из визуального архива."},"expressionsPanel":{"eyebrow":"МИМИКА","heading":"Выражения лица","lead":"Специальный портретный режим крупного плана для пяти официальных выражений лица.","framingNote":"Выбранный ранее костюм автоматически восстанавливается при выходе из раздела.","returnToFullBody":"Вернуть полный рост"},"manifestationPanel":{"eyebrow":"ПУБЛИЧНОЕ ПРОЯВЛЕНИЕ","artworksHeading":"Официальные иллюстрации","intensityHeading":"Сценическое присутствие белого дыма","intensityStates":{"dormant":"Скрытый","active":"Активный","intensified":"Усиленный"},"pauseEffects":"Пауза","resumeEffects":"Продолжить"},"archivePanel":{"eyebrow":"ВИЗУАЛЬНЫЙ АРХИВ","heading":"Официальные работы","itemsSuffix":"работ","filters":{"all":"Все","key-art":"Ключевые арты","portraits":"Портреты","sheets":"Референсы","manifestation":"Проявление","scenes":"Сцены"},"inspectOnStage":"На сцену","openLightbox":"Открыть Lightbox","returnToStage":"Вернуться на сцену персонажа"},"voicePanel":{"eyebrow":"ГОЛОСОВОЙ АРХИВ","heading":"Аудиозаписи","play":"Воспроизвести","pause":"Пауза","durationLabel":"Длительность","creditsLabel":"Участники","emptyNotice":"Официальные голосовые записи отсутствуют."},"connectionsPanel":{"eyebrow":"ВСЕЛЕННАЯ И ИСТОРИЯ","heading":"Публичные связи","lead":"Официальные издания, энциклопедия и статьи о Sydney Smoke.","externalNote":"Официальные ссылки открываются в новой вкладке."},"selector":{"dockAriaLabel":"Выбор персонажа","emptyTitle":"Персонажи не найдены","emptyBody":"Добавьте опубликованного персонажа, чтобы открыть сцену."},"cinematic":{"exit":"Выйти (Esc)","browserFullscreen":"На весь экран","photoModeEnter":"Фоторежим","hint":"Нажмите Esc для возврата интерфейса"},"photoMode":{"title":"Фоторежим","hideUi":"Скрыть интерфейс (H)","showUiHint":"Коснитесь экрана или нажмите H / Esc, чтобы вернуть панель","captureNote":"Режим кадрирования для снимка средствами устройства","reset":"Сброс","exit":"Назад","pauseFx":"Пауза эффектов","resumeFx":"Запуск эффектов"},"lightbox":{"dialogAriaLabel":"Полноэкранный просмотр иллюстрации","prev":"Предыдущая работа","next":"Следующая работа","close":"Закрыть (Esc)","dimensionsLabel":"Размер"},"settings":{"dialogAriaLabel":"Настройки сцены","eyebrow":"ВИЗУАЛЬНЫЕ НАСТРОЙКИ","heading":"Атмосфера и движение","presetLabel":"Интенсивность эффектов","presets":{"cinematic":{"title":"Кинематографичный","desc":"Полная слоистая атмосфера, поток дыма, лёгкий параллакс и плавные переходы."},"balanced":{"title":"Сбалансированный","desc":"Умеренная плотность эффектов и быстрые переходы (рекомендуется)."},"reduced":{"title":"Упрощённый","desc":"Минимальное движение, отключение циклических эффектов и мгновенное переключение."}},"togglesHeading":"Отдельные параметры","particles":"Атмосферная дымка и частицы белого дыма","parallax":"Лёгкий параллакс от указателя","uiSound":"Ненавязчивый отклик при нажатии (по желанию)","reducedSystemNote":"Системный параметр prefers-reduced-motion учитывается автоматически.","close":"Готово"},"mobile":{"expandDrawer":"Подробнее","collapseDrawer":"Скрыть панель","drawerStateLabel":"Панель деталей"},"fallback":{"noscriptNotice":"JavaScript отключён. Основные сведения и ключевой образ персонажа доступны в статическом режиме."}}}</script>
+
+<script type="module" src="/assets/_astro/CharacterCollectionApp.astro_astro_type_script_index_0_lang.DyHhPERr.js"></script>
+
+  </body>
+</html>
