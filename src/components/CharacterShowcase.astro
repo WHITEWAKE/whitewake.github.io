@@ -140,7 +140,15 @@ const characters = getPublishedCharacters().filter((c) => c.permissions.allowInS
               data-hero-seq="5"
               style="justify-content: flex-start; margin-top: 1.75rem;"
             >
-              <a class="ww-btn ww-btn-primary" href={profileHref}>
+              <a
+                class="ww-btn ww-btn-primary"
+                href={`${getLocalizedPath('character-collection', locale)}?character=${char.slug}`}
+                data-cc-portal-entry={char.slug}
+              >
+                <span>{dict.charactersPage.collectionEyebrow} · {dict.charactersPage.collectionCta}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="ww-btn ww-btn-secondary" href={profileHref}>
                 <span>{dict.charactersPage.profileCta}</span>
                 <span aria-hidden="true">→</span>
               </a>

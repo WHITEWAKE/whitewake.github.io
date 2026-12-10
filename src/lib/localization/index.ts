@@ -7,6 +7,7 @@ export type RouteKey =
   | 'asterra'
   | 'characters'
   | 'sydney-smoke'
+  | 'character-collection'
   | 'volumes'
   | 'releases'
   | 'gallery'

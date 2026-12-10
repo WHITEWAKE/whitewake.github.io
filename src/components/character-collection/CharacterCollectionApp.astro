@@ -1,0 +1,605 @@
+---
+import { getLocalizedPath } from '../../lib/localization';
+import {
+  getAvailableCategories,
+  type CharacterCollectionEntry,
+  type Locale,
+} from '../../lib/character-collection/contracts/character';
+import { getLocaleHref, getUiDictionary, LOCALES } from '../../lib/character-collection/i18n';
+import { localizeNarrativeUrl } from '../../data/character-collection/sydney-smoke';
+
+export interface Props {
+  locale: Locale;
+  characters: readonly CharacterCollectionEntry[];
+}
+
+const { locale, characters } = Astro.props;
+const ui = getUiDictionary(locale);
+const localizedCharacters: CharacterCollectionEntry[] = characters.map((char) => ({
+  ...char,
+  narrativeLinks: char.narrativeLinks.map((lk) => ({
+    ...lk,
+    url: lk.isExternal ? lk.url : localizeNarrativeUrl(lk.id, lk.url, locale),
+  })),
+}));
+
+const initialChar = localizedCharacters[0];
+const initialContent = initialChar?.localizedContent[locale];
+const initialCategories = initialChar ? getAvailableCategories(initialChar) : [];
+const initialStageId =
+  initialChar?.rendererConfiguration.preferredSpriteAssetId ??
+  initialChar?.rendererConfiguration.preferredPortraitAssetId ??
+  '';
+const initialStage =
+  initialChar?.visualAssets.find((a) => a.id === initialStageId) ?? initialChar?.visualAssets[0];
+const initialStageCopy = initialStage?.localized[locale];
+const initialMode = initialStage?.displayMode ?? 'illustration';
+const hasFullBody = Boolean(
+  initialChar?.rendererConfiguration.preferredSpriteAssetId ||
+    initialChar?.rendererConfiguration.preferredFullBodyAssetId
+);
+
+const portalHomeHref = getLocalizedPath('home', locale);
+const portalCharactersHref = getLocalizedPath('characters', locale);
+const initialProfileHref =
+  initialChar?.identity.portalProfileUrl[locale] ?? getLocalizedPath('sydney-smoke', locale);
+
+const payloadJson = JSON.stringify({
+  locale,
+  characters: localizedCharacters,
+  ui,
+}).replace(/</g, '\\u003c');
+---
+
+<div
+  class="cc-shell"
+  data-cc-app
+  data-mobile-drawer="collapsed"
+  data-cinematic="false"
+  data-photo-mode="false"
+  data-photo-ui-hidden="false"
+>
+  <div class="cc-ambient-layer" aria-hidden="true">
+    <canvas class="cc-ambient-canvas" data-cc-ambient-canvas></canvas>
+  </div>
+
+  <div class="cc-orbital-arcs" aria-hidden="true">
+    <svg class="cc-orbital-svg" viewBox="0 0 800 800" fill="none">
+      <circle
+        class="cc-orbital-ring"
+        cx="400"
+        cy="400"
+        r="348"
+        stroke="rgba(191,160,106,0.28)"
+        stroke-width="1"
+        stroke-dasharray="22 14"
+      />
+      <circle cx="400" cy="400" r="264" stroke="rgba(245,243,239,0.14)" stroke-width="1" />
+      <path
+        d="M80 400 A320 320 0 0 1 720 400"
+        stroke="rgba(191,160,106,0.2)"
+        stroke-width="1"
+      />
+    </svg>
+  </div>
+
+  <div class="cc-watermark" aria-hidden="true" data-cc-watermark>
+    {initialContent ? initialContent.name.toUpperCase() : 'WHITEWAKE'}
+  </div>
+
+  <!-- Opening reveal (skippable, skips automatically when entering from portal) -->
+  <div class="cc-boot-overlay" data-cc-boot role="presentation">
+    <div class="cc-boot-inner">
+      <img
+        src="/assets/images/wordmark-360.webp"
+        alt="WHITEWAKE"
+        width="360"
+        height="120"
+        decoding="async"
+      />
+      <p class="cc-eyebrow">{ui.boot.eyebrow}</p>
+      <h2>{ui.boot.title}</h2>
+      <p class="cc-panel-lead">{ui.boot.subtitle}</p>
+      <button type="button" class="cc-btn-ghost cc-boot-skip" data-cc-boot-skip>
+        {ui.boot.skip}
+      </button>
+    </div>
+  </div>
+
+  <header class="cc-topbar">
+    <div class="cc-brand-group">
+      <a
+        href={portalHomeHref}
+        aria-label={`${ui.topBar.brandLabel} — ${ui.topBar.backToHome}`}
+        data-cc-home-link
+      >
+        <img
+          class="cc-wordmark"
+          src="/assets/images/wordmark-360.webp"
+          alt={ui.topBar.brandLabel}
+          width="360"
+          height="120"
+        />
+      </a>
+      <span class="cc-collection-badge">{ui.topBar.collectionBadge}</span>
+    </div>
+
+    <div class="cc-topbar-actions">
+      <a
+        class="cc-portal-return-btn"
+        href={portalCharactersHref}
+        data-cc-back-portal
+        aria-label={ui.topBar.backToCharacters}
+      >
+        <span aria-hidden="true">←</span>
+        <span class="cc-btn-text-desktop">{ui.topBar.backToCharacters}</span>
+      </a>
+      <nav class="cc-locale-nav" aria-label={ui.topBar.localeSwitcherLabel}>
+        {
+          LOCALES.map((loc) => (
+            <a
+              class="cc-locale-link"
+              href={getLocaleHref(loc)}
+              hreflang={loc}
+              aria-current={loc === locale ? 'page' : undefined}
+            >
+              {loc === 'pt-BR' ? 'PT' : loc.toUpperCase()}
+            </a>
+          ))
+        }
+      </nav>
+      <button
+        type="button"
+        class="cc-top-btn"
+        data-cc-photo-toggle
+        aria-label={ui.topBar.photoModeButton}
+      >
+        <span aria-hidden="true">◎</span>
+        <span class="cc-btn-text-desktop">{ui.topBar.photoModeButton}</span>
+      </button>
+      <button
+        type="button"
+        class="cc-top-btn"
+        data-cc-open-settings
+        aria-label={ui.topBar.settingsButton}
+      >
+        <span aria-hidden="true">⚙</span>
+        <span class="cc-btn-text-desktop">{ui.topBar.settingsButton}</span>
+      </button>
+      <button
+        type="button"
+        class="cc-top-btn cc-top-btn-gold"
+        data-cc-cinematic-toggle
+        aria-label={ui.topBar.cinematicButton}
+      >
+        <span aria-hidden="true">◇</span>
+        <span class="cc-btn-text-desktop">{ui.topBar.cinematicButton}</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" style="display: contents;">
+    <aside class="cc-left-rail">
+      <div class="cc-char-header">
+        <span class="cc-char-code" data-cc-char-code>
+          {initialChar?.identity.codeName ?? 'WHITEWAKE'}
+        </span>
+        <h1 class="cc-char-name" data-cc-char-name>
+          {initialContent?.name ?? ui.selector.emptyTitle}
+        </h1>
+        <p class="cc-char-role" data-cc-char-role>
+          {
+            initialContent
+              ? `${initialContent.speciesLabel} · ${initialContent.universeLabel}`
+              : ui.selector.emptyBody
+          }
+        </p>
+        <p class="cc-char-pillars" data-cc-char-pillars>
+          {initialContent?.heroQuote ?? 'MEMORY · IDENTITY · EXISTENCE'}
+        </p>
+        <a class="cc-char-profile-link" href={initialProfileHref} data-cc-profile-link>
+          <span>{ui.topBar.openProfile}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <nav
+        class="cc-category-rail"
+        role="tablist"
+        aria-label={ui.categories.railAriaLabel}
+        data-cc-category-rail
+      >
+        {
+          initialCategories.map((catId, idx) => (
+            <button
+              type="button"
+              class={`cc-cat-btn${idx === 0 ? ' is-active' : ''}`}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-cc-category={catId}
+            >
+              <span class="cc-cat-code">{String(idx + 1).padStart(2, '0')}</span>
+              <span class="cc-cat-label">{ui.categories[catId].label}</span>
+            </button>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <div class="cc-stage-region" role="region" aria-label={ui.viewer.stageAriaLabel}>
+      <div
+        class="cc-stage-viewport"
+        data-cc-stage-viewport
+        data-zoomed="false"
+        data-stage-mode={initialMode}
+      >
+        <div class="cc-stage-floor-glow" aria-hidden="true"></div>
+
+        <div class="cc-stage-caption-overlay">
+          <span class="cc-stage-tag" data-cc-stage-tag>{initialStageCopy?.tag ?? ''}</span>
+          <strong class="cc-stage-title" data-cc-stage-title>{initialStageCopy?.title ?? ''}</strong>
+        </div>
+
+        <button
+          type="button"
+          class="cc-return-stage-btn"
+          data-cc-return-character
+          hidden={initialMode !== 'illustration'}
+        >
+          ← {ui.viewer.returnToCharacter}
+        </button>
+
+        <div class="cc-stage-frame">
+          <div class="cc-sprite-anchor-box" data-cc-anchor-box data-stage-mode={initialMode}>
+            {
+              initialStage && initialStageCopy && (
+                <img
+                  class="cc-stage-img"
+                  data-cc-stage-img
+                  src={initialStage.src}
+                  srcset={initialStage.srcset}
+                  sizes={
+                    initialMode === 'transparent-sprite'
+                      ? '(max-width: 767px) 62vw, (max-width: 1280px) 44vw, 560px'
+                      : initialMode === 'expression-portrait'
+                        ? '(max-width: 767px) 84vw, 680px'
+                        : '(max-width: 1024px) 92vw, 52vw'
+                  }
+                  width={initialStage.width}
+                  height={initialStage.height}
+                  alt={initialStageCopy.alt}
+                  style={`object-position: ${initialStage.objectPosition};`}
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              )
+            }
+
+            <!-- Diagnostic anchor overlay: activated exclusively under ?debug=1 -->
+            <div class="cc-debug-overlay" data-cc-debug-overlay aria-hidden="true">
+              <span class="cc-debug-hand" data-cc-debug-hand hidden title="handOrigin"></span>
+              <span class="cc-debug-face" data-cc-debug-face hidden title="faceProtectionArea"></span>
+              <span class="cc-debug-ground" data-cc-debug-ground hidden title="groundLine"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cc-stage-error" role="alert">
+          <strong>{ui.viewer.imageErrorTitle}</strong>
+          <p class="cc-panel-lead">{ui.viewer.imageErrorHint}</p>
+          <button type="button" class="cc-btn-gold" data-cc-retry>{ui.viewer.retryLoad}</button>
+        </div>
+
+        <div class="cc-stage-toolbar">
+          <button
+            type="button"
+            class="cc-tool-btn"
+            data-cc-preset-fullbody
+            hidden={!hasFullBody}
+            aria-label={ui.viewer.fullBodyPreset}
+          >
+            {ui.viewer.fullBodyPreset}
+          </button>
+          <button
+            type="button"
+            class="cc-tool-btn"
+            data-cc-preset-upper
+            aria-label={ui.viewer.upperBodyPreset}
+          >
+            {ui.viewer.upperBodyPreset}
+          </button>
+          <button
+            type="button"
+            class="cc-tool-btn"
+            data-cc-preset-portrait
+            aria-label={ui.viewer.portraitPreset}
+          >
+            {ui.viewer.portraitPreset}
+          </button>
+          <span class="cc-tool-sep" aria-hidden="true"></span>
+          <button type="button" class="cc-tool-btn" data-cc-zoom-out aria-label={ui.viewer.zoomOut}>
+            −
+          </button>
+          <span class="cc-zoom-readout" data-cc-zoom-readout>100%</span>
+          <button type="button" class="cc-tool-btn" data-cc-zoom-in aria-label={ui.viewer.zoomIn}>
+            +
+          </button>
+          <button
+            type="button"
+            class="cc-tool-btn"
+            data-cc-reset-framing
+            aria-label={ui.viewer.resetFraming}
+          >
+            ↺
+          </button>
+          <span class="cc-tool-sep" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="cc-tool-btn"
+            data-cc-stage-lightbox
+            aria-label={ui.viewer.fullscreen}
+          >
+            ↗
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="cc-right-drawer" aria-label={ui.mobile.drawerStateLabel}>
+      <div class="cc-mobile-handle-bar">
+        <div class="cc-mobile-title-group">
+          <span class="cc-char-code">{initialChar?.identity.codeName ?? 'WHITEWAKE'}</span>
+          <p class="cc-mobile-char-name">{initialContent?.name ?? ui.selector.emptyTitle}</p>
+        </div>
+        <button
+          type="button"
+          class="cc-mobile-drawer-btn"
+          data-cc-mobile-drawer-toggle
+          aria-expanded="false"
+          aria-label={ui.mobile.expandDrawer}
+        >
+          ↕ {ui.mobile.drawerStateLabel}
+        </button>
+      </div>
+
+      <div
+        class="cc-mobile-pills"
+        role="tablist"
+        aria-label={ui.categories.railAriaLabel}
+        data-cc-mobile-pills
+      >
+        {
+          initialCategories.map((catId, idx) => (
+            <button
+              type="button"
+              class={`cc-mobile-pill${idx === 0 ? ' is-active' : ''}`}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-cc-category={catId}
+            >
+              <span>{ui.categories[catId].label}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="cc-context-panel" data-cc-context-panel role="tabpanel">
+        {
+          initialContent ? (
+            <>
+              <div class="cc-panel-head">
+                <p class="cc-eyebrow">{ui.identityPanel.eyebrow}</p>
+                <h2>{ui.identityPanel.factsHeading}</h2>
+              </div>
+              <p class="cc-panel-lead">{initialContent.summary}</p>
+              <dl class="cc-facts-grid">
+                {initialContent.facts.map((fact) => (
+                  <div class="cc-fact-row" data-fact-id={fact.id}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : (
+            <div class="cc-empty-state">
+              <h2>{ui.selector.emptyTitle}</h2>
+              <p>{ui.selector.emptyBody}</p>
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-selector-dock">
+    <div
+      class="cc-selector-list"
+      role="group"
+      aria-label={ui.selector.dockAriaLabel}
+      data-cc-selector-list
+    >
+      {
+        localizedCharacters.map((char, idx) => {
+          const thumbSourceId =
+            char.expressions.find((e) => e.editorialStatus === 'published')?.assetId ??
+            char.rendererConfiguration.preferredPortraitAssetId;
+          const thumb = char.visualAssets.find((a) => a.id === thumbSourceId);
+          const lc = char.localizedContent[locale];
+          return (
+            <button
+              type="button"
+              class={`cc-char-chip${idx === 0 ? ' is-active' : ''}`}
+              data-cc-select-char={String(idx)}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <img
+                src={thumb?.thumbSrc ?? ''}
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="cc-char-chip-meta">
+                <span class="cc-char-chip-code">{char.identity.codeName}</span>
+                <span class="cc-char-chip-name">{lc.name}</span>
+              </span>
+            </button>
+          );
+        })
+      }
+    </div>
+
+    <div class="cc-dock-actions">
+      <button type="button" class="cc-top-btn" data-cc-stage-lightbox>
+        {ui.topBar.lightboxButton} ↗
+      </button>
+    </div>
+  </footer>
+
+  <!-- Cinematic Mode Controls -->
+  <div class="cc-cinematic-bar">
+    <button type="button" class="cc-btn-ghost" data-cc-photo-toggle>
+      {ui.cinematic.photoModeEnter}
+    </button>
+    <button type="button" class="cc-btn-ghost" data-cc-browser-fullscreen>
+      {ui.cinematic.browserFullscreen}
+    </button>
+    <button type="button" class="cc-btn-gold" data-cc-cinematic-exit>
+      {ui.cinematic.exit}
+    </button>
+  </div>
+
+  <!-- Photo Mode Studio Controls -->
+  <div class="cc-photo-bar" data-cc-photo-bar>
+    <div class="cc-photo-row">
+      <span class="cc-eyebrow">{ui.photoMode.title}</span>
+      <div class="cc-photo-outfits" data-cc-photo-outfits></div>
+    </div>
+    <div class="cc-photo-row">
+      <button type="button" class="cc-tool-btn" data-cc-preset-fullbody>{ui.viewer.fullBodyPreset}</button>
+      <button type="button" class="cc-tool-btn" data-cc-preset-upper>{ui.viewer.upperBodyPreset}</button>
+      <button type="button" class="cc-tool-btn" data-cc-preset-portrait>{ui.viewer.portraitPreset}</button>
+      <button type="button" class="cc-tool-btn" data-cc-zoom-out>−</button>
+      <button type="button" class="cc-tool-btn" data-cc-zoom-in>+</button>
+      <button type="button" class="cc-tool-btn" data-cc-reset-framing>{ui.photoMode.reset}</button>
+      <button type="button" class="cc-tool-btn" data-cc-photo-smoke-cycle data-cc-photo-smoke-btn>
+        {ui.categories.manifestation.label}
+      </button>
+      <button type="button" class="cc-tool-btn" data-cc-photo-pause>
+        {ui.photoMode.pauseFx}
+      </button>
+      <button type="button" class="cc-btn-ghost" data-cc-photo-hide-ui>
+        {ui.photoMode.hideUi}
+      </button>
+      <button type="button" class="cc-btn-gold" data-cc-photo-exit>
+        {ui.photoMode.exit}
+      </button>
+    </div>
+    <p class="cc-photo-capture-note">{ui.photoMode.captureNote}</p>
+  </div>
+
+  <button type="button" class="cc-photo-restore-hint" data-cc-photo-restore hidden>
+    {ui.photoMode.showUiHint}
+  </button>
+
+  <noscript>
+    <div class="cc-noscript-banner">{ui.fallback.noscriptNotice}</div>
+  </noscript>
+</div>
+
+<!-- Lightbox Dialog -->
+<dialog class="cc-dialog" data-cc-lightbox aria-label={ui.lightbox.dialogAriaLabel}>
+  <div class="cc-dialog-bar">
+    <span class="cc-count-pill" data-cc-lightbox-counter>1 / 1</span>
+    <div style="display:flex;gap:0.4rem;">
+      <button type="button" class="cc-btn-ghost" data-cc-lightbox-prev aria-label={ui.lightbox.prev}>
+        ←
+      </button>
+      <button type="button" class="cc-btn-ghost" data-cc-lightbox-next aria-label={ui.lightbox.next}>
+        →
+      </button>
+      <button type="button" class="cc-btn-ghost" data-cc-lightbox-zoom>
+        ⊕
+      </button>
+      <button
+        type="button"
+        class="cc-btn-gold"
+        data-cc-lightbox-close
+        aria-label={ui.lightbox.close}
+      >
+        ×
+      </button>
+    </div>
+  </div>
+  <img
+    class="cc-lightbox-img"
+    data-cc-lightbox-img
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+    alt=""
+  />
+  <div class="cc-lightbox-caption-bar">
+    <strong data-cc-lightbox-title></strong>
+    <p data-cc-lightbox-caption></p>
+    <span class="cc-panel-footnote" data-cc-lightbox-meta></span>
+  </div>
+</dialog>
+
+<!-- Experience Preferences Dialog -->
+<dialog
+  class="cc-dialog cc-settings-dialog"
+  data-cc-settings-dialog
+  aria-label={ui.settings.dialogAriaLabel}
+>
+  <div class="cc-dialog-bar">
+    <div>
+      <p class="cc-eyebrow">{ui.settings.eyebrow}</p>
+      <h2>{ui.settings.heading}</h2>
+    </div>
+    <button type="button" class="cc-btn-gold" data-cc-close-settings>
+      {ui.settings.close}
+    </button>
+  </div>
+
+  <p class="cc-mini-heading">{ui.settings.presetLabel}</p>
+  <div class="cc-preset-grid">
+    <button type="button" class="cc-preset-card" data-cc-preset-btn="cinematic" aria-pressed="false">
+      <strong>{ui.settings.presets.cinematic.title}</strong>
+      <span>{ui.settings.presets.cinematic.desc}</span>
+    </button>
+    <button type="button" class="cc-preset-card" data-cc-preset-btn="balanced" aria-pressed="true">
+      <strong>{ui.settings.presets.balanced.title}</strong>
+      <span>{ui.settings.presets.balanced.desc}</span>
+    </button>
+    <button type="button" class="cc-preset-card" data-cc-preset-btn="reduced" aria-pressed="false">
+      <strong>{ui.settings.presets.reduced.title}</strong>
+      <span>{ui.settings.presets.reduced.desc}</span>
+    </button>
+  </div>
+
+  <p class="cc-mini-heading">{ui.settings.togglesHeading}</p>
+  <div class="cc-toggle-list">
+    <label class="cc-toggle-row">
+      <span>{ui.settings.particles}</span>
+      <input type="checkbox" data-cc-toggle-particles checked />
+    </label>
+    <label class="cc-toggle-row">
+      <span>{ui.settings.parallax}</span>
+      <input type="checkbox" data-cc-toggle-parallax checked />
+    </label>
+    <label class="cc-toggle-row">
+      <span>{ui.settings.uiSound}</span>
+      <input type="checkbox" data-cc-toggle-sound />
+    </label>
+  </div>
+  <p class="cc-panel-footnote">{ui.settings.reducedSystemNote}</p>
+</dialog>
+
+<script type="application/json" id="cc-registry-data" is:inline set:html={payloadJson}></script>
+
+<script>
+  import { initCharacterCollection } from '../../scripts/character-collection/collection-controller';
+  initCharacterCollection();
+</script>
+

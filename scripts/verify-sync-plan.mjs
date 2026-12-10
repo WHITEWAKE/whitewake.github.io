@@ -38,6 +38,7 @@ const FORBIDDEN_DIST_ENTRIES = [
   'whitewake_v2_gold_production_release.md',
   'whitewake_v2_1_1_technical_consolidation.md',
   'whitewake_v2_1_2_official_media_update.md',
+  'whitewake_v2_2_character_collection_update.md',
   'AUTHOR_PENDING_DECISIONS.md',
   'REFERENCES_RESEARCH.md',
   'USAGE_GUIDELINES_PROPOSAL.md',
@@ -102,6 +103,22 @@ for (const rel of [...registry.galleryMasterFiles, ...registry.galleryDerivative
 for (const rel of [...registry.brandMasterFiles, ...registry.brandDerivativeFiles]) {
   if (!fs.existsSync(path.join(DIST_DIR, rel))) {
     errors.push(`Missing official brand/volume asset in dist/: ${rel}`);
+  }
+}
+const ccDistDir = path.join(DIST_DIR, 'assets', 'character-collection', 'sydney-smoke');
+for (const ccRel of [
+  'sprites/art01-ceremonial-260w.webp',
+  'sprites/art01-ceremonial-800w.webp',
+  'sprites/art01-ceremonial-1200w.webp',
+  'sprites/art04-manifestation-1200w.webp',
+  'expressions/art02-neutral-1024w.webp',
+  'expressions/art02-soft-smile-1024w.webp',
+  'effects/white-smoke-hand.webp',
+  'effects/white-smoke-rear.webp',
+  'effects/white-smoke-foreground.webp',
+]) {
+  if (!fs.existsSync(path.join(ccDistDir, ccRel))) {
+    errors.push(`Missing approved Character Collection asset in dist/: assets/character-collection/sydney-smoke/${ccRel}`);
   }
 }
 

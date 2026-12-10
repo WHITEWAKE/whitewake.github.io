@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, rename } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, passthroughImageService } from 'astro/config';
@@ -59,7 +60,32 @@ async function buildExclusiveMusicIntegration(bundleDir) {
   };
 }
 
-const integrations = bundleDirEnv ? [await buildExclusiveMusicIntegration(bundleDirEnv)] : [];
+function buildDirectoryRoutesIntegration(routeSlugs) {
+  return {
+    name: 'whitewake-directory-routes',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        for (const slug of routeSlugs) {
+          const srcFile = new URL(`${slug}.html`, dir);
+          const targetDir = new URL(`${slug}/`, dir);
+          if (existsSync(srcFile)) {
+            await mkdir(targetDir, { recursive: true });
+            await rename(srcFile, new URL('index.html', targetDir));
+          }
+        }
+      },
+    },
+  };
+}
+
+const integrations = [
+  buildDirectoryRoutesIntegration([
+    'character-collection',
+    'en/character-collection',
+    'ru/character-collection',
+  ]),
+  ...(bundleDirEnv ? [await buildExclusiveMusicIntegration(bundleDirEnv)] : []),
+];
 
 export default defineConfig({
   site: 'https://whitewake.github.io',

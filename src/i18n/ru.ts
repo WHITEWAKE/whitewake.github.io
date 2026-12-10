@@ -63,6 +63,7 @@ export const ru: SiteDictionary = {
       selectorLabel: 'Выбор персонажей',
       rosterLabel: 'Персонажи',
       profileCta: 'Профиль Sydney Smoke',
+      collectionCta: 'Character Collection',
       dossierCta: 'Официальная энциклопедия',
       allCharactersCta: 'Перейти к персонажам',
     },
@@ -171,6 +172,8 @@ export const ru: SiteDictionary = {
     heading: 'Персонажи',
     selectorLabel: 'Выбор персонажей',
     profileCta: 'Открыть профиль Sydney Smoke',
+    collectionEyebrow: 'CHARACTER COLLECTION',
+    collectionCta: 'Открыть персонажа',
     archiveCta: 'Открыть в Narrative Archive',
     dossierCta: 'Статья в энциклопедии',
   },
@@ -283,6 +286,8 @@ export const ru: SiteDictionary = {
     portraitAlt: 'Официальный портрет Sydney Smoke в белом, чёрном и золотом костюме',
     encyclopediaCta: 'Досье в энциклопедии',
     archiveCta: 'Читать в Narrative Archive',
+    viewerEyebrow: 'ИНТЕРАКТИВНЫЙ ПРОСМОТР',
+    viewerCta: 'Исследовать Sydney Smoke',
     identityEyebrow: 'ЗАПИСЬ О ПЕРСОНАЖЕ',
     identityHeading: 'Личность и присутствие',
     appearanceEyebrow: 'ВИЗУАЛЬНОЕ ДОСЬЕ',
@@ -429,6 +434,11 @@ export const ru: SiteDictionary = {
       title: 'Sydney Smoke — WHITEWAKE',
       description:
         'Sydney Smoke — главная героиня WHITEWAKE вида Elyren. Личность, листы внешности, рост и проявление белого дыма.',
+    },
+    'character-collection': {
+      title: 'WHITEWAKE — Character Collection | Sydney Smoke',
+      description:
+        'Полноэкранная интерактивная презентация официальных персонажей WHITEWAKE: прозрачные спрайты, костюмы, выражения лица и проявление белого дыма.',
     },
     volumes: {
       title: 'Тома — WHITEWAKE',

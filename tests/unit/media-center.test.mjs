@@ -11,12 +11,12 @@ const { MEDIA_CENTER_COPY } = await import('../../src/data/media/pressCopy.ts');
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
-test('Site registry includes localized media-center routes and 27 canonical URLs', () => {
+test('Site registry includes localized media-center routes and 30 canonical URLs', () => {
   const registry = getRegistrySnapshot();
   assert.ok(registry.routeKeys.includes('media-center'));
   assert.ok(registry.indexableRouteKeys.includes('media-center'));
-  assert.equal(registry.counts.htmlRoutes, 30);
-  assert.equal(registry.counts.canonicalUrls, 27);
+  assert.equal(registry.counts.htmlRoutes, 33);
+  assert.equal(registry.counts.canonicalUrls, 30);
   assert.ok(registry.canonicalUrls.includes('https://whitewake.github.io/imprensa.html'));
   assert.ok(registry.canonicalUrls.includes('https://whitewake.github.io/en/media-center.html'));
   assert.ok(registry.canonicalUrls.includes('https://whitewake.github.io/ru/media-center.html'));

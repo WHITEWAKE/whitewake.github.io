@@ -1,0 +1,116 @@
+---
+import '../styles/fonts.css';
+import '../styles/features/character-collection/tokens.css';
+import '../styles/features/character-collection/reset.css';
+import '../styles/features/character-collection/stage.css';
+import '../styles/features/character-collection/panels.css';
+import '../styles/features/character-collection/mobile.css';
+import '../styles/features/character-collection/cinematic.css';
+import {
+  LOCALE_META,
+  LOCALES,
+  OFFICIAL_URLS,
+  getCanonicalUrl,
+  getHreflangAlternates,
+  type Locale,
+} from '../lib/localization';
+import { buildStructuredDataJson } from '../lib/seo/structuredData';
+
+export interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+const routeKey = 'character-collection' as const;
+const canonicalUrl = getCanonicalUrl(routeKey, locale);
+const alternates = getHreflangAlternates(routeKey);
+const ogImage = `${OFFICIAL_URLS.site}/assets/images/sydney.webp`;
+const structuredData = buildStructuredDataJson({
+  locale,
+  pageUrl: canonicalUrl,
+  title,
+  description,
+  includeCharacter: true,
+  characterId: 'sydney-smoke',
+  pageType: 'CollectionPage',
+});
+
+const preloadFonts =
+  locale === 'ru'
+    ? [
+        '/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2',
+        '/assets/fonts/cormorant-garamond-latin-500-normal.woff2',
+        '/assets/fonts/inter-cyrillic-400-normal.woff2',
+        '/assets/fonts/inter-cyrillic-600-normal.woff2',
+      ]
+    : [
+        '/assets/fonts/cormorant-garamond-latin-500-normal.woff2',
+        '/assets/fonts/inter-latin-400-normal.woff2',
+        '/assets/fonts/inter-latin-600-normal.woff2',
+      ];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var mode = null;
+        try {
+          mode = window.localStorage.getItem('ww_experience_mode');
+        } catch (e) {}
+        if (reduced) {
+          mode = 'reduced';
+        } else if (mode !== 'cinematic' && mode !== 'balanced' && mode !== 'reduced') {
+          mode = 'balanced';
+        }
+        root.dataset.ccPreset = mode;
+        root.dataset.wwMode = mode;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080809" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WHITEWAKE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+    {
+      LOCALES.filter((loc) => loc !== locale).map((loc) => (
+        <meta property="og:locale:alternate" content={LOCALE_META[loc].ogLocale} />
+      ))
+    }
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/assets/images/icon.png" type="image/png" />
+    {
+      preloadFonts.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
+
+    <script type="application/ld+json" set:html={structuredData} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+

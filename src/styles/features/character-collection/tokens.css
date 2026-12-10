@@ -1,0 +1,22 @@
+:root {
+  --cc-bg-void: #080809;
+  --cc-bg-obsidian: #121215;
+  --cc-bg-surface: #1a1a1e;
+  --cc-bg-panel: rgba(14, 14, 18, 0.86);
+  --cc-fg-ivory: #f5f3ef;
+  --cc-fg-silver: #b8b8c0;
+  --cc-fg-muted: #8b8b96;
+  --cc-gold: #bfa06a;
+  --cc-gold-hover: #d4b782;
+  --cc-border-subtle: rgba(184, 184, 192, 0.14);
+  --cc-border-strong: rgba(184, 184, 192, 0.28);
+  --cc-border-gold: rgba(191, 160, 106, 0.44);
+  --cc-font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  --cc-font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cc-t-fast: 220ms;
+  --cc-t-std: 360ms;
+  --cc-px: 0px;
+  --cc-py: 0px;
+}
+

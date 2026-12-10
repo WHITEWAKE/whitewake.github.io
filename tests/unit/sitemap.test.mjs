@@ -10,7 +10,7 @@ test('Deterministic sitemap generates all registry HTTPS canonical URLs with rec
   assert.deepEqual(errors, []);
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.length, registry.canonicalUrls.length);
-  assert.ok(locs.length >= 27);
+  assert.ok(locs.length >= 30);
   assert.ok(!xml.includes('404.html'));
   assert.ok(!xml.includes('/r/'));
   assert.ok(!xml.includes('<lastmod>'));

@@ -1,0 +1,98 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cc-bg-void);
+  color: var(--cc-fg-ivory);
+  font-family: var(--cc-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dt,
+dd {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cc-gold);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.cc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom thin luxury scrollbars inside contextual drawer */
+.cc-context-panel::-webkit-scrollbar,
+.cc-selector-list::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.cc-context-panel::-webkit-scrollbar-track,
+.cc-selector-list::-webkit-scrollbar-track {
+  background: rgba(8, 8, 9, 0.5);
+}
+
+.cc-context-panel::-webkit-scrollbar-thumb,
+.cc-selector-list::-webkit-scrollbar-thumb {
+  background: rgba(191, 160, 106, 0.36);
+}
+
+html[data-cc-preset='reduced'] *,
+html[data-cc-preset='reduced'] *::before,
+html[data-cc-preset='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-orbital-ring,
+  .cc-stage-img,
+  .cc-boot-overlay {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

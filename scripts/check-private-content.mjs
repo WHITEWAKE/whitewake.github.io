@@ -15,6 +15,7 @@ const FORBIDDEN_PATH_PATTERNS = [
   /\.(onnx|pt|pth|safetensors|ckpt|gguf|bin|wav|flac|aiff)$/i,
   /(^|\/)Thumbs\.db$/i,
   /(^|\/)\.DS_Store$/i,
+  /art03-/i,
 ];
 
 const FORBIDDEN_DIST_FILENAMES = new Set([
@@ -32,6 +33,7 @@ const FORBIDDEN_DIST_FILENAMES = new Set([
   'whitewake_v2_gold_production_release.md',
   'whitewake_v2_1_1_technical_consolidation.md',
   'whitewake_v2_1_2_official_media_update.md',
+  'whitewake_v2_2_character_collection_update.md',
   'AUTHOR_PENDING_DECISIONS.md',
   'REFERENCES_RESEARCH.md',
   'USAGE_GUIDELINES_PROPOSAL.md',
@@ -172,6 +174,12 @@ export function auditPrivateContent({ repoRoot = REPO_ROOT, targetDir, skipSourc
       }
       if (/PROPOSTA SUJEITA|SUBJECT TO AUTHOR APPROVAL|CANDIDATO DE HOMOLOGA|INTERNAL HOMOLOGATION CANDIDATE/i.test(html)) {
         errors.push(`[dist] Internal review notice leaked into public page ${rel}`);
+      }
+      if (/art03-(?:black-amber|teal-orange|white-violet)/i.test(html)) {
+        errors.push(`[dist] Unapproved ART-03 candidate asset referenced inside ${rel}`);
+      }
+      if (/Static 2D Renderer|Motor 2D Estático|Статический 2D-рендер|LAB-01 · CHARACTER/i.test(html)) {
+        errors.push(`[dist] Development status jargon leaked inside ${rel}`);
       }
     }
     const sitemapPath = path.join(resolvedTarget, 'sitemap.xml');

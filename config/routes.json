@@ -43,6 +43,11 @@
       "en": "/en/sydney-smoke.html",
       "ru": "/ru/sydney-smoke.html"
     },
+    "character-collection": {
+      "pt-BR": "/character-collection/",
+      "en": "/en/character-collection/",
+      "ru": "/ru/character-collection/"
+    },
     "volumes": {
       "pt-BR": "/volumes.html",
       "en": "/en/volumes.html",
@@ -79,6 +84,7 @@
     "asterra": "Asterra (PT-BR, EN, RU)",
     "characters": "Characters (PT-BR, EN, RU)",
     "sydney-smoke": "Sydney Smoke (PT-BR, EN, RU)",
+    "character-collection": "Character Collection Interactive Experience (PT-BR, EN, RU)",
     "volumes": "Volumes (PT-BR, EN, RU)",
     "releases": "Releases (PT-BR, EN, RU)",
     "gallery": "Gallery (PT-BR, EN, RU)",

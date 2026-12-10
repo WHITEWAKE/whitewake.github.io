@@ -126,7 +126,15 @@ const portraitAlt = isSydneyProfile ? dict.sydneyPage.portraitAlt : characterLoc
         </dl>
 
         <div class="ww-actions" style="justify-content: flex-start;">
-          <a class="ww-btn ww-btn-primary" href={getLocalizedPath('archive', locale)}>
+          <a
+            class="ww-btn ww-btn-primary"
+            href={`${getLocalizedPath('character-collection', locale)}?character=${character.slug}`}
+            data-cc-profile-entry={character.slug}
+          >
+            <span>{dict.sydneyPage.viewerEyebrow} · {dict.sydneyPage.viewerCta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="ww-btn ww-btn-secondary" href={getLocalizedPath('archive', locale)}>
             <span>{dict.sydneyPage.archiveCta}</span>
             <span aria-hidden="true">→</span>
           </a>

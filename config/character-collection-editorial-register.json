@@ -1,0 +1,91 @@
+{
+  "moduleId": "LAB-01",
+  "version": "1.0.0",
+  "publicationLock": true,
+  "approvedCollections": [
+    {
+      "collectionId": "ART-01",
+      "title": "Sydney Smoke — Ceremonial Transparent Standing Sprite",
+      "status": "APPROVED_PUBLIC",
+      "masterSha256": "d878a1b8e8dae3af655fc28dbbe0ce3cca3476a2ec63320e552320eb2e537f9d",
+      "notes": "Canonical transparent 5:9 master derived strictly from official three-view reference."
+    },
+    {
+      "collectionId": "ART-02",
+      "title": "Sydney Smoke — Five Facial Expression Portraits",
+      "status": "APPROVED_PUBLIC",
+      "variants": [
+        "art02-neutral",
+        "art02-calm",
+        "art02-guarded",
+        "art02-sharp-gaze",
+        "art02-soft-smile"
+      ],
+      "notes": "Aligned 1:1 transparent upper-bust facial study set preserved from ART-02/MANIFEST.json."
+    },
+    {
+      "collectionId": "ART-04",
+      "title": "Sydney Smoke — White Smoke Manifestation Sprite & 8 Effect Layers",
+      "status": "APPROVED_PUBLIC",
+      "masterSha256": "360ae55b9d7941a0ef79f0499b0c70c7518fbda3770effb2da3c3b5e3dca78cc",
+      "handOrigin": {
+        "x": 0.1827,
+        "y": 0.2223
+      },
+      "notes": "Clean ceremonial manifestation sprite plus transparent Z-20/Z-40/Z-50/Z-60 RGBA layers."
+    },
+    {
+      "collectionId": "PORTAL-GALLERY-V2.1.2",
+      "title": "Official Character Illustrations (img-01 .. img-12) & Volume I Cover",
+      "status": "APPROVED_PUBLIC",
+      "notes": "Previously published institutional imagery mirrored read-only from OFFICIAL_PORTAL."
+    }
+  ],
+  "pendingAuthorApproval": [
+    {
+      "collectionId": "ART-03.01",
+      "wardrobeId": "urban-black-amber",
+      "sourceRef": "img-07.webp",
+      "status": "LOCAL_RC02_REVIEW_CANDIDATE",
+      "masterSha256": "033987c965379b0b9d76ee07f88f650efe0b27aad6f98b0d2f5a32102064f5cf",
+      "nativeResolution": "935x1683",
+      "conceptualExtensions": [
+        "Standing cargo-short folds adapted from seated crouch in img-07.webp",
+        "Right chunky combat boot with amber trim and ankle buckle mirrored from left boot"
+      ],
+      "integrationRule": "Withheld from OFFICIAL_PORTAL build by default until explicit author approval."
+    },
+    {
+      "collectionId": "ART-03.02",
+      "wardrobeId": "walkway-teal-orange",
+      "sourceRef": "img-10.webp",
+      "status": "LOCAL_RC02_REVIEW_CANDIDATE",
+      "masterSha256": "1bc716b6d3ed7a5ffb1219dcc6c4600adbb7b6dbfc7f32984e3462fdf8745de5",
+      "nativeResolution": "935x1683",
+      "conceptualExtensions": [
+        "Front torso construction of cropped teal/orange jacket extrapolated from rear-3/4 view in img-10.webp",
+        "Charcoal technical trousers below mid-thigh and low-profile matte charcoal ankle boots"
+      ],
+      "integrationRule": "Withheld from OFFICIAL_PORTAL build by default until explicit author approval."
+    },
+    {
+      "collectionId": "ART-03.03",
+      "wardrobeId": "twilight-white-violet",
+      "sourceRef": "img-12.webp",
+      "status": "LOCAL_RC02_REVIEW_CANDIDATE",
+      "masterSha256": "31b003d55bfd83533bc1e171bfc3c0093d6f412eb8d8cd1462d2255f48abdf2d",
+      "nativeResolution": "935x1683",
+      "conceptualExtensions": [
+        "Lower legs below mid-thigh framing of img-12.webp and chunky matte dark/white/violet combat boots",
+        "Twilight ambient smoke and neon rim intentionally omitted in clean sprite master"
+      ],
+      "integrationRule": "Withheld from OFFICIAL_PORTAL build by default until explicit author approval."
+    }
+  ],
+  "excludedReservedMaterials": [
+    "Volume II illustrations (VOL-ART-02)",
+    "Duas Vozes, Um Nome opaque route (/r/...) & track assets",
+    "Internal raw/comparison/GIF production sheets",
+    "Synthetic multi-character test fixtures (0/1/2/10/50)"
+  ]
+}

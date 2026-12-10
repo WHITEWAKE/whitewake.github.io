@@ -63,6 +63,7 @@ export const en: SiteDictionary = {
       selectorLabel: 'Character selection',
       rosterLabel: 'Characters',
       profileCta: 'Sydney Smoke profile',
+      collectionCta: 'Character Collection',
       dossierCta: 'Official Encyclopedia',
       allCharactersCta: 'Explore characters',
     },
@@ -170,6 +171,8 @@ export const en: SiteDictionary = {
     heading: 'Characters',
     selectorLabel: 'Character selection',
     profileCta: 'Explore Sydney Smoke profile',
+    collectionEyebrow: 'CHARACTER COLLECTION',
+    collectionCta: 'Explore character',
     archiveCta: 'Open in Narrative Archive',
     dossierCta: 'Encyclopedia entry',
   },
@@ -282,6 +285,8 @@ export const en: SiteDictionary = {
     portraitAlt: 'Official portrait of Sydney Smoke in white, black and gold ceremonial attire',
     encyclopediaCta: 'Encyclopedia dossier',
     archiveCta: 'Read in Narrative Archive',
+    viewerEyebrow: 'INTERACTIVE VIEWER',
+    viewerCta: 'Explore Sydney Smoke',
     identityEyebrow: 'CHARACTER RECORD',
     identityHeading: 'Identity and presence',
     appearanceEyebrow: 'APPEARANCE DOSSIER',
@@ -427,6 +432,11 @@ export const en: SiteDictionary = {
       title: 'Sydney Smoke — WHITEWAKE',
       description:
         'Sydney Smoke is the Elyren protagonist of WHITEWAKE. Explore her profile, reference sheets, and white smoke manifestation.',
+    },
+    'character-collection': {
+      title: 'WHITEWAKE — Character Collection | Sydney Smoke',
+      description:
+        'Fullscreen interactive presentation of official WHITEWAKE characters: transparent sprites, authorized attire, facial expressions, and white smoke manifestation.',
     },
     volumes: {
       title: 'Volumes — WHITEWAKE',

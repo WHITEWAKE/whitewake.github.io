@@ -1,0 +1,15 @@
+---
+import CharacterCollectionLayout from '../../layouts/CharacterCollectionLayout.astro';
+import CharacterCollectionApp from '../../components/character-collection/CharacterCollectionApp.astro';
+import { getDictionary } from '../../i18n';
+import { getPublishedCollectionCharacters } from '../../data/character-collection';
+
+const locale = 'pt-BR' as const;
+const dict = getDictionary(locale);
+const meta = dict.routeMeta['character-collection'];
+---
+
+<CharacterCollectionLayout locale={locale} title={meta.title} description={meta.description}>
+  <CharacterCollectionApp locale={locale} characters={getPublishedCollectionCharacters()} />
+</CharacterCollectionLayout>
+

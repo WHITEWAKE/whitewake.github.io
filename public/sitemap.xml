@@ -95,6 +95,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/sydney-smoke.html" />
   </url>
 
+  <!-- Character Collection Interactive Experience (PT-BR, EN, RU) -->
+  <url>
+    <loc>https://whitewake.github.io/character-collection/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/character-collection/" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/en/character-collection/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/character-collection/" />
+  </url>
+  <url>
+    <loc>https://whitewake.github.io/ru/character-collection/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://whitewake.github.io/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitewake.github.io/en/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitewake.github.io/ru/character-collection/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitewake.github.io/character-collection/" />
+  </url>
+
   <!-- Volumes (PT-BR, EN, RU) -->
   <url>
     <loc>https://whitewake.github.io/volumes.html</loc>

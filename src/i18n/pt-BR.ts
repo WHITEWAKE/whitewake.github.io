@@ -54,6 +54,7 @@ export interface SiteDictionary {
       selectorLabel: string;
       rosterLabel: string;
       profileCta: string;
+      collectionCta: string;
       dossierCta: string;
       allCharactersCta: string;
     };
@@ -118,6 +119,8 @@ export interface SiteDictionary {
     heading: string;
     selectorLabel: string;
     profileCta: string;
+    collectionEyebrow: string;
+    collectionCta: string;
     archiveCta: string;
     dossierCta: string;
   };
@@ -177,6 +180,8 @@ export interface SiteDictionary {
     portraitAlt: string;
     encyclopediaCta: string;
     archiveCta: string;
+    viewerEyebrow: string;
+    viewerCta: string;
     identityEyebrow: string;
     identityHeading: string;
     appearanceEyebrow: string;
@@ -366,6 +371,7 @@ export const ptBR: SiteDictionary = {
       selectorLabel: 'Seleção de personagens',
       rosterLabel: 'Personagens',
       profileCta: 'Perfil de Sydney Smoke',
+      collectionCta: 'Character Collection',
       dossierCta: 'Enciclopédia Oficial',
       allCharactersCta: 'Explorar personagens',
     },
@@ -473,6 +479,8 @@ export const ptBR: SiteDictionary = {
     heading: 'Personagens',
     selectorLabel: 'Seleção de personagens',
     profileCta: 'Explorar perfil de Sydney Smoke',
+    collectionEyebrow: 'CHARACTER COLLECTION',
+    collectionCta: 'Explorar personagem',
     archiveCta: 'Abrir no Narrative Archive',
     dossierCta: 'Verbete na Enciclopédia',
   },
@@ -585,6 +593,8 @@ export const ptBR: SiteDictionary = {
     portraitAlt: 'Retrato oficial de Sydney Smoke em uniforme cerimonial branco, preto e dourado',
     encyclopediaCta: 'Dossiê na Enciclopédia',
     archiveCta: 'Ler no Narrative Archive',
+    viewerEyebrow: 'VISUALIZADOR INTERATIVO',
+    viewerCta: 'Explorar Sydney Smoke',
     identityEyebrow: 'FICHA DA PERSONAGEM',
     identityHeading: 'Identidade e presença',
     appearanceEyebrow: 'DOSSIÊ DE APARÊNCIA',
@@ -731,6 +741,11 @@ export const ptBR: SiteDictionary = {
       title: 'Sydney Smoke — WHITEWAKE',
       description:
         'Sydney Smoke é a protagonista Elyren de WHITEWAKE. Conheça sua identidade, estudos visuais e a manifestação de fumaça branca.',
+    },
+    'character-collection': {
+      title: 'WHITEWAKE — Character Collection | Sydney Smoke',
+      description:
+        'Apresentação interativa em tela cheia dos personagens oficiais de WHITEWAKE: sprites transparentes, figurinos autorizados, expressões faciais e manifestação de fumaça branca.',
     },
     volumes: {
       title: 'Volumes — WHITEWAKE',
