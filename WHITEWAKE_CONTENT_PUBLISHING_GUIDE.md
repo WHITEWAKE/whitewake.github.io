@@ -1,6 +1,6 @@
-# WHITEWAKE V2.1.2 — Guia de Publicação Editorial e Evolução do Portal
+# WHITEWAKE V2.2 — Guia de Publicação Editorial e Evolução do Portal
 
-Este guia documenta o fluxo estruturado **data-driven** do portal WHITEWAKE (consolidado na versão `2.1.1` e expandido com o **Official Press & Media Center v1.0** na `2.1.2`). Os conteúdos públicos residem em fontes TypeScript centralizadas em [`src/data/`](src/data/), [`src/i18n/`](src/i18n/) e [`config/`](config/), alimentando automaticamente rotas localizadas, componentes, metadados SEO (`canonical`, `hreflang`, JSON-LD) e `sitemap.xml` determinístico.
+Este guia documenta o fluxo estruturado **data-driven** do portal WHITEWAKE (consolidado na versão `2.1.1`, expandido com o **Official Press & Media Center v1.0** na `2.1.2` e integrado ao módulo nativo **Character Collection** na `2.2.0`). Os conteúdos públicos residem em fontes TypeScript centralizadas em [`src/data/`](src/data/), [`src/i18n/`](src/i18n/) e [`config/`](config/), alimentando automaticamente rotas localizadas, componentes, metadados SEO (`canonical`, `hreflang`, JSON-LD) e `sitemap.xml` determinístico.
 
 ---
 
@@ -63,6 +63,11 @@ Atualizar [`src/data/volumes.ts`](src/data/volumes.ts) e [`VolumesPortal.astro`]
    ```
 3. Materiais `INTERNAL_REVIEW` (propostas de uso e rascunhos) ou `WITHHELD` permanecem bloqueados por `sync-media-kit-public.mjs` e `check-private-content.mjs`. Consulte [docs/architecture/MEDIA_CENTER_INTEGRATION.md](docs/architecture/MEDIA_CENTER_INTEGRATION.md).
 
+### 2.8 Atualização da Character Collection (`V2.2` / `LAB-01`)
+1. Desenvolver e aprovar novos personagens, trajes transparentes ou sprites em `CHARACTER_COLLECTION` / `CHARACTER_ASSETS` antes de incorporar ao portal.
+2. Confirmar aprovação explícita em [`config/character-collection-editorial-register.json`](config/character-collection-editorial-register.json). Candidatos em `LOCAL_RC02_REVIEW_CANDIDATE` (como `ART-03`) permanecem bloqueados por testes automatizados e por `check-private-content.mjs`.
+3. Consultar [`docs/architecture/CHARACTER_COLLECTION_INTEGRATION.md`](docs/architecture/CHARACTER_COLLECTION_INTEGRATION.md) para o contrato completo de atualização.
+
 ---
 
 ## 3. Verificação Obrigatória e Preparação de Release
@@ -87,8 +92,8 @@ node scripts/prepare-release.mjs --dry-run
 
 ## 4. Branches, Versionamento e Rollback
 
-- **Código-fonte:** `source/v2.1.2` (desenvolvimento em `development/v2.1.2`; linhas anteriores preservadas em `source/v2.1.1` e `source/v2.1`).
+- **Código-fonte:** `source/v2.2` (desenvolvimento em `development/v2.2`; linhas anteriores preservadas em `source/v2.1.2`, `source/v2.1.1` e `source/v2.1`).
 - **Produção (GitHub Pages):** `main` (`Deploy from a branch → main → /`).
 - **Metadados de versão:** [`config/platform.json`](config/platform.json), [`package.json`](package.json) e [`package-lock.json`](package-lock.json) devem permanecer sincronizados e refletidos nas tags `whitewake-v<versão>-gold` (código-fonte) e `whitewake-v<versão>` (produção).
-- **Rollback sem `--force`:** restaurar o commit/tag anterior íntegro (`whitewake-v2.1.1`) em worktree isolada de `main` por meio de um novo commit de reversão preservando `.github/workflows/indexnow.yml` e `README.md`.
+- **Rollback sem `--force`:** restaurar o commit/tag anterior íntegro (`whitewake-v2.1.2`) em worktree isolada de `main` por meio de um novo commit de reversão preservando `.github/workflows/indexnow.yml` e `README.md`.
 - Consulte [docs/architecture/RELEASE_PROCESS.md](docs/architecture/RELEASE_PROCESS.md) para o fluxo completo.

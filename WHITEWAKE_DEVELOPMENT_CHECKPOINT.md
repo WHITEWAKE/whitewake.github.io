@@ -132,3 +132,13 @@
 - **Rotas & Arquitetura Modular:** Registrada a chave `media-center` (`/imprensa.html`, `/en/media-center.html`, `/ru/media-center.html`, sitemap com `27` URLs canônicas, acesso discreto via rodapé), carregando [`src/styles/features/media-center.css`](src/styles/features/media-center.css) e [`src/scripts/features/media-center.ts`](src/scripts/features/media-center.ts) estritamente nessas rotas.
 - **Preservação Musical & Segurança:** CI ampliado com `npm audit`, auditores estendidos contra vazamentos internos e proteção permanente via `release-guard.mjs`. Consulte [`docs/architecture/MEDIA_CENTER_INTEGRATION.md`](docs/architecture/MEDIA_CENTER_INTEGRATION.md).
 
+---
+
+## FASE 10 — Integração Nativa da Character Collection (`WHITEWAKE V2.2`)
+
+- **Versão do pacote e plataforma:** `2.2.0` (`source/v2.2`, originada da GOLD MASTER `whitewake-character-collection-v1.0-gold` no workspace independente `CHARACTER_COLLECTION`).
+- **Hardening de Segurança (`npm overrides`):** Overrides compatíveis em [`package.json`](package.json) (`css-select: "7.0.0"`, `css-what: "8.1.0"`) eliminando as 4 vulnerabilidades moderadas transitivas da cadeia `astro -> svgo -> css-select -> css-what` preservando `astro@7.4.14` (`0 vulnerabilities`).
+- **Portão Editorial (`ART-03`):** Sem autorização explícita para publicação de `ART-03.01..03` (`LOCAL_RC02_REVIEW_CANDIDATE`), nenhum ativo `art03-*` foi copiado para `public/` nem referenciado no bundle compilado. O figurino `ceremonial-white-gold` utiliza o sprite transparente aprovado (`art01-ceremonial`), enquanto os outros 4 trajes utilizam ilustrações oficiais já públicas (`/assets/images/img-07`, `img-10`, `img-12`, `img-06`).
+- **Rotas & Arquitetura Nativa:** Registrada a chave `character-collection` (`/character-collection/`, `/en/character-collection/`, `/ru/character-collection/`, elevando o portal para `33` rotas HTML institucionais e `30` URLs canônicas em `sitemap.xml`), usando [`CharacterCollectionLayout.astro`](src/layouts/CharacterCollectionLayout.astro) e namespace isolado `.cc-*` / `--cc-*` sem `iframe` e sem impacto de carregamento nas rotas do portal.
+- **Ativos Aprovados:** `31` arquivos WebP oficiais verificados por SHA-256 em `public/assets/character-collection/sydney-smoke/` (`art01-ceremonial` [4], `art04-manifestation` [4], `art02` expressões [15] e camadas `white-smoke-*` [8] calibradas em `handOrigin: { x: 0.1827, y: 0.2223 }`). Consulte [`docs/architecture/CHARACTER_COLLECTION_INTEGRATION.md`](docs/architecture/CHARACTER_COLLECTION_INTEGRATION.md).
+

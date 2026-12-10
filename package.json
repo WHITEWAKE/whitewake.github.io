@@ -1,7 +1,7 @@
 {
   "name": "whitewake-official-website",
   "type": "module",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "private": true,
   "description": "WHITEWAKE — Official Literary Franchise Portal (Astro SSG)",
   "scripts": {

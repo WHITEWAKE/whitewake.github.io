@@ -1,4 +1,4 @@
-# WHITEWAKE — Platform Architecture (`v2.1.1`)
+# WHITEWAKE — Platform Architecture (`v2.2.0`)
 
 ## 1. Visão Geral
 
@@ -8,12 +8,12 @@ O portal oficial **WHITEWAKE** (`https://whitewake.github.io/`) opera como uma a
 
 | Camada | Diretórios / Arquivos | Responsabilidade |
 | :--- | :--- | :--- |
-| **Configuração & Registro** | `config/platform.json`, `config/routes.json`, `config/public-url-baseline.json` | Versão da plataforma, mapa oficial de rotas/idiomas e baseline independente de URLs públicas |
-| **Dados Editoriais Tipados** | `src/data/*.ts`, `src/i18n/{pt-BR,en,ru}.ts` | Fontes únicas para personagens, volumes, galeria, lançamentos, cartografia e arquivo narrativo |
-| **Contratos & Domínio** | `src/lib/contracts/`, `src/lib/design-system/`, `src/lib/archive/`, `src/lib/seo/`, `src/lib/site/`, `src/lib/narrative-archive-3d/` | Tipos compartilhados, tokens visuais, estado persistente v2, dados estruturados Schema.org e registro centralizado |
-| **Apresentação (Astro)** | `src/layouts/BaseLayout.astro`, `src/components/*.astro`, `src/pages/**` | Renderização HTML semântica, SEO (`canonical`, `hreflang`, `x-default`, JSON-LD), fontes auto-hospedadas |
-| **Scripts Modulares & Carregamento por Rota** | `src/scripts/core/*`, `src/scripts/experience/*`, `src/scripts/features/*` | Núcleo compartilhado no layout base + carregamento condicional por página (`character-roster`, `character-collection`, `gallery`, `lightbox`, `narrative-archive`, `release-filters`) |
-| **Estilos Modulares & Tokens** | `src/styles/{tokens,base,typography,layout,components,navigation,responsive,motion,fonts}.css`, `src/styles/sections/*`, `src/styles/experience/*` | Separação progressiva preservando ordem de cascata, `cssMinify: false` e `animation-timeline: scroll()` |
+| **Configuração & Registro** | `config/platform.json`, `config/routes.json`, `config/public-url-baseline.json`, `config/character-collection-editorial-register.json` | Versão da plataforma, mapa oficial de rotas/idiomas, portão editorial da Character Collection e baseline independente de URLs públicas |
+| **Dados Editoriais Tipados** | `src/data/*.ts`, `src/data/character-collection/*`, `src/i18n/{pt-BR,en,ru}.ts` | Fontes únicas para personagens, volumes, galeria, lançamentos, cartografia, arquivo narrativo e Character Collection |
+| **Contratos & Domínio** | `src/lib/contracts/`, `src/lib/design-system/`, `src/lib/archive/`, `src/lib/seo/`, `src/lib/site/`, `src/lib/narrative-archive-3d/`, `src/lib/character-collection/` | Tipos compartilhados, tokens visuais, estado persistente v2, motor ambiental/manifestação, dados estruturados Schema.org e registro centralizado |
+| **Apresentação (Astro)** | `src/layouts/{BaseLayout,CharacterCollectionLayout}.astro`, `src/components/*.astro`, `src/components/character-collection/`, `src/pages/**` | Renderização HTML semântica, SEO (`canonical`, `hreflang`, `x-default`, JSON-LD), layout exclusivo fullscreen da Character Collection e fontes auto-hospedadas |
+| **Scripts Modulares & Carregamento por Rota** | `src/scripts/core/*`, `src/scripts/experience/*`, `src/scripts/features/*`, `src/scripts/character-collection/*` | Núcleo compartilhado no layout base + carregamento estritamente isolado por rota (`character-collection`, `media-center`, `gallery`, `narrative-archive`, `release-filters`) |
+| **Estilos Modulares & Tokens** | `src/styles/{tokens,base,typography,layout,components,navigation,responsive,motion,fonts}.css`, `src/styles/sections/*`, `src/styles/experience/*`, `src/styles/features/character-collection/*` | Separação progressiva preservando ordem de cascata, `cssMinify: false`, namespace `.cc-*` / `--cc-*` isolado e `animation-timeline: scroll()` |
 | **Experiência Musical Isolada** | `src/music/*`, integração condicional em `astro.config.mjs` | Motor isolado que **nunca** é empacotado nas rotas institucionais e só injeta a rota editorial quando `WHITEWAKE_MUSIC_BUNDLE_DIR` é fornecido |
 | **Qualidade & Automação** | `scripts/*`, `tests/{unit,integration,e2e,fixtures}/`, `.github/workflows/ci.yml` | Sitemap determinístico, auditoria de conteúdo privado, release guard, testes unitários/integração/E2E e CI |
 

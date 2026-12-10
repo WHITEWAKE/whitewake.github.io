@@ -8,7 +8,8 @@ Todo módulo candidato à integração deve manter em seu repositório/workspace
 
 1. **Workspace e código-fonte independentes**, sem acoplamento a caminhos internos ou detalhes privados do portal.
 2. **Versionamento semântico próprio** e registro explícito de dependências.
-3. **Contratos tipados de entrada e saída** (consumo de registros públicos via interfaces estáveis, ex.: [`CharacterEntry`](../../src/lib/contracts/character.ts), [`WHITEWAKE_DESIGN_TOKENS`](../../src/lib/design-system/tokens.ts) ou [`Archive3DAssetConfig`](../../src/lib/narrative-archive-3d/contracts.ts)).
+3. **Contratos tipados de entrada e saída** (consumo de registros públicos via interfaces estáveis, ex.: [`CharacterEntry`](../../src/lib/contracts/character.ts), [`CharacterCollectionEntry`](../../src/lib/character-collection/contracts/character.ts), [`WHITEWAKE_DESIGN_TOKENS`](../../src/lib/design-system/tokens.ts) ou [`Archive3DAssetConfig`](../../src/lib/narrative-archive-3d/contracts.ts)).
+   - Para a implementação de referência já incorporada na `V2.2`, consulte [`CHARACTER_COLLECTION_INTEGRATION.md`](CHARACTER_COLLECTION_INTEGRATION.md) (`LAB-01` → módulo nativo Astro sem `iframe`).
 4. **Ativos e licenças declarados** (sem redistribuição não autorizada de fontes ou ilustrações; preservação integral das licenças originais).
 5. **Internacionalização completa** nos idiomas ativos do portal (`pt-BR`, `en`, `ru`).
 6. **Suíte própria de testes** (unitários e funcionais).
